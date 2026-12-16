@@ -1,0 +1,344 @@
+{
+ "plive": {
+  "title": "T. Nguyen adds a review without a developer",
+  "status": "live",
+  "notes": [
+   [
+    "Larger decks get a structural review",
+    "T. Nguyen’s rule sends decks over 200 sq ft to structural review. Maria’s 240 sq ft deck goes to S. Kim."
+   ],
+   [
+    "One setup for deck permits",
+    "Staff set the form and the steps a deck permit must pass before it closes. The fee and inspections use that setup too."
+   ],
+   [
+    "Versions protect open work",
+    "Publishing v15 leaves the 37 open applications to finish on v14."
+   ]
+  ]
+ },
+ "plive2": {
+  "title": "S. Kim reviews Maria’s plans inside her permit",
+  "status": "live",
+  "notes": [
+   [
+    "Plans stay with the permit",
+    "The plans, markups and comment letter stay on BLD-2027-0381. S. Kim does not need a separate review tool."
+   ],
+   [
+    "Three reviews run in parallel",
+    "Zoning and Building have approved. T. Nguyen’s rule added the structural review when Maria filed."
+   ],
+   [
+    "The decision goes to the applicant",
+    "Maria sees the requested change in her portal and uploads a revised sheet to the same record."
+   ]
+  ]
+ },
+ "pacct": {
+  "title": "L. Moreno finds Maria’s bills in one place",
+  "status": "built",
+  "notes": [
+   [
+    "Maria’s December water bill",
+    "The city bills 5,090 gallons at two rates. Maria gets a PDF she can return with a mailed check."
+   ],
+   [
+    "One account history",
+    "L. Moreno opens account 20-4471 and sees what Maria owes, her last payment and the recent invoices."
+   ],
+   [
+    "Every invoice in one list",
+    "L. Moreno sees utility bills, other city invoices and renewals on the account."
+   ]
+  ]
+ },
+ "pbill": {
+  "title": "L. Moreno starts billing for 4,218 accounts",
+  "status": "built",
+  "notes": [
+   [
+    "Exceptions stay out of the mail",
+    "Staff hold 12 invoices for a meter reading and send 4,206. Clarity records the sent invoices in one accounting entry."
+   ],
+   [
+    "Billing runs on a schedule",
+    "L. Moreno can start billing herself or schedule it monthly, quarterly or annually."
+   ],
+   [
+    "Standard charges repeat",
+    "Staff set the charges for a billing cycle. They send a separate invoice for a one-time charge, and renewals open by date."
+   ]
+  ]
+ },
+ "par": {
+  "title": "D. Ruiz applies Maria’s check to two invoices",
+  "status": "built",
+  "notes": [
+   [
+    "One check pays two bills",
+    "D. Ruiz applies $98.57 to water and sewer and $85.63 to stormwater. Clarity also records ACH payments, and the city’s bank moves the money."
+   ],
+   [
+    "What the city is owed, by age",
+    "$515,585 is outstanding. $89,395 of it is more than 30 days old."
+   ],
+   [
+    "Clarity flags shutoff eligibility",
+    "Once an account meets the city’s overdue threshold, Clarity flags it and can store its shutoff order. Staff do not yet have a screen for those orders."
+   ]
+  ]
+ },
+ "plic": {
+  "title": "The city issues Maria’s contractor a business license",
+  "status": "built",
+  "notes": [
+   [
+    "The city issues the license",
+    "A. Price approves the application and issues license BL-2027-0412 with its fee and expiration date."
+   ],
+   [
+    "The license keeps its history",
+    "A. Price can reopen the original application and see the insurance and bond checks made before approval."
+   ],
+   [
+    "Renewal reminders go out on schedule",
+    "If the license stays unpaid, the city sends a past-due notice and flags it for possible lien action."
+   ]
+  ]
+ },
+ "putil": {
+  "title": "Maria pays a higher rate above 4,000 gallons",
+  "status": "built",
+  "notes": [
+   [
+    "One overview for Utilities",
+    "J. Okafor sees customers, open bills, collections and consumption by tier for the cycle."
+   ],
+   [
+    "Staff check unusual readings",
+    "J. Okafor reviews a 19,280-gallon spike and an estimated reading before either account is billed."
+   ],
+   [
+    "Rates start on a set date",
+    "The city chooses when each rate takes effect. Maria’s bill applies the residential water rates to the gallons she used."
+   ]
+  ]
+ },
+ "pproc": {
+  "title": "C. Brandt compares three playground bids",
+  "status": "built",
+  "notes": [
+   [
+    "Weights set before bids open",
+    "C. Brandt gives each scoring criterion a share of 100 points before the city opens the bids."
+   ],
+   [
+    "The lowest price doesn’t win on points",
+    "Greenfield scores 87. Summit, the lowest-priced bidder, scores 83. Greenfield’s bid commits 22% to minority- and women-owned subcontractors."
+   ],
+   [
+    "Award creates the contract",
+    "When C. Brandt confirms the award, the system creates the contract with the awardee, score and value filled in."
+   ]
+  ]
+ },
+ "pproc2": {
+  "title": "PO-2027-118 waits on C. Brandt’s final approval",
+  "status": "built",
+  "notes": [
+   [
+    "Staff follow every order stage",
+    "PO-2027-118 moves from draft through approval, issue, receipt and close. The log names the person who made each change."
+   ],
+   [
+    "The final approval is still open",
+    "The department head and the budget officer have approved. C. Brandt still needs to sign off."
+   ],
+   [
+    "The order covers playground equipment",
+    "The $146,066 purchase order covers the equipment phase of Greenfield’s $438,200 contract."
+   ]
+  ]
+ },
+ "pgl": {
+  "title": "D. Ruiz checks what December billing posted",
+  "status": "built",
+  "notes": [
+   [
+    "Posted entries cannot change",
+    "Finance staff can reverse a posted journal but cannot edit it. The ledger keeps the original."
+   ],
+   [
+    "City bills and payments update the books",
+    "Clarity records what the city is owed when it sends a billing invoice. When D. Ruiz applies Maria’s check, Clarity records the cash and reduces what she owes."
+   ],
+   [
+    "Finance checks that the books balance",
+    "D. Ruiz checks each city fund before closing the accounting period."
+   ]
+  ]
+ },
+ "pap": {
+  "title": "D. Ruiz matches bank payments to the city’s books",
+  "status": "built",
+  "notes": [
+   [
+    "The bank sends the payments",
+    "D. Ruiz exports a bank-transfer (ACH) file and a file the bank uses to verify checks. The bank moves the money."
+   ],
+   [
+    "D. Ruiz checks the bank statement",
+    "Clarity matches bank transactions to the city’s books, including Maria’s $184.20 check. D. Ruiz records the $42 bank fee before closing the month."
+   ],
+   [
+    "Credits, refunds, write-offs and 1099",
+    "Each adjustment needs approval before it posts. At year-end D. Ruiz exports 1099 forms from the same vendor payments."
+   ]
+  ]
+ },
+ "pbud": {
+  "title": "N. Haddad checks funds for the playground",
+  "status": "built",
+  "notes": [
+   [
+    "The contract reserves its budget",
+    "N. Haddad sees $11,800 left on parks capital outlay after the playground contract reserves $438,200. An order over the available amount stops at approval."
+   ],
+   [
+    "Finance tracks wear over time",
+    "Each month Clarity records the scheduled decline in the book value of the city’s assets."
+   ],
+   [
+    "Payroll comes from the city’s provider",
+    "Staff import the provider’s payroll file, and Clarity records the results in the city’s books."
+   ]
+  ]
+ },
+ "phr": {
+  "title": "HR tracks S. Kim’s certification deadline",
+  "status": "built",
+  "notes": [
+   [
+    "HR keeps a job and pay record",
+    "H. Whitfield records each employee’s job and pay grade. HR tracks workforce categories for federal reports."
+   ],
+   [
+    "HR can see how a job changed",
+    "H. Whitfield can see when S. Kim, who reviewed Maria’s plans, moved from inspections to plan review."
+   ],
+   [
+    "Deadlines and workforce reporting",
+    "H. Whitfield tracks due dates for certifications, training and tests. HR produces the federal EEO-4 workforce report by job category."
+   ]
+  ]
+ },
+ "prec": {
+  "title": "E. Vasquez protects Maria’s permit record",
+  "status": "built",
+  "notes": [
+   [
+    "The clerk sees what needs attention",
+    "E. Vasquez checks upcoming deadlines and which records the city must keep or can destroy."
+   ],
+   [
+    "Each record type has a retention rule",
+    "The city keeps deck permits ten years after they close. E. Vasquez sets that rule once for the record type."
+   ],
+   [
+    "A legal hold prevents destruction",
+    "The city must keep the permit until staff lift the hold. If staff later destroy an eligible record, Clarity records the action and its certificate."
+   ]
+  ]
+ },
+ "ppay": {
+  "title": "Maria pays a $350 permit fee by card",
+  "status": "built",
+  "notes": [
+   [
+    "The current rates still apply",
+    "Maria’s 240 sq ft deck costs $300, and plan review adds $50. The proposed July 2027 rates are still waiting for approval."
+   ],
+   [
+    "Compare before approving",
+    "Staff compare every changed line before approval. The approved version records who approved it."
+   ],
+   [
+    "The city’s provider handles cards",
+    "The city uses hosted checkout from Stripe, OpenEdge or Shopify, and the provider holds the card data. Permit card payments do not post to the ledger automatically."
+   ]
+  ]
+ },
+ "ppay2": {
+  "title": "Maria sees her water bill and her permit fee on one page",
+  "status": "built",
+  "notes": [
+   [
+    "One balance, two sources",
+    "Maria sees $259.20 due: $184.20 for utilities and a separate $75 re-inspection fee. Nothing is past due."
+   ],
+   [
+    "Her utility account",
+    "Maria sees the same account 20-4471 that customer service sees and downloads its statement."
+   ],
+   [
+    "Her permit fee",
+    "The re-inspection fee on BLD-2027-0381 appears here the day the inspector adds it."
+   ]
+  ]
+ },
+ "pplat": {
+  "title": "I. Tanaka checks who opened Maria’s permit",
+  "status": "built",
+  "notes": [
+   [
+    "IT checks the log for changes",
+    "Each entry is linked to the one before it, so a broken link shows up when IT reruns the check."
+   ],
+   [
+    "The log shows denied access",
+    "I. Tanaka can see that S. Kim opened Maria’s permit and that J. Okafor in Utilities was refused a finance entry."
+   ],
+   [
+    "Staff use the city’s sign-in",
+    "Staff sign in with their city account and a second verification step. ArcGIS supplies parcel maps, and other systems connect through an API with limited access."
+   ]
+  ]
+ },
+ "pplat2": {
+  "title": "T. Nguyen traces a council report to one permit",
+  "status": "built",
+  "notes": [
+   [
+    "Charts drill to the record",
+    "Staff select a bar and open the permits behind it, including BLD-2027-0381."
+   ],
+   [
+    "Scheduled delivery",
+    "Staff schedule the report to arrive by email as a PDF before each council meeting."
+   ],
+   [
+    "Other departments report from their own work",
+    "Finance prepares government financial statements. HR reports workforce figures, and the clerk exports a list of records the city destroyed."
+   ]
+  ]
+ },
+ "pparks": {
+  "title": "Maria could book a park pavilion",
+  "status": "flight",
+  "notes": [
+   [
+    "Find a park on the map",
+    "The proposed screen helps Maria find an available pavilion near home."
+   ],
+   [
+    "Reserve and pay in one place",
+    "The proposed flow lets Maria choose an open time and see what she would pay after a scholarship."
+   ],
+   [
+    "Parks staff check eligibility",
+    "The work in development would help staff track scholarship funds and confirm that coaches meet screening requirements."
+   ]
+  ]
+ }
+}

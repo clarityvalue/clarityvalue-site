@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site-preview", "runtimeExecutable": "python3", "runtimeArgs": ["tools/preview_server.py", "8792"], "port": 8792 }
+  ]
+}
