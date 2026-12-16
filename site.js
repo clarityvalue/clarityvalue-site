@@ -7,7 +7,7 @@
       ['/land-management', 'Permitting and inspections', 'Applications, reviews, fees, inspections'],
       ['/plan-review', 'Plan review', 'Markup and comment letters'],
       ['/licensing', 'Licensing', 'Business licenses and renewals'],
-      ['/record-requests', 'Records requests', 'Intake, review, delivery']]],
+      ['/record-requests', 'Records requests', 'Intake, review and response']]],
     ['Revenue', [
       ['/billing', 'Billing and receivables', 'Accounts, invoices, payments'],
       ['/utility-billing', 'Utility billing', 'Meters, reads, tiered rates'],

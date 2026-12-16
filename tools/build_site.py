@@ -8,7 +8,7 @@ META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
 V = '1'   # cache key for site.css / site.js / product-screens.css
 
 STATUS = {'live': ('live', 'In use with customers'),
-          'built': ('built', 'Built, turned on per city'),
+          'built': ('built', 'Built and available'),
           'flight': ('dev', 'In development')}
 def status(k):
     c, t = STATUS[k]
@@ -154,7 +154,7 @@ def home():
   <div class="wrap">
     <div class="eyebrow">Software for city, county and state government</div>
     <h1>One system, from the permit counter to the general ledger</h1>
-    <p class="lede">Residents apply, pay and renew in one place. Staff review plans, send bills, buy equipment, pay vendors and close the books in the same system, with one sign-in and one audit trail.</p>
+    <p class="lede">Residents apply, pay and renew in one place. Staff review plans, send bills, buy equipment, approve vendor payments and close the books in the same system, with one sign-in and one audit trail.</p>
     <div class="cta"><a class="cbtn primary" href="/contacts">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#platform">See the platform</a></div>
     <div class="hero-shot">
       <div class="cap"><span>S. Kim reviews Maria’s deck plans inside her permit record.</span>{status("live")}</div>
@@ -171,20 +171,20 @@ def home():
 <section class="sec" id="platform" style="padding-top:24px"><div class="wrap">
   <div class="s-head rv"><div class="eyebrow">The platform</div>
     <h2>Start at the permit counter. Add departments when they are ready.</h2>
-    <p>Cities run permitting, plan review and licensing on Clarity today. Twelve more modules for billing, purchasing, finance, HR and records are built into the same system, and each city turns on the ones it buys.</p></div>
+    <p>Cities run permitting, plan review and licensing on Clarity today. Twelve more modules for billing, purchasing, finance, HR and records are built into the same system. Each city sets up the ones it buys.</p></div>
   <div class="pmap rv">
     <div class="ccard pgroup live"><header><h3>Permitting and licensing</h3>{status("live")}</header><div class="tiles">{live}</div></div>
     <div class="ccard pgroup"><header><h3>Twelve modules a city can turn on</h3>{status("built")}</header><div class="tiles c4">{erp}</div></div>
   </div>
   <div class="spine navy-band on-navy rv">
-    <div><h3>Shared by every module</h3><p>Staff keep the sign-in and the roles they already have.</p></div>
+    <div><h3>Shared platform services</h3><p>Staff keep the sign-in and the roles they already have.</p></div>
     <ul>
       <li>Sign-in and roles<small>Single sign-on, two-step codes</small></li>
       <li>Audit trail<small>Who did what, and when</small></li>
       <li>Card payments<small>Through the city’s provider</small></li>
       <li>Reporting<small>Charts, exports, schedules</small></li>
       <li>Parcel maps<small>Connected to ArcGIS</small></li>
-      <li>External API<small>Scoped access for other systems</small></li>
+      <li>External API<small>Other systems create and check records</small></li>
     </ul>
   </div>
 </div></section>
@@ -192,7 +192,7 @@ def home():
 <section class="sec" id="story" style="background:#fff;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)"><div class="wrap">
   <div class="s-head rv"><div class="eyebrow">One permit, six departments</div>
     <h2>Follow Maria Garcia’s deck permit across the city</h2>
-    <p>Maria files a permit for a deck at 412 Oak Street. The same system holds her water account, her contractor’s business license, the city’s playground purchase and the ledger behind all of them.</p></div>
+    <p>Maria files a permit for a deck at 412 Oak Street. The same system holds her water account, her contractor’s business license, the city’s playground purchase and the general ledger.</p></div>
   <div data-tabs>
     <div class="dtabs" role="tablist" aria-label="Departments">{tabs}</div>
     {panels}
@@ -238,9 +238,9 @@ def home():
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="s-head rv"><div class="eyebrow">Next</div><h2>What we are building now</h2></div>
   <div class="dev rv">
-    <div class="ccard">{status("flight")}<h3>Parks and recreation</h3><p>Residents find a pavilion on the map, reserve a time and pay. Staff track scholarships and coach screening.</p></div>
-    <div class="ccard">{status("flight")}<h3>Grants</h3><p>Staff prepare an application, track the award and tie spending back to the grant.</p></div>
-    <div class="ccard">{status("flight")}<h3>Payroll time</h3><p>Staff record time in Clarity and send it to the city’s payroll provider.</p></div>
+    <div class="ccard">{status("flight")}<h3>Parks and recreation</h3><p>Parks staff review rentals, apply scholarships and check coach eligibility in one place.</p></div>
+    <div class="ccard">{status("flight")}<h3>Grants</h3><p>Grant managers follow an award from progress reports and payments through closeout.</p></div>
+    <div class="ccard">{status("flight")}<h3>Payroll preparation</h3><p>HR reviews time corrections and keeps the approval history before sending payroll to its provider.</p></div>
   </div>
 </div></section>
 {cta()}'''
@@ -263,12 +263,12 @@ def finance():
   <div class="crumb"><a href="/">Clarity Value</a> / Finance</div>
   <div class="eyebrow" style="margin-top:22px">General ledger · Payables and cash · Budget {status("built")}</div>
   <h1>Close the month in the system that sent the bills</h1>
-  <p class="lede">Clarity records what the city is owed when it sends an invoice and records the cash when staff apply a payment. Finance checks each fund, matches the bank statement and closes the period without re-keying another department’s work.</p>
+  <p class="lede">Clarity records what the city is owed when it sends an invoice and records the cash when staff apply a payment. Finance checks each fund, matches the bank statement and closes the period.</p>
   <div class="cta"><a class="cbtn primary" href="/contacts?topic=finance">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#ledger">See the screens</a></div>
 </div></section>
 <nav class="jump" aria-label="On this page"><div class="wrap"><a href="#ledger">General ledger</a><a href="#payables">Payables and cash</a><a href="#budget">Budget and assets</a><a href="#connects">What it connects to</a></div></nav>
 {mod("ledger", "General ledger", "pgl", "D. Ruiz checks what December billing posted",
-     "Each city fund has its own accounts. Billing and payments post to them as staff work, and finance reviews the result before closing the period.",
+     "Each city fund has its own accounts. Posting rules set by the city decide how invoices and applied payments reach the ledger, and finance reviews the result before closing the period.",
      [("Funds and accounts", "A chart of accounts organized by fund, with fiscal years and accounting periods."),
       ("Journals", "Manual and system journals. A posted journal can be reversed, never edited."),
       ("Posting rules", "The city sets which accounts each kind of bill and payment posts to."),
@@ -277,9 +277,9 @@ def finance():
       ("Periods", "Finance opens and closes each accounting period by fiscal year.")])}
 {mod("payables", "Payables and cash", "pap", "D. Ruiz matches bank payments to the city’s books",
      "Vendor invoices move from entry to approval to a payment run. The city’s bank moves the money, and Clarity matches the statement when it arrives.",
-     [("Vendor invoices", "Entered against a vendor and a purchase order, then approved for payment."),
+     [("Vendor invoices", "Entered for a vendor, approved, then included in a payment run."),
       ("Payment runs", "Approved invoices are grouped into a run for checks or bank transfer."),
-      ("Bank files", "Clarity exports an ACH file and a check-verification file for the city’s bank."),
+      ("Bank files", "Clarity exports an ACH file and a positive-pay file. The city’s bank moves the money."),
       ("Bank matching", "Statement lines are matched to the books. Fees and differences are recorded before close."),
       ("Adjustments", "Credit memos, refunds and write-offs each need approval before they post."),
       ("1099 export", "Year-end 1099 forms come from the same vendor payments.")])}
@@ -295,7 +295,7 @@ def finance():
   <div class="s-head rv" style="margin-bottom:28px"><div class="eyebrow">What it connects to</div><h2>Finance sees the work other departments already did</h2></div>
   <div class="connect rv">
     {tile('cycle', 'Billing and receivables', 'Invoices and payments post to the ledger', '/billing')}
-    {tile('drop', 'Utility billing', 'A billing run posts as one entry', '/utility-billing')}
+    {tile('drop', 'Utility billing', 'Sent invoices record to the ledger', '/utility-billing')}
     {tile('tag', 'Procurement', 'Purchase orders reserve budget', '/procurement')}
     {tile('chart', 'Reporting', 'Statements, exports and schedules', '/reports')}
   </div>
