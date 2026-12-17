@@ -1,0 +1,497 @@
+{
+ "billing": {
+  "title": "Billing and receivables | Clarity Value",
+  "desc": "Manage customer accounts, recurring billing, invoices, recorded payments and receivables aging in one system for local government.",
+  "crumb": "Billing",
+  "eyebrow": "Customer accounts · Billing cycles · Receivables",
+  "h1": "Customer service sends the bill and sees it paid",
+  "punch": "Every charge, invoice and payment stays on the same account. Customer service answers the question without sending residents elsewhere.",
+  "lede": "Clarity keeps utility bills, other city invoices and renewals on one customer account. Staff run billing, record payments and see what the city is still owed.",
+  "sections": [
+   {
+    "anchor": "accounts",
+    "eyebrow": "Customer accounts",
+    "pid": "pacct",
+    "voice": "Maria’s bills, in one place.",
+    "lede": "Customer service opens one account to see current balances, recent invoices and the last payment. Residents receive a PDF bill they can return with a mailed check.",
+    "feats": [
+     [
+      "Account history",
+      "Staff see invoices, balances and payments together on the customer account."
+     ],
+     [
+      "Printable bills",
+      "Each bill can produce a PDF the resident can keep or return with payment."
+     ],
+     [
+      "Utility invoices",
+      "Metered service charges appear beside the resident’s other city invoices."
+     ],
+     [
+      "Other invoices",
+      "One-time city charges stay visible on the same customer account."
+     ],
+     [
+      "Renewal charges",
+      "Date-triggered renewals open on the account when they become due."
+     ],
+     [
+      "Service answers",
+      "Customer service can answer balance questions from one account view."
+     ]
+    ]
+   },
+   {
+    "anchor": "billing-runs",
+    "eyebrow": "Billing runs",
+    "pid": "pbill",
+    "voice": "The exceptions stay out of the mail.",
+    "lede": "Staff start a billing run or schedule it for the city’s chosen cycle. Exceptions stay on hold while the ready invoices go out.",
+    "feats": [
+     [
+      "Scheduled cycles",
+      "Billing runs can repeat monthly, quarterly or annually on the city’s schedule."
+     ],
+     [
+      "Manual starts",
+      "Authorized staff can start a billing run when the city is ready."
+     ],
+     [
+      "Exception holds",
+      "Invoices with a reading or account issue stay out of the outgoing batch."
+     ],
+     [
+      "Standard charges",
+      "The city sets the charges that repeat for each billing cycle."
+     ],
+     [
+      "One-time bills",
+      "Staff send a separate invoice for a charge that does not repeat."
+     ],
+     [
+      "Accounting entry",
+      "Sent invoices are recorded together in one accounting entry."
+     ]
+    ]
+   },
+   {
+    "anchor": "receivables",
+    "eyebrow": "Receivables aging",
+    "pid": "par",
+    "voice": "One check pays two bills.",
+    "lede": "Finance records checks, mailed payments, in-person payments and ACH reported by the bank. Staff apply the money and review outstanding balances by age.",
+    "feats": [
+     [
+      "Split payment",
+      "One recorded payment can be applied across more than one invoice."
+     ],
+     [
+      "Payment sources",
+      "Staff record checks, ACH, mailed and in-person payments received by the city."
+     ],
+     [
+      "Bank movement",
+      "The city’s bank moves ACH funds while Clarity records the payment."
+     ],
+     [
+      "Aging view",
+      "Finance sees outstanding receivables grouped by how long they have been due."
+     ],
+     [
+      "Overdue thresholds",
+      "The city sets the overdue threshold used to flag shutoff eligibility."
+     ],
+     [
+      "Account balance",
+      "Each applied payment reduces what the customer still owes."
+     ]
+    ]
+   }
+  ],
+  "connects": [
+   [
+    "Utility billing",
+    "Meter charges become customer invoices",
+    "/utility-billing"
+   ],
+   [
+    "Finance",
+    "Invoices and payments reach the ledger",
+    "/finance"
+   ],
+   [
+    "Payments",
+    "Card checkout covers assessed fees",
+    "/payments"
+   ],
+   [
+    "Licensing",
+    "Renewals and notices follow due dates",
+    "/licensing"
+   ]
+  ],
+  "cta_h": "Bring one account from bill to payment",
+  "cta_p": "Bring one billing cycle and a recent account with a payment or exception. We will show the invoice, account history, aging and ledger entry."
+ },
+ "payments": {
+  "title": "Card payments | Clarity Value",
+  "desc": "Let residents pay fees by card through the city’s own payment provider and see permit and utility balances in one place.",
+  "crumb": "Payments",
+  "eyebrow": "Card payments · Resident balances",
+  "h1": "Maria pays the city through its own provider",
+  "punch": "Maria sees every amount before checkout. The city’s payment provider handles the card.",
+  "lede": "Clarity calculates the approved fee and sends the resident to hosted card checkout with the city’s provider. The resident can also see utility and permit balances together before paying.",
+  "sections": [
+   {
+    "anchor": "card-checkout",
+    "eyebrow": "Card checkout",
+    "pid": "ppay",
+    "voice": "She sees the fee before she pays.",
+    "lede": "Current fee schedules determine what Maria owes for her permit. Her card payment runs through the city’s own card provider.",
+    "feats": [
+     [
+      "Current rates",
+      "The assessed fee uses the schedule version in effect for that date."
+     ],
+     [
+      "Fee details",
+      "Maria sees each assessed line that makes up the amount due."
+     ],
+     [
+      "Change review",
+      "Staff compare changed fee lines before a new schedule version is approved."
+     ],
+     [
+      "Approval record",
+      "Each approved fee version records who approved the change."
+     ],
+     [
+      "Hosted checkout",
+      "Card checkout runs through the city’s configured payment provider."
+     ],
+     [
+      "Checkout status",
+      "Clarity records whether the provider checkout completed or failed."
+     ]
+    ]
+   },
+   {
+    "anchor": "resident-balance",
+    "eyebrow": "Resident balance",
+    "pid": "ppay2",
+    "voice": "One balance. Two departments.",
+    "lede": "Maria sees what she owes for utilities and a permit without searching two systems. Each charge still keeps its source and record.",
+    "feats": [
+     [
+      "Combined balance",
+      "Utility charges and permit fees appear together in the resident’s balance."
+     ],
+     [
+      "Separate sources",
+      "Each amount stays tied to its utility account or permit record."
+     ],
+     [
+      "Utility account",
+      "Maria sees the same customer account used by the city’s service staff."
+     ],
+     [
+      "Statement download",
+      "The resident can download the statement for her utility account."
+     ],
+     [
+      "Permit fees",
+      "A new inspection or permit fee appears with its related record."
+     ],
+     [
+      "Due status",
+      "Maria can see which charges are due and which are past due."
+     ]
+    ]
+   }
+  ],
+  "connects": [
+   [
+    "Billing",
+    "Recorded charges stay on the account",
+    "/billing"
+   ],
+   [
+    "Utility billing",
+    "Utility balances appear before checkout",
+    "/utility-billing"
+   ],
+   [
+    "Land management",
+    "Permit fees stay with the record",
+    "/land-management"
+   ],
+   [
+    "Licensing",
+    "License fees reach resident checkout",
+    "/licensing"
+   ]
+  ],
+  "cta_h": "Follow one fee through the resident experience",
+  "cta_p": "Bring the city’s current fee schedule and payment-provider setup. We will follow one resident balance from assessment through hosted card checkout."
+ },
+ "procurement": {
+  "title": "Procurement and vendor contracts | Clarity Value",
+  "desc": "Run weighted bid scoring, awards, vendor contracts and purchase orders with approvals, receipts and a complete change log.",
+  "crumb": "Procurement",
+  "eyebrow": "Solicitations · Vendor contracts · Purchase orders",
+  "h1": "Purchasing follows the bid through the final order",
+  "punch": "The score explains the award. The order shows exactly who still needs to approve.",
+  "lede": "Clarity keeps solicitation criteria, bid scores, awards, contracts and purchase orders connected. Purchasing can follow the commitment from evaluation through receipt and close.",
+  "sections": [
+   {
+    "anchor": "bid-scoring",
+    "eyebrow": "Bid scoring",
+    "pid": "pproc",
+    "voice": "The lowest price doesn’t win on points.",
+    "lede": "Purchasing sets the scoring weights before bids open and records each evaluator’s scores. Confirming the award creates the vendor contract with the decision already attached.",
+    "feats": [
+     [
+      "Scoring weights",
+      "Each criterion receives its share of 100 points before bids are opened."
+     ],
+     [
+      "Bid comparison",
+      "Purchasing compares every bidder against the same weighted criteria."
+     ],
+     [
+      "Evaluator scores",
+      "Recorded scores show how each bid reached its final total."
+     ],
+     [
+      "Price context",
+      "Staff see price beside the weighted score instead of treating price as the only factor."
+     ],
+     [
+      "MWBE commitments",
+      "The bid records its minority-owned and women-owned subcontracting commitment."
+     ],
+     [
+      "Award contract",
+      "Confirming the award creates the contract with vendor, score and value filled in."
+     ]
+    ]
+   },
+   {
+    "anchor": "purchase-orders",
+    "eyebrow": "Purchase orders",
+    "pid": "pproc2",
+    "voice": "The order knows who still has to sign.",
+    "lede": "A purchase order moves from draft through approval, issue, receipt and close. The record shows who made each change and who must act next.",
+    "feats": [
+     [
+      "Approval path",
+      "Department, budget and final approvals stay visible on the purchase order."
+     ],
+     [
+      "Open decision",
+      "Purchasing can see which approver still needs to act."
+     ],
+     [
+      "Order stages",
+      "Each order moves through draft, approval, issue, receipt and close."
+     ],
+     [
+      "Change log",
+      "The log names the person who made each purchase-order change."
+     ],
+     [
+      "Contract link",
+      "The purchase order stays tied to its vendor contract and covered phase."
+     ],
+     [
+      "Receipt record",
+      "Staff record receipt before the purchase order can move toward close."
+     ]
+    ]
+   }
+  ],
+  "connects": [
+   [
+    "Finance",
+    "Orders reserve budget before commitment",
+    "/finance"
+   ],
+   [
+    "Platform",
+    "Approvals and access stay recorded",
+    "/platform"
+   ],
+   [
+    "Records management",
+    "Contracts follow city retention rules",
+    "/records-management"
+   ]
+  ],
+  "cta_h": "Bring one award and its approval path",
+  "cta_p": "Bring a recent solicitation, scoring sheet and purchase-order approval path. We will trace the flow from bid weights through receipt and close."
+ },
+ "human-resources": {
+  "title": "Human resources | Clarity Value",
+  "desc": "Track employee positions, pay grades, personnel actions, compliance deadlines and EEO-4 workforce reporting.",
+  "crumb": "Human resources",
+  "eyebrow": "Employees · Positions · Compliance",
+  "h1": "HR keeps every employee deadline in view",
+  "punch": "A deadline should not disappear into a personnel file. HR sees it before it becomes a problem.",
+  "lede": "Clarity keeps each employee’s position, pay grade and personnel history together. HR tracks certification, training and testing dates and prepares EEO-4 workforce reporting.",
+  "sections": [
+   {
+    "anchor": "employee-records",
+    "eyebrow": "Employee records",
+    "pid": "phr",
+    "voice": "The deadline HR doesn’t have to remember.",
+    "lede": "HR can see where an employee works, how the job changed and which requirement is due next. Workforce categories stay ready for federal reporting.",
+    "feats": [
+     [
+      "Employee records",
+      "HR keeps each employee’s position, pay grade and workforce category together."
+     ],
+     [
+      "Position history",
+      "Personnel actions show when an employee changes jobs or departments."
+     ],
+     [
+      "Pay grades",
+      "Each position record carries the employee’s assigned pay grade."
+     ],
+     [
+      "Certification dates",
+      "HR tracks when an employee certification is due."
+     ],
+     [
+      "Training deadlines",
+      "Training and testing requirements stay visible with their due dates."
+     ],
+     [
+      "EEO-4 reporting",
+      "HR prepares workforce figures by the job categories required for EEO-4."
+     ]
+    ]
+   }
+  ],
+  "connects": [
+   [
+    "Finance",
+    "Provider payroll files reach the ledger",
+    "/finance"
+   ],
+   [
+    "Platform",
+    "Staff identity and access stay recorded",
+    "/platform"
+   ],
+   [
+    "Records management",
+    "Personnel records follow retention rules",
+    "/records-management"
+   ]
+  ],
+  "cta_h": "Bring one employee record and one deadline",
+  "cta_p": "Bring one job classification, a personnel action and a certification deadline. We will show the employee history and EEO-4 reporting fields."
+ },
+ "platform": {
+  "title": "Platform and security | Clarity Value",
+  "desc": "Give city staff secure sign-in, access logs, scoped system connections and reports that drill back to the underlying work.",
+  "crumb": "Platform",
+  "eyebrow": "Access control · Audit trail · Reporting",
+  "h1": "IT sees who accessed the city’s work",
+  "punch": "Access is earned, recorded and reviewable. Reports still lead back to the work behind them.",
+  "lede": "Clarity gives each city department its own workspace, teams and access rules. IT can review access events while staff report on the records they are allowed to see.",
+  "sections": [
+   {
+    "anchor": "access",
+    "eyebrow": "Access control",
+    "pid": "pplat",
+    "voice": "Every open, every change, every refusal. Logged.",
+    "lede": "Staff sign in with the city’s identity system and a second verification step. The access log records sensitive reads and refused attempts for review.",
+    "feats": [
+     [
+      "City sign-in",
+      "Staff can sign in through Microsoft Entra or the city’s SAML provider."
+     ],
+     [
+      "Second factor",
+      "Time-based verification and recovery codes add a second sign-in step."
+     ],
+     [
+      "Team access",
+      "Workspaces, teams and record rules control which city work each person can reach."
+     ],
+     [
+      "Access log",
+      "IT reviews sensitive reads and refused attempts in one workspace log."
+     ],
+     [
+      "Chain check",
+      "IT can verify the access log’s hash chain and find a broken link."
+     ],
+     [
+      "Scoped API",
+      "Machine credentials limit API access by workspace, record type and allowed action."
+     ]
+    ]
+   },
+   {
+    "anchor": "reporting",
+    "eyebrow": "City reporting",
+    "pid": "pplat2",
+    "voice": "Every number leads back to a record.",
+    "lede": "Charts lead staff back to the records behind each result. Scheduled reports can arrive by email as a PDF on the city’s chosen cadence.",
+    "feats": [
+     [
+      "Record drilldown",
+      "Staff select a chart result and open the records behind it."
+     ],
+     [
+      "Scheduled reports",
+      "Reports can run weekly, quarterly or yearly on a saved schedule."
+     ],
+     [
+      "PDF delivery",
+      "A scheduled report can arrive by email as a PDF."
+     ],
+     [
+      "Access rules",
+      "Charts and exports leave out records the report owner cannot access."
+     ],
+     [
+      "Finance reports",
+      "Finance prepares government financial statements from the ledger and budget."
+     ],
+     [
+      "Department outputs",
+      "HR reports workforce figures while clerks export records-destruction lists."
+     ]
+    ]
+   }
+  ],
+  "connects": [
+   [
+    "Land management",
+    "Permit records support citywide reporting",
+    "/land-management"
+   ],
+   [
+    "Finance",
+    "Ledger and budget produce statements",
+    "/finance"
+   ],
+   [
+    "Human resources",
+    "Workforce categories produce EEO-4 figures",
+    "/human-resources"
+   ],
+   [
+    "Records management",
+    "Destruction records support clerk exports",
+    "/records-management"
+   ]
+  ],
+  "cta_h": "Bring one access question and one report",
+  "cta_p": "Bring your sign-in requirements, current staff roles and one recurring council report. We will trace access and drill the report back to its records."
+ }
+}
