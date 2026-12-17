@@ -67,7 +67,9 @@
       var ui = shot.querySelector('.ui.zw'); if (!ui) return;
       if (!ui.dataset.w) { ui.dataset.w = parseFloat(ui.style.width) || 1180; }
       var w = +ui.dataset.w, hasSide = !!ui.querySelector('.side');
-      if (phone) { var nw = hasSide ? w - 208 : w; ui.style.width = nw + 'px'; ui.style.zoom = Math.max(shot.clientWidth / nw, 0.62); }
+      var crop = !!shot.closest('.crop');
+      if (crop) { var cw = hasSide ? w - 208 : w; ui.style.width = cw + 'px'; ui.style.zoom = shot.clientWidth / cw; }
+      else if (phone) { var nw = hasSide ? w - 208 : w; ui.style.width = nw + 'px'; ui.style.zoom = Math.max(shot.clientWidth / nw, 0.62); }
       else { ui.style.width = w + 'px'; ui.style.zoom = shot.clientWidth / w; }
     });
   }
@@ -82,6 +84,23 @@
         document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
       });
       if (focus) t.focus(); fit();
+    }
+    /* autoplay: advances while on screen, stops for good once the visitor takes over */
+    var dur = +root.dataset.autoplay || 0, timer = null, stage = root.closest('.stage') || root;
+    var calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function stop() { clearInterval(timer); timer = null; stage.removeAttribute('data-playing'); }
+    function play() {
+      if (!dur || calm || timer) return;
+      stage.style.setProperty('--dur', dur + 'ms'); stage.setAttribute('data-playing', '');
+      timer = setInterval(function () {
+        var i = tabs.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; });
+        pick(tabs[(i + 1) % tabs.length]);
+      }, dur);
+    }
+    if (dur && !calm && 'IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (dur) { e.isIntersecting ? play() : stop(); } }); }, { threshold: 0.25 });
+      seen.observe(root);
+      ['pointerdown', 'keydown', 'focusin'].forEach(function (ev) { root.addEventListener(ev, function (e) { if (e.isTrusted) { dur = 0; stop(); } }); });
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { pick(t); });

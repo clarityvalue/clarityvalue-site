@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '1'   # cache key for site.css / site.js / product-screens.css
+V = '3'   # cache key for site.css / site.js / product-screens.css
 
 STATUS = {'live': ('live', 'In use with customers'),
           'built': ('built', 'Built and available'),
@@ -44,6 +44,12 @@ def screen(pid, swipe=True):
     s = (ROOT / 'screens' / f'{pid}.html').read_text()
     sw = '<div class="swipe" aria-hidden="true">Swipe the screen to see more →</div>' if swipe else ''
     return f'<div class="cvs" role="img" aria-label="Clarity screen: {html.escape(META[pid]["title"])}. Sample data.">{s}</div>{sw}'
+
+def tease(pid, wash, cls=""):
+    """A cropped product screen floating on a painted wash: sidebar and browser chrome dropped, bleeding off the tile."""
+    s = (ROOT / 'screens' / f'{pid}.html').read_text()
+    return (f'<div class="tease {cls}" style="--wash:url(art/{wash}.webp)" role="img" aria-label="Clarity screen: {html.escape(META[pid]["title"])}. Sample data.">'
+            f'<div class="cvs crop">{s}</div></div>')
 
 def notes(pid, override=None):
     items = override or META[pid]['notes']
@@ -94,8 +100,8 @@ def page(path, title, desc, body, canonical):
     (ROOT / path).write_text(out)
     print(path, len(out))
 
-def cta(h="Bring one process. See it run in Clarity.",
-        p="Bring a permit type, a billing cycle or a purchase order. We will show how it moves through Clarity and what it takes to set up your first department."):
+def cta(h="Bring one workflow. We’ll be live in three weeks.",
+        p="Start with one team and one workflow. We bring the platform. You bring the statute, the rulebook and the people who do the work."):
     return f'''<section class="cta-band"><div class="wrap">
   <div><h2>{h}</h2><p>{p}</p></div>
   <div class="act"><a class="cbtn primary" href="/contacts">Request a walkthrough {ARROW}</a>
@@ -108,73 +114,120 @@ LOGOS = [("nyc", "New York City"), ("georgia-dhs", "Georgia Department of Human 
          ("aurora-il", "City of Aurora, IL"), ("orange-county-ny", "Orange County, NY"), ("north-miami", "City of North Miami"),
          ("riviera-beach", "City of Riviera Beach"), ("granite-falls", "Granite Falls"), ("ga-opb", "Georgia Office of Planning and Budget")]
 
-STORY = [  # (tab kicker, tab label, screen id, link, link label)
-    ("Building", "Review the plans", "plive2", "/plan-review", "Plan review"),
-    ("Utilities", "Bill the water account", "putil", "/utility-billing", "Utility billing"),
-    ("Customer service", "Apply the payment", "par", "/billing", "Billing and receivables"),
-    ("Purchasing", "Score the bids", "pproc", "/procurement", "Procurement"),
-    ("Finance", "Close the month", "pgl", "/finance", "Finance"),
-    ("IT", "See who opened the record", "pplat", "/platform", "Platform and security"),
+STORY = [  # (tab kicker, tab label, screen id, link, link label, wash, voice line)
+    ("Building", "Review the plans", "plive2", "/plan-review", "Plan review", "wash-mod-land", "The plans never leave the permit."),
+    ("Utilities", "Bill the water account", "putil", "/utility-billing", "Utility billing", "wash-mod-reports", "The meter read becomes the bill."),
+    ("Customer service", "Apply the payment", "par", "/billing", "Billing and receivables", "wash-mod-licensing", "One check pays two bills."),
+    ("Purchasing", "Score the bids", "pproc", "/procurement", "Procurement", "wash-mod-hr", "The lowest price doesn’t win on points."),
+    ("Finance", "Close the month", "pgl", "/finance", "Finance", "wash-mod-budget", "Posted entries can’t be edited. That’s the point."),
+    ("IT", "See who opened the record", "pplat", "/platform", "Platform and security", "wash-mod-foia", "Every open, every change, every refusal. Logged."),
 ]
 
 def home():
     tabs = ''.join(
-        f'<button role="tab" id="t-{s}" aria-controls="p-{s}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><small>{k}</small>{l}</button>'
-        for i, (k, l, s, _, _) in enumerate(STORY))
+        f'<button role="tab" id="t-{s}" aria-controls="p-{s}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><small>{k}</small>{l}<i class="prog" aria-hidden="true"></i></button>'
+        for i, (k, l, s, *_) in enumerate(STORY))
     panels = ''.join(f'''<div class="panel" role="tabpanel" id="p-{s}" aria-labelledby="t-{s}"{"" if i == 0 else " hidden"}>
-  <div class="panel-h"><div><div class="eyebrow">{status(META[s]["status"])}</div><h3 style="margin-top:12px">{META[s]["title"]}</h3></div>
-  <a class="tlink" href="{href}">{ll} {ARROW}</a></div>
-  {screen(s)}
-  {notes(s)}
-</div>''' for i, (k, l, s, href, ll) in enumerate(STORY))
+  {tease(s, wash)}
+  <div class="ccard float">{status(META[s]["status"])}
+    <h3>{voice}</h3>
+    <p>{META[s]["title"]}.</p>
+    <ul>{"".join(f"<li>{h}</li>" for h, _ in META[s]["notes"])}</ul>
+    <a class="tlink" href="{href}">See {ll[0].lower() + ll[1:]} {ARROW}</a></div>
+</div>''' for i, (k, l, s, href, ll, wash, voice) in enumerate(STORY))
 
-    live = ''.join([
-        tile('flow', 'Permitting and inspections', 'Applications, reviews, fees, inspections', '/land-management', True),
-        tile('eye', 'Plan review', 'Markup and comment letters', '/plan-review', True),
-        tile('badge', 'Licensing', 'Applications, issuance, renewals', '/licensing', True),
-        tile('portal', 'Applicant portal', 'Residents file, pay and track', '/land-management', True)])
-    erp = ''.join([
-        tile('user', 'Customer accounts', 'One account per resident or business', '/billing'),
-        tile('cycle', 'Billing', 'Cycles, invoices, renewals', '/billing'),
-        tile('clock', 'Accounts receivable', 'Payments, aging, shutoff eligibility', '/billing'),
-        tile('badge', 'Business licensing', 'Licenses, liens, notices', '/licensing'),
-        tile('drop', 'Utility billing', 'Meters, reads, tiered rates', '/utility-billing'),
-        tile('tag', 'Procurement', 'Bid requests, scoring, purchase orders', '/procurement'),
-        tile('grid', 'General ledger', 'Funds, journals, trial balance', '/finance'),
-        tile('bank', 'Payables and cash', 'Vendor payments, bank matching, 1099', '/finance'),
-        tile('chart', 'Budget', 'Amendments, reserved funds, assets', '/finance'),
-        tile('brief', 'Vendor contracts', 'Contracts, clauses, phases', '/procurement'),
-        tile('people', 'HR', 'Employees, jobs, certifications', '/human-resources'),
-        tile('folder', 'Records management', 'Retention, holds, destruction', '/records-management')])
-    logos = ''.join(f'<div><img src="art/customers/{f}.png" alt="{n}" loading="lazy"></div>' for f, n in LOGOS)
+    live = ''.join(f'<a class="irow" href="{h}"><b>{n}</b><span>{d}</span>{ARROW}</a>' for n, d, h in [
+        ('Permitting and inspections', 'Applications, reviews, fees and inspections on one record.', '/land-management'),
+        ('Plan review', 'Markup, parallel department sign-off and the comment letter.', '/plan-review'),
+        ('Licensing', 'Applications, issuance and renewals with their history.', '/licensing'),
+        ('Applicant portal', 'Residents file, pay and track without calling the counter.', '/land-management')])
+    erp = ''.join(f'<a href="{h}"><b>{n}</b><span>{d}</span></a>' for n, d, h in [
+        ('Customer accounts', 'One account per resident or business', '/billing'),
+        ('Billing', 'Cycles, invoices, renewals', '/billing'),
+        ('Accounts receivable', 'Payments, aging, shutoff eligibility', '/billing'),
+        ('Business licensing', 'Licenses, liens, notices', '/licensing'),
+        ('Utility billing', 'Meters, reads, tiered rates', '/utility-billing'),
+        ('Procurement', 'Bid requests, scoring, purchase orders', '/procurement'),
+        ('General ledger', 'Funds, journals, trial balance', '/finance'),
+        ('Payables and cash', 'Vendor payments, bank matching, 1099', '/finance'),
+        ('Budget', 'Amendments, reserved funds, assets', '/finance'),
+        ('Vendor contracts', 'Contracts, clauses, phases', '/procurement'),
+        ('HR', 'Employees, jobs, certifications', '/human-resources'),
+        ('Records management', 'Retention, holds, destruction', '/records-management')])
+    logos = ''.join(f'<div><img src="art/customers/{f}.png" alt="{n}"></div>' for f, n in LOGOS)
+    coats = ''.join(f'<span style="--r:{r}deg;--d:{i}"><i></i>{n}<em>Sign in</em></span>' for i, (n, r) in enumerate(
+        [("Permits", -3), ("Licensing", 2), ("Utility billing", -1.5), ("Purchasing", 3), ("Finance", -2.5), ("HR", 1.5), ("Records", -1)]))
 
     body = f'''
 <section class="hero">
-  <div class="hero-bg">{SUN}</div>
+  <div class="hero-bg"><div class="hero-wash"></div>{SUN}</div>
   <div class="wrap">
-    <div class="eyebrow">Software for city, county and state government</div>
+    <div class="eyebrow">Software for city, county and state government · Built in Miami</div>
     <h1>One system, from the permit counter to the general ledger</h1>
-    <p class="lede">Residents apply, pay and renew in one place. Staff review plans, send bills, buy equipment, approve vendor payments and close the books in the same system, with one sign-in and one audit trail.</p>
-    <div class="cta"><a class="cbtn primary" href="/contacts">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#platform">See the platform</a></div>
-    <div class="hero-shot">
-      <div class="cap"><span>S. Kim reviews Maria’s deck plans inside her permit record.</span>{status("live")}</div>
-      {screen("plive2")}
-    </div>
+    <p class="punch">Not seven companies in a trench coat.</p>
+    <p class="lede">Residents apply, pay and renew in one place. Staff review plans, send bills and close the books in the same system. One product, one sign-in, one team that answers the email.</p>
+    <div class="cta"><a class="cbtn primary" href="/contacts">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#argument">Why one system</a></div>
   </div>
 </section>
+<section class="stage" id="story"><div class="wrap" data-tabs data-autoplay="7000">
+  <p class="stage-k">Follow one deck permit across the city</p>
+  <div class="dtabs thread" role="tablist" aria-label="Departments">{tabs}</div>
+  <div class="panels">{panels}</div>
+  <p class="sample">Sample records from a fictional city.</p>
+</div></section>
 
-<section class="sec after-hero" id="customers"><div class="wrap">
+<section class="sec tight" id="customers"><div class="wrap">
   <div class="logos-h"><div class="eyebrow">Agencies working with Clarity</div></div>
   <div class="logos rv">{logos}</div>
 </div></section>
 
-<section class="sec" id="platform" style="padding-top:24px"><div class="wrap">
+<section class="breath" id="argument"><div class="wrap rv">
+  <div class="eyebrow">The argument</div>
+  <p class="big">Most gov-tech platforms are seven companies in a trench coat.</p>
+  <p class="small">Bought one at a time and stitched together. Different codebases, different databases, different login screens, one logo on top.</p>
+</div></section>
+<section class="sec" style="padding-top:72px"><div class="wrap">
+  <div class="versus rv">
+    <div class="ccard vs-a">
+      <div class="vs-k">The roll-up</div>
+      <div class="coat" aria-hidden="true">{coats}</div>
+      <ul>
+        <li>Acquired products with separate codebases behind one marketing site.</li>
+        <li>A different login for permits, for billing and for finance.</li>
+        <li>Nightly exports between databases. The live dashboard shows yesterday.</li>
+        <li>Every change to a form is a professional-services ticket.</li>
+      </ul>
+    </div>
+    <div class="vs-b navy-band">
+      <div class="vs-k">Clarity Value</div>
+      <h3>One product. One codebase. One data model.</h3>
+      <div class="one" aria-hidden="true"><span><i></i>City of Example<em>Sign in once</em></span>
+        <div><b>Permits</b><b>Licensing</b><b>Utility billing</b><b>Purchasing</b><b>Finance</b><b>HR</b><b>Records</b></div></div>
+      <ul>
+        <li>Every module ships from the same codebase, by the same team.</li>
+        <li>One sign-in for staff. One account for residents.</li>
+        <li>Reports read the same database staff are working in.</li>
+        <li>A clerk can re-route a workflow on a Tuesday afternoon.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec wide" id="platform"><div class="wrap">
   <div class="s-head rv"><div class="eyebrow">The platform</div>
     <h2>Start at the permit counter. Add departments when they are ready.</h2>
-    <p>Cities run permitting, plan review and licensing on Clarity today. Twelve more modules for billing, purchasing, finance, HR and records are built into the same system. Each city sets up the ones it buys.</p></div>
-  <div class="pmap rv">
-    <div class="ccard pgroup live"><header><h3>Permitting and licensing</h3>{status("live")}</header><div class="tiles">{live}</div></div>
-    <div class="ccard pgroup"><header><h3>Twelve modules a city can turn on</h3>{status("built")}</header><div class="tiles c4">{erp}</div></div>
+    <p>Cities run permitting, plan review and licensing on Clarity today. Twelve more modules are built into the same system. Nobody makes a second platform decision.</p></div>
+  <div class="pindex">
+    <div class="rv">
+      <div class="pi-h"><h3>Permitting and licensing</h3>{status("live")}</div>
+      <div class="irows">{live}</div>
+      <div class="pi-h" style="margin-top:44px"><h3>Twelve more, already built</h3>{status("built")}</div>
+      <div class="ilist">{erp}</div>
+    </div>
+    <div class="rv pi-art">
+      {tease("pgl", "wash-mod-budget", "tall")}
+      <p class="cap">The general ledger, in the same system as the permit counter.</p>
+    </div>
   </div>
   <div class="spine navy-band on-navy rv">
     <div><h3>Shared platform services</h3><p>Staff keep the sign-in and the roles they already have.</p></div>
@@ -189,63 +242,61 @@ def home():
   </div>
 </div></section>
 
-<section class="sec" id="story" style="background:#fff;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)"><div class="wrap">
-  <div class="s-head rv"><div class="eyebrow">One permit, six departments</div>
-    <h2>Follow Maria Garcia’s deck permit across the city</h2>
-    <p>Maria files a permit for a deck at 412 Oak Street. The same system holds her water account, her contractor’s business license, the city’s playground purchase and the general ledger.</p></div>
-  <div data-tabs>
-    <div class="dtabs" role="tablist" aria-label="Departments">{tabs}</div>
-    {panels}
-  </div>
-  <p class="sample">Screens show a fictional city and sample records.</p>
-</div></section>
-
-<section class="sec" id="growth"><div class="wrap">
+<section class="sec" id="growth" style="background:#fff;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)"><div class="wrap">
   <div class="s-head rv"><div class="eyebrow">How cities start</div>
-    <h2>A city starts with one department and adds the next</h2>
-    <p>Building goes first. When Planning joins, it gets its own workspace. When Utilities buys billing, Clarity turns that module on for the same city account. Nothing is reinstalled and existing records stay where they are.</p></div>
+    <h2>One workflow is the beginning. We earn the next department.</h2>
+    <p>Building goes first. When Planning joins, it gets its own workspace. When Utilities buys billing, we turn that module on for the same city account. Nothing is reinstalled, and the records already in Clarity stay where they are.</p></div>
   <div class="steps rv">
     <div class="ccard step"><div class="n">Step 1</div><h3>Start</h3><p>Building Division</p>
-      <ul><li>Workflow engine</li><li>Forms and rules</li><li>Applicant portal</li><li>Plan review</li></ul></div>
+      <ul><li class="new">Workflow engine</li><li class="new">Forms and rules</li><li class="new">Applicant portal</li><li class="new">Plan review</li></ul></div>
     <div class="ccard step"><div class="n">Step 2</div><h3>Add a department</h3><p>Planning joins</p>
-      <ul><li>Permitting and plan review</li><li class="new">Planning workspace</li><li class="new">Parcel maps</li><li class="new">Reporting</li></ul></div>
+      <ul><li class="new">Planning workspace</li><li class="new">Parcel maps</li><li class="new">Reporting</li></ul></div>
     <div class="ccard step"><div class="n">Step 3</div><h3>Add utility billing</h3><p>Utilities joins</p>
-      <ul><li>Permitting, maps, reporting</li><li class="new">Customer accounts</li><li class="new">Billing cycles</li><li class="new">Receivables</li><li class="new">Utility billing</li></ul></div>
+      <ul><li class="new">Customer accounts</li><li class="new">Billing cycles</li><li class="new">Receivables</li><li class="new">Utility billing</li></ul></div>
     <div class="ccard step"><div class="n">Step 4</div><h3>Add city operations</h3><p>Finance, Purchasing, HR, Clerk</p>
-      <ul><li>Everything above</li><li class="new">General ledger</li><li class="new">Payables and cash</li><li class="new">Budget</li><li class="new">Procurement and contracts</li><li class="new">HR</li><li class="new">Records management</li></ul></div>
+      <ul><li class="new">General ledger</li><li class="new">Payables and cash</li><li class="new">Budget</li><li class="new">Procurement and contracts</li><li class="new">HR</li><li class="new">Records management</li></ul></div>
   </div>
-  <div class="keeps navy-band rv">
-    <div>One organization<small>Every workspace sits inside it</small></div>
-    <div>One sign-in and role model<small>Staff are added to a workspace</small></div>
-    <div>Records stay in place<small>Staff see what their role allows</small></div>
-    <div>One audit trail<small>Across every department</small></div>
-  </div>
-  <p class="sample">An example path. Gold marks what each step adds.</p>
+  <p class="sample">An example path. Same sign-in, same records, same audit trail at every step.</p>
 </div></section>
 
-<section class="sec" style="padding-top:0"><div class="wrap split">
+<section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
+  <div class="rv"><div class="eyebrow" style="color:#8FB8E6">How buying works</div>
+    <h2>From “hello” to PO. Three weeks.</h2>
+    <p class="cad-p">Most gov-tech sales cycles run twelve to eighteen months. We’re not most gov-tech.</p></div>
+  <ol class="weeks rv">
+    <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Hello and discovery</h3><p>We listen to your statute, your team and the tools you already have.</p></li>
+    <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Live demo on your data</h3><p>Show, don’t tell.</p></li>
+    <li><em aria-hidden="true">3</em><span>Week 3</span><h3>Procurement</h3><p>Through GSA, Carahsoft, SHI or your existing IDIQ.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec wide"><div class="wrap split">
   <div class="rv"><div class="eyebrow">For residents {status("built")}</div>
-    <h2>Maria sees her water bill and her permit fee on one page</h2>
-    <p>She signs in once, sees what she owes the city and pays by card. Customer service sees the same account she does.</p>
+    <h2>Built for the resident who files once, and the clerk who opens it eighty times a day</h2>
+    <p>Maria signs in once, sees what she owes the city and pays by card. Customer service sees the same account she does, so nobody asks her to explain it twice.</p>
     <ul class="cfacts">
       <li><b>One balance</b><span>Utility charges and permit fees, listed by source.</span></li>
       <li><b>Her account</b><span>The statement staff see, ready to download.</span></li>
       <li><b>Her permit</b><span>A re-inspection fee appears the day the inspector adds it.</span></li>
     </ul></div>
-  <div class="rv">{screen("ppay2")}</div>
+  <div class="rv">{tease("ppay2", "wash-mod-licensing")}</div>
 </div></section>
 
-<section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="s-head rv"><div class="eyebrow">Next</div><h2>What we are building now</h2></div>
-  <div class="dev rv">
-    <div class="ccard">{status("flight")}<h3>Parks and recreation</h3><p>Parks staff review rentals, apply scholarships and check coach eligibility in one place.</p></div>
-    <div class="ccard">{status("flight")}<h3>Grants</h3><p>Grant managers follow an award from progress reports and payments through closeout.</p></div>
-    <div class="ccard">{status("flight")}<h3>Payroll preparation</h3><p>HR reviews time corrections and keeps the approval history before sending payroll to its provider.</p></div>
+<section class="mission" id="about"><div class="mis-wash"></div><div class="wrap">
+  <div class="rv"><div class="eyebrow">Why we do this</div>
+    <blockquote>Governments should have the best possible tools to improve people’s lives.</blockquote>
+    <p class="by">Public resources should be spent on public services, not overpriced technology. We have been building toward that from Miami since 2021.</p>
+    <p class="by sig">Cristian F. Robiou, Founder</p></div>
+  <div class="values rv">
+    <div><h3>We answer email</h3><p>We fix the bug. We stay through deployment. The team that builds the product is the team that configures it for your statute and your people.</p></div>
+    <div><h3>Engineered, not assembled</h3><p>One codebase. One data model. New modules ship as features of the platform, not as products bolted on behind a logo.</p></div>
+    <div><h3>In it for decades, not quarters</h3><p>Civic software outlasts contracts and administrations. We build for the clerk five years from now and the auditor ten years after that.</p></div>
   </div>
+  <p class="bench rv">{status("flight")}<span>Next on the bench: parks and recreation, grants and payroll preparation.</span></p>
 </div></section>
 {cta()}'''
-    page('index.html', 'Clarity Value: one system for city, county and state government',
-         'Permitting, plan review, licensing, billing, procurement, finance, HR and records in one system for city, county and state government.',
+    page('index.html', 'One system for city, county and state government | Clarity Value',
+         'Permitting, plan review, licensing, billing, procurement, finance, HR and records in one system. One product, built in-house. Not seven companies in a trench coat.',
          body, '/')
 
 # ============================================================== FINANCE
@@ -263,6 +314,7 @@ def finance():
   <div class="crumb"><a href="/">Clarity Value</a> / Finance</div>
   <div class="eyebrow" style="margin-top:22px">General ledger · Payables and cash · Budget {status("built")}</div>
   <h1>Close the month in the system that sent the bills</h1>
+  <p class="punch">The bills went out from here. The payments came back here. The month should close here too.</p>
   <p class="lede">Clarity records what the city is owed when it sends an invoice and records the cash when staff apply a payment. Finance checks each fund, matches the bank statement and closes the period.</p>
   <div class="cta"><a class="cbtn primary" href="/contacts?topic=finance">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#ledger">See the screens</a></div>
 </div></section>
@@ -301,7 +353,7 @@ def finance():
   </div>
   <p class="sample">Screens show a fictional city and sample records.</p>
 </div></section>
-{cta("Bring last month’s close. See it in Clarity.", "Bring a fund, a billing cycle or a vendor payment run. We will show how it posts, how the bank statement matches and what your finance team would set up first.")}'''
+{cta("Bring last month’s close. We’ll show it in Clarity.", "Bring a fund, a billing cycle or a vendor payment run. We will show how it posts, how the bank statement matches and what your finance team sets up first. Show, don’t tell.")}'''
     page('finance.html', 'Finance: general ledger, payables and budget | Clarity Value',
          'A fund-based general ledger, vendor payments, bank matching, budget and fixed assets in the same system as the city’s billing and purchasing.',
          body, '/finance')
