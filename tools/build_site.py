@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '5'   # cache key for site.css / site.js / product-screens.css
+V = '6'   # cache key for site.css / site.js / product-screens.css
 
 STATUS = {'live': ('live', 'In use with customers'),
           'built': ('built', 'Built and available'),
@@ -79,7 +79,7 @@ def page(path, title, desc, body, canonical):
 <meta property="og:url" content="https://clarityvalue.co{canonical}" />
 <meta property="og:title" content="{title}" />
 <meta property="og:description" content="{desc}" />
-<meta property="og:image" content="https://clarityvalue.co/art/og-image.png?v=2" />
+<meta property="og:image" content="https://clarityvalue.co/art/og-image.png?v=3" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="tokens/typography.css?v=2" />
 <link rel="stylesheet" href="product-screens.css?v={V}" />
@@ -154,7 +154,8 @@ def home():
         ('Vendor contracts', 'Contracts, clauses, phases', '/procurement'),
         ('HR', 'Employees, jobs, certifications', '/human-resources'),
         ('Records management', 'Retention, holds, destruction', '/records-management')])
-    logos = ''.join(f'<div><img src="art/customers/{f}.png" alt="{n}"></div>' for f, n in LOGOS)
+    WORD = {'nyc', 'aurora-il', 'north-miami', 'miami-dade', 'granite-falls'}
+    logos = ''.join(f'<div><img class="{"lw" if f in WORD else "ls"} l-{f}" src="art/customers/{f}{"-sm" if f == "granite-falls" else "-dk" if f == "ga-opb" else ""}.png" alt="{n}" width="140" height="64"></div>' for f, n in LOGOS)
     coats = ''.join(f'<span style="--r:{r}deg;--d:{i}"><i></i>{n}<em>Sign in</em></span>' for i, (n, r) in enumerate(
         [("Permits", -3), ("Licensing", 2), ("Utility billing", -1.5), ("Purchasing", 3), ("Finance", -2.5), ("HR", 1.5), ("Records", -1)]))
 
@@ -306,6 +307,61 @@ WASH = {'plive': 'wash-mod-land', 'plive2': 'wash-mod-land', 'pacct': 'wash-mod-
         'pproc2': 'wash-mod-311', 'pgl': 'wash-mod-budget', 'pap': 'wash-mod-budget', 'pbud': 'wash-mod-hr', 'phr': 'wash-mod-hr',
         'prec': 'wash-mod-foia', 'ppay': 'wash-mod-311', 'ppay2': 'wash-mod-licensing', 'pplat': 'wash-mod-foia', 'pplat2': 'wash-mod-reports', 'prr': 'wash-mod-foia', 'p311': 'wash-mod-311', 'pai': 'wash-mod-land'}
 
+# --- drawn flow illustrations: one per page, in the plan-sheet line style ---------------
+G_ = {
+ 'sheet':  '<path d="M14 8h15l7 7v25H14z"/><path d="M29 8v7h7"/><path d="M19 22h12M19 27h12M19 32h8" class="g"/>',
+ 'seal':   '<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="9.5" class="g"/><path d="M24 18.5l1.7 3.6 3.9.5-2.9 2.7.7 3.9-3.4-1.9-3.4 1.9.7-3.9-2.9-2.7 3.9-.5z"/>',
+ 'check':  '<rect x="11" y="11" width="26" height="26"/><path d="M17 24.5l5 5 9.5-11" class="g"/>',
+ 'dial':   '<circle cx="24" cy="24" r="15"/><path d="M24 11v3M37 24h-3M24 37v-3M11 24h3M14.8 14.8l2.1 2.1M33.2 14.8l-2.1 2.1"/><path d="M24 24l6.5-7" class="g"/><circle cx="24" cy="24" r="1.6"/>',
+ 'card':   '<rect x="8" y="14" width="32" height="21" rx="2"/><path d="M8 20h32"/><path d="M13 29h8" class="g"/>',
+ 'ledger': '<path d="M9 13h30M24 13v25"/><path d="M13 20h7M13 25h7M13 30h5" /><path d="M28 20h7M28 25h5" class="g"/>',
+ 'bank':   '<path d="M8 19l16-9 16 9z"/><path d="M12 22v13M20 22v13M28 22v13M36 22v13"/><path d="M8 38h32" class="g"/>',
+ 'cal':    '<rect x="10" y="12" width="28" height="26"/><path d="M10 19h28M17 9v6M31 9v6"/><path d="M18 28l4 4 8-9" class="g"/>',
+ 'bars':   '<path d="M10 38h28"/><path d="M14 38V26M22 38V14M30 38V21" class="g"/><path d="M36 38V30"/>',
+ 'idcard': '<rect x="8" y="12" width="32" height="24" rx="2"/><rect x="13" y="18" width="9" height="11"/><path d="M26 20h9M26 25h9" class="g"/><path d="M26 30h6"/>',
+ 'clock':  '<circle cx="24" cy="24" r="15"/><path d="M24 14v10l7 4" class="g"/>',
+ 'box':    '<path d="M9 16h30v22H9z"/><path d="M7 10h34v6H7z"/><path d="M19 23h10" class="g"/>',
+ 'key':    '<circle cx="16" cy="24" r="7"/><path d="M23 24h17M34 24v6M39 24v4" class="g"/>',
+ 'log':    '<path d="M16 13h22M16 21h22M16 29h22M16 37h14"/><path d="M9 13h2M9 21h2M9 29h2M9 37h2" class="g"/>',
+ 'talk':   '<path d="M9 11h30v19H22l-7 7v-7H9z"/><path d="M15 18h18M15 23h12" class="g"/>',
+ 'draft':  '<path d="M14 8h15l7 7v25H14z" stroke-dasharray="3 2.4"/><path d="M19 22h12M19 27h12M19 32h8" class="g"/>',
+ 'mail':   '<rect x="8" y="13" width="32" height="22"/><path d="M8 14l16 12 16-12" class="g"/>',
+ 'look':   '<circle cx="21" cy="21" r="10"/><path d="M28.5 28.5L39 39" class="g"/><path d="M17 21h8"/>',
+ 'pin':    '<path d="M24 41s11-11.5 11-20a11 11 0 1 0-22 0c0 8.500 11 20 11 20z"/><circle cx="24" cy="21" r="4" class="g"/>',
+ 'layers': '<path d="M24 9l15 8-15 8-15-8z"/><path d="M9 24l15 8 15-8" class="g"/><path d="M9 31l15 8 15-8"/>',
+}
+def glyph(k):
+    return f'<svg viewBox="0 0 48 48" aria-hidden="true">{G_[k]}</svg>'
+
+FLOWS = {
+ 'finance': ('F', 'One entry, followed from the bill to the closed month.', [('sheet','Invoice sent','Billing sends the invoice.'),('ledger','Receivable recorded','The ledger records what the city is owed.'),('card','Payment applied','Staff apply the payment to the invoice.'),('bank','Bank matched','The statement is matched to the books.'),('cal','Period closed','Finance closes the month.')]),
+ 'land-management': ('P', 'One permit, from the application to the certificate.', [('sheet','Filed','The resident applies in the portal.'),('look','Reviewed','Departments review the same record.'),('check','Inspected','The inspector records the result.'),('seal','Issued','The permit issues when the city’s checks pass.')]),
+ 'plan-review': ('R', 'One plan set, from upload to approval.', [('layers','Sheets uploaded','The plan set arrives on the permit.'),('look','Departments review','Each department records its decision.'),('mail','Comment letter','One letter goes to the applicant.'),('sheet','Resubmittal','The revised sheet returns to the same record.')]),
+ 'licensing': ('L', 'One license, year after year.', [('sheet','Applied','The business files and pays.'),('seal','Issued','Staff issue the license from the record.'),('mail','Reminder sent','The renewal schedule sends the notice.'),('cal','Renewed','The new term joins the license’s history.')]),
+ 'utility-billing': ('U', 'One meter read, all the way to the books.', [('dial','Meter read','Staff check unusual readings first.'),('bars','Rate applied','Tiered rates apply from their start date.'),('sheet','Bill sent','The billing run sends the invoice.'),('ledger','Receivable recorded','The ledger records what is owed.')]),
+ 'billing': ('B', 'One account, from the charge to the payment.', [('sheet','Charge','A charge lands on the customer’s account.'),('mail','Invoice','The billing cycle sends the invoice.'),('card','Payment','Staff apply the payment.'),('log','Account history','Every invoice and payment stays on the account.')]),
+ 'payments': ('C', 'One fee, from the schedule to the receipt.', [('bars','Fee assessed','The current fee schedule sets the amount.'),('look','Resident reviews','Maria sees each line before she pays.'),('card','Card checkout','The city’s own provider handles the card.'),('check','Status recorded','Clarity records how the checkout ended.')]),
+ 'procurement': ('S', 'One purchase, from the scoring sheet to the order.', [('bars','Weights set','Criteria are weighted before bids open.'),('look','Bids scored','Evaluators score against the same criteria.'),('seal','Award','Confirming the award creates the contract.'),('sheet','Purchase order','The order moves through its approvals.')]),
+ 'human-resources': ('H', 'One employee record, with its deadlines in view.', [('idcard','Employee record','HR keeps the job and pay record.'),('log','Job history','HR can see how a job changed.'),('seal','Certification','Each certification is on the record.'),('clock','Deadline','HR sees the date before it passes.')]),
+ 'records-management': ('K', 'One record, from the day it was filed to the day it can go.', [('sheet','Filed','The record arrives with its type.'),('clock','Retention counts','The rule for that type sets the period.'),('key','Hold or queue','A legal hold stops everything.'),('log','Destruction log','What was destroyed, when and by whom.')]),
+ 'record-requests': ('Q', 'One request, from the portal to the response.', [('sheet','Request filed','The requester files in the portal.'),('clock','Clock starts','The request shows its due date.'),('look','Clerk reviews','The clerk approves each redaction.'),('mail','Response sent','The response leaves from the request.')]),
+ '311': ('E', 'One complaint, followed until it is closed.', [('pin','Report','A resident reports it with a photo.'),('look','Investigation','Staff visit the site.'),('mail','Notice','The notice and its delivery are recorded.'),('check','Reinspection','The follow-up visit has a due date.'),('seal','Closed','The case closes on the record.')]),
+ 'reports': ('D', 'One number, traced back to its records.', [('layers','Records','Staff work in the records every day.'),('bars','Chart','A chart counts those same records.'),('look','Drill down','A number opens the records behind it.'),('mail','Scheduled delivery','The report arrives on its schedule.')]),
+ 'platform': ('X', 'One sign-in, and a record of what it opened.', [('key','Sign-in','Staff use the city’s own sign-in.'),('idcard','Role','The role decides what a person can open.'),('sheet','Record','Sensitive records note who opened them.'),('log','Logged','Refused attempts are logged too.')]),
+ 'ai': ('A', 'One draft, and the person who decides.', [('talk','Described','Staff describe the permit in plain words.'),('draft','Drafted','Clarity drafts and says what it could not tell.'),('look','Staff review','A person decides what to keep.')]),
+}
+
+def flow(slug, crumb):
+    if slug not in FLOWS:
+        return ''
+    code, h, nodes = FLOWS[slug]
+    lis = ''.join(f'<li><span class="fl-n">{i+1:02d}</span><span class="fl-g">{glyph(g)}</span><b>{t}</b><span class="fl-c">{c}</span></li>' for i, (g, t, c) in enumerate(nodes))
+    return f'''<section class="flow-s"><div class="wrap">
+  <div class="flow-h rv"><div><div class="eyebrow">How it flows</div><h2>{h}</h2></div>
+    <div class="tblock" aria-hidden="true"><span>Clarity Value</span><span>{crumb}</span><span>Sheet {code}-01</span><span>Not to scale</span></div></div>
+  <ol class="flow rv" style="--n:{len(nodes)}">{lis}</ol>
+</div></section>'''
+
 def mrow(i, sec):
     """One module section: a cropped screen on a wash beside a line in our voice, then the feature list."""
     pid = sec['pid']
@@ -335,6 +391,7 @@ def modpage(slug, d):
   <div class="cta"><a class="cbtn primary" href="/contacts?topic={slug}">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#{d["sections"][0]["anchor"]}">See the screens</a></div>
 </div></section>
 <nav class="jump" aria-label="On this page"><div class="wrap">{jump}<a href="#connects">What it connects to</a></div></nav>
+{flow(slug, d["crumb"])}
 {rows}
 <section class="breath slim" id="connects"><div class="wrap">
   <div class="rv"><div class="eyebrow">What it connects to</div><p class="big">{d.get("connect_h", "One record. Every department that touches it.")}</p></div>

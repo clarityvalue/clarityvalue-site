@@ -16,11 +16,11 @@
 <meta property="og:url" content="https://clarityvalue.co/finance" />
 <meta property="og:title" content="Finance: general ledger, payables and budget | Clarity Value" />
 <meta property="og:description" content="A fund-based general ledger, vendor payments, bank matching, budget and fixed assets in the same system as the city’s billing and purchasing." />
-<meta property="og:image" content="https://clarityvalue.co/art/og-image.png?v=2" />
+<meta property="og:image" content="https://clarityvalue.co/art/og-image.png?v=3" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="tokens/typography.css?v=2" />
-<link rel="stylesheet" href="product-screens.css?v=5" />
-<link rel="stylesheet" href="site.css?v=5" />
+<link rel="stylesheet" href="product-screens.css?v=6" />
+<link rel="stylesheet" href="site.css?v=6" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-91MDWR08NJ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-91MDWR08NJ');</script>
 </head>
@@ -37,6 +37,11 @@
   <div class="cta"><a class="cbtn primary" href="/contacts?topic=finance">Request a walkthrough <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn ghost" href="#ledger">See the screens</a></div>
 </div></section>
 <nav class="jump" aria-label="On this page"><div class="wrap"><a href="#ledger">General ledger</a><a href="#payables">Payables and cash</a><a href="#budget">Budget and assets</a><a href="#connects">What it connects to</a></div></nav>
+<section class="flow-s"><div class="wrap">
+  <div class="flow-h rv"><div><div class="eyebrow">How it flows</div><h2>One entry, followed from the bill to the closed month.</h2></div>
+    <div class="tblock" aria-hidden="true"><span>Clarity Value</span><span>Finance</span><span>Sheet F-01</span><span>Not to scale</span></div></div>
+  <ol class="flow rv" style="--n:5"><li><span class="fl-n">01</span><span class="fl-g"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h15l7 7v25H14z"/><path d="M29 8v7h7"/><path d="M19 22h12M19 27h12M19 32h8" class="g"/></svg></span><b>Invoice sent</b><span class="fl-c">Billing sends the invoice.</span></li><li><span class="fl-n">02</span><span class="fl-g"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 13h30M24 13v25"/><path d="M13 20h7M13 25h7M13 30h5" /><path d="M28 20h7M28 25h5" class="g"/></svg></span><b>Receivable recorded</b><span class="fl-c">The ledger records what the city is owed.</span></li><li><span class="fl-n">03</span><span class="fl-g"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="21" rx="2"/><path d="M8 20h32"/><path d="M13 29h8" class="g"/></svg></span><b>Payment applied</b><span class="fl-c">Staff apply the payment to the invoice.</span></li><li><span class="fl-n">04</span><span class="fl-g"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19l16-9 16 9z"/><path d="M12 22v13M20 22v13M28 22v13M36 22v13"/><path d="M8 38h32" class="g"/></svg></span><b>Bank matched</b><span class="fl-c">The statement is matched to the books.</span></li><li><span class="fl-n">05</span><span class="fl-g"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="12" width="28" height="26"/><path d="M10 19h28M17 9v6M31 9v6"/><path d="M18 28l4 4 8-9" class="g"/></svg></span><b>Period closed</b><span class="fl-c">Finance closes the month.</span></li></ol>
+</div></section>
 <section class="mod mrow-s" id="ledger"><div class="wrap">
   <div class="mrow">
     <div class="rv"><div class="tease " style="--wash:url(art/wash-mod-budget.webp)" role="img" aria-label="Clarity screen: D. Ruiz checks what December billing posted. Sample data."><div class="cvs crop"><div class="shot"><div class="chrome"><i></i><i></i><i></i><span>city.clarity.gov/finance/journal-entries/JE-2027-004417</span></div><div class="ui zw" style="zoom:0.8136;width:1180px;height:620px"><div class="app full"><nav class="side"><div class="logo lg"><svg viewBox="0 0 24 24" style="height:15px;width:15px;flex-shrink:0" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#fff" stroke="none"/><line x1="12" y1="6" x2="12" y2="2.5"/><line x1="15" y1="6.8" x2="16.75" y2="3.77"/><line x1="17.2" y1="9" x2="20.23" y2="7.25"/><line x1="18" y1="12" x2="21.5" y2="12"/><line x1="17.2" y1="15" x2="20.23" y2="16.75"/><line x1="15" y1="17.2" x2="16.75" y2="20.23"/><line x1="12" y1="18" x2="12" y2="21.5"/><line x1="9" y1="17.2" x2="7.25" y2="20.23"/><line x1="6.8" y1="15" x2="3.77" y2="16.75"/><line x1="6" y1="12" x2="2.5" y2="12"/><line x1="6.8" y1="9" x2="3.77" y2="7.25"/><line x1="9" y1="6.8" x2="7.25" y2="3.77"/></svg><span>Clarity</span></div><div class="ws"><span class="wsl">CE</span><div><b>City of Example</b><small>All departments</small></div><svg class="ic" width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M6 7l3 3 3-3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="items"><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><path d="M3 8.5L9 3l6 5.5V15a1 1 0 01-1 1h-3v-5H7v5H4a1 1 0 01-1-1V8.5z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -112,6 +117,6 @@
 </div></section>
 </main>
 <div data-slot="footer"></div>
-<script src="site.js?v=5"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>

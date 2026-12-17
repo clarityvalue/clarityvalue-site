@@ -7,7 +7,7 @@ Netlify attributes and field names are never touched.
 """
 import pathlib, re, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '5'
+V = '6'
 
 def src(name):
     return subprocess.run(['git', 'show', f'main:{name}'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
@@ -19,6 +19,7 @@ def shell(t):
     t = t.replace('<div data-cm-slot="nav"></div>', '<div data-slot="nav"></div>').replace('<div data-cm-slot="footer"></div>', '<div data-slot="footer"></div>')
     t = t.replace('<meta name="theme-color" content="#0F1430" />', '<meta name="theme-color" content="#001A3A" />')
     t = re.sub(r'<title>(.*?)</title>', lambda m: '<title>' + m.group(1).split(' — ')[0].strip() + ' | Clarity Value</title>', t, count=1)
+    t = t.replace('og-image.png?v=2', 'og-image.png?v=3')
     assert 'data-slot="nav"' in t and 'site.js' in t and 'site.css' in t
     return t
 
@@ -35,8 +36,13 @@ def contacts():
     t = t.replace('Pilots usually start with a 30-minute walkthrough &mdash; we bring the platform, you bring the statute and the people who do the work.',
                   'It usually starts with a 30-minute walkthrough. We bring the platform. You bring the statute and the people who do the work.')
     t = t.replace('Request a pilot or demo.', 'Request a walkthrough.')
+    # visible placeholder punctuation and one hidden field that records which page sent the visitor
+    t = t.replace('placeholder="e.g. City of Atlanta — HR"', 'placeholder="e.g. City of Atlanta, HR"')
+    t = t.replace('placeholder="We&rsquo;re looking at modernizing our open-records process &mdash; right now we&rsquo;re fielding everything by email&hellip;"',
+                  'placeholder="We&rsquo;re looking at modernizing our open-records process. Right now we&rsquo;re fielding everything by email."')
+    t = t.replace('<input type="hidden" name="form-name" value="demo-request" />', '<input type="hidden" name="form-name" value="demo-request" />\n        <input type="hidden" name="topic" value="" />')
     form_after = re.search(r'<form\b.*?</form>', t, flags=re.S).group(0)
-    strip = lambda f: f.replace('Request a pilot', '').replace('Request a walkthrough', '')
+    strip = lambda f: re.sub(r' placeholder="[^"]*"', '', f.replace('Request a pilot', '').replace('Request a walkthrough', '').replace('\n        <input type="hidden" name="topic" value="" />', ''))
     assert strip(form_before) == strip(form_after), 'form markup changed'
     (ROOT / 'contacts.html').write_text(t)
 

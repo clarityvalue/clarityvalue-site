@@ -57,7 +57,7 @@
     var dd = navEl.querySelector('.dd'), ddb = dd.querySelector('button'), tg = navEl.querySelector('.nav-toggle');
     ddb.addEventListener('click', function (e) { e.stopPropagation(); var o = dd.classList.toggle('open'); ddb.setAttribute('aria-expanded', o); });
     document.addEventListener('click', function (e) { if (!dd.contains(e.target)) { dd.classList.remove('open'); ddb.setAttribute('aria-expanded', false); } });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { dd.classList.remove('open'); ddb.setAttribute('aria-expanded', false); navEl.classList.remove('open'); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { dd.classList.remove('open'); ddb.setAttribute('aria-expanded', false); navEl.classList.remove('open'); tg.setAttribute('aria-expanded', false); } });
     tg.addEventListener('click', function () { var o = navEl.classList.toggle('open'); tg.setAttribute('aria-expanded', o); });
   }
 
@@ -149,3 +149,6 @@
 })();
 /* nav hairline turns gold once the page has scrolled */
 (function () { var n = document.querySelector('.nav'); if (!n) return; var f = function () { n.classList.toggle('scrolled', window.scrollY > 8); }; f(); window.addEventListener('scroll', f, { passive: true }); })();
+
+/* carry ?topic= from a solution page into the walkthrough request */
+(function () { var f = document.querySelector('form[name="demo-request"] input[name="topic"]'); if (!f) return; var m = /[?&]topic=([a-z0-9-]{1,40})/i.exec(location.search); if (m) f.value = m[1]; })();
