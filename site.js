@@ -7,7 +7,8 @@
       ['/land-management', 'Permitting and inspections', 'Applications, reviews, fees, inspections'],
       ['/plan-review', 'Plan review', 'Markup and comment letters'],
       ['/licensing', 'Licensing', 'Business licenses and renewals'],
-      ['/record-requests', 'Records requests', 'Intake, review and response']]],
+      ['/record-requests', 'Records requests', 'Intake, review and response'],
+      ['/311', 'Service requests and code cases', 'Complaints, notices, reinspection']]],
     ['Revenue', [
       ['/billing', 'Billing and receivables', 'Accounts, invoices, payments'],
       ['/utility-billing', 'Utility billing', 'Meters, reads, tiered rates'],
@@ -19,7 +20,8 @@
       ['/human-resources', 'HR', 'Employees, jobs, certifications'],
       ['/records-management', 'Records management', 'Retention, holds, destruction'],
       ['/reports', 'Reporting', 'Charts, exports, scheduled delivery'],
-      ['/platform', 'Platform and security', 'Sign-in, roles, audit trail, API']]]
+      ['/platform', 'Platform and security', 'Sign-in, roles, audit trail, API'],
+      ['/ai', 'AI', 'Drafts for staff to review']]]
   ];
   function nav() {
     var cols = GROUPS.map(function (g) {

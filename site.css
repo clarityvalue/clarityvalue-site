@@ -805,3 +805,78 @@ body{counter-reset:sheet}
   .ledg li .lg-g{margin-left:12px}.ledg li .lg-g svg{width:24px;height:24px}.ledg li .lg-t{padding-left:12px}
 }
 @media (max-width:820px){.ledg .fl-n,.rings-l .fl-n,.trip .fl-n{grid-column:auto}}
+
+/* ===== scored review, round 3: product-specific exhibits =========== */
+.exhibit{background:var(--navy);color:#fff;padding:112px 0;position:relative;overflow:hidden}
+.exhibit::before{content:"";position:absolute;left:-220px;bottom:-320px;width:820px;height:820px;background:url(art/engrave-compass-white.svg) center/contain no-repeat;opacity:.07;pointer-events:none}
+.ex-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:center;position:relative}
+.ex-t .eyebrow{color:#8FB8E6}
+.ex-t h2{color:#fff;font-size:clamp(30px,3.6vw,48px);line-height:1.06;letter-spacing:-.026em;margin-top:18px;text-wrap:balance}
+.ex-t p{color:#C9D6E6;font-size:18px;line-height:1.55;margin-top:20px;max-width:42ch}
+.x-cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8FB8E6;margin-top:18px}
+.ex-d i,.ex-d em,.ex-d u{font-style:normal;text-decoration:none}
+.ex-d ol{list-style:none;margin:0;padding:0}
+.ds-lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+/* reconciliation */
+.rc-h,.recon li{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);align-items:stretch}
+.rc-h span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8FB8E6;padding-bottom:12px}
+.recon li{margin-bottom:10px}
+.rc-b,.rc-k{background:#FFFDF8;color:var(--navy);padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;border-radius:3px}
+.rc-k{grid-template-columns:minmax(0,1fr) auto}
+.rc-b em{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.recon b{font-weight:500;font-size:15.5px}.recon i{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.rc-l{position:relative;display:grid;place-items:center}
+.rc-l::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(255,255,255,.55)}
+.rc-l svg{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--navy);border:1px solid #8FD06A;fill:none;stroke:#8FD06A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;position:relative}
+.recon .x-fee .rc-l::before{border-top:1px dashed var(--gold)}
+.recon .x-fee .rc-l::after{content:"";width:10px;height:10px;background:var(--gold);position:relative}
+.recon .x-fee .rc-k{background:transparent;border:1px dashed var(--gold);color:#fff}
+/* dossier */
+.ds-tabs{display:flex;gap:3px;padding-left:18px;flex-wrap:nowrap;overflow:hidden}
+.ds-tabs span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px 8px;background:#D9CFB8;color:var(--navy);border-radius:5px 5px 0 0;white-space:nowrap;transform:translateY(2px)}
+.ds-tabs span.on{background:#F5F0E6;transform:none}
+.ds-body{background:#F5F0E6;color:var(--navy);padding:26px 30px 14px;border-radius:3px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6),7px 7px 0 -1px #E7DFCC,14px 14px 0 -2px #D9CFB8;position:relative}
+.ds-body .ds-lab{padding-bottom:14px;border-bottom:2px solid var(--navy)}
+.doss li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(0,26,58,.16)}
+.doss li:last-child{border-bottom:0}.doss .fl-n{height:auto}
+.doss b{font-weight:500;font-size:17px}.doss i{color:var(--ink-2);font-size:15px;text-align:right}
+.doss .x-cap{margin-top:30px}
+/* trail */
+.trail ol{position:relative}
+.trail ol::before{content:"";position:absolute;left:35px;top:20px;bottom:20px;border-left:1px dashed rgba(255,255,255,.5)}
+.trail li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:12px;position:relative}
+.trail em{font-family:var(--mono);font-size:11.5px;color:var(--navy);background:#8FB8E6;padding:5px 0;text-align:center;border-radius:2px;position:relative}
+.trail li > span{background:#FFFDF8;color:var(--navy);padding:14px 18px;border-radius:3px;display:flex;flex-direction:column;border-left:4px solid #185FA5}
+.trail b{font-weight:500;font-size:16px}.trail i{color:var(--ink-2);font-size:14.5px;margin-top:2px}
+.trail u{font-family:var(--mono);font-size:11.5px;color:#C9D6E6;min-width:120px;text-align:right}
+.trail .x-no > span{border-left-color:#C0392B}.trail .x-no em{background:#F2B8B0}
+.trail .x-chk > span{background:transparent;color:#fff;border:1px solid var(--gold);border-left:4px solid var(--gold)}.trail .x-chk i{color:#C9D6E6}.trail .x-chk em{background:var(--gold)}
+/* draft and decision */
+.vs2{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center}
+.v-d,.v-k{background:#FFFDF8;color:var(--navy);padding:22px 22px 10px;border-radius:3px}
+.v-d{background:transparent;color:#fff;border:1.5px dashed rgba(255,255,255,.6);transform:rotate(-1.2deg)}
+.v-d .ds-lab{color:#8FB8E6}
+.v-k{box-shadow:6px 6px 0 0 var(--gold);transform:rotate(.8deg)}
+.vs2 .ds-lab{padding-bottom:12px;border-bottom:1px solid currentColor}
+.vs2 li{padding:12px 0;border-bottom:1px solid rgba(127,127,127,.3);display:flex;flex-direction:column}
+.vs2 li:last-child{border-bottom:0}.vs2 b{font-weight:500;font-size:15.5px}
+.vs2 i{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:5px;display:flex;align-items:center;gap:8px}
+.vs2 i::before{content:"";width:8px;height:8px;background:var(--gold);flex:none}
+.v-k .x-e i{color:#3B6D11}.v-k .x-e i::before{background:#3B6D11}.v-d .x-q i{color:var(--gold)}
+.v-a{display:grid;place-items:center;color:#fff}.v-a svg{width:20px;height:20px}
+/* logos held at or below source resolution, one optical size */
+.logos img.lw{max-height:40px;max-width:112px}
+.logos img.l-north-miami{max-width:67px;max-height:38px}.logos img.l-aurora-il{max-width:90px}
+.logos img.ls,.logos img.l-ga-opb,.logos img.l-orange-county-ny,.logos img.l-florida-health,.logos img.l-city-of-atlanta,.logos img.l-riviera-beach{max-height:60px;max-width:60px}
+.logos img.l-orange-county-ny{max-height:72px;max-width:72px}
+.logos img.l-florida-health{filter:grayscale(1) contrast(1.7) brightness(.72)}
+.logos img.l-riviera-beach,.logos img.l-city-of-atlanta,.logos img.l-hialeah{filter:grayscale(1) contrast(1.45) brightness(.85)}
+.logos img.l-ga-opb{filter:contrast(1.5) brightness(.8)}
+@media (max-width:920px){
+  .exhibit{padding:72px 0}.ex-g{grid-template-columns:minmax(0,1fr);gap:40px}
+  .rc-h,.recon li{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}.rc-b{grid-template-columns:minmax(0,1fr)}.rc-b em{display:none}.rc-k{grid-template-columns:minmax(0,1fr)}
+  .rc-b,.rc-k{padding:10px 10px;gap:2px}.recon b{font-size:13.5px}.rc-l svg{width:20px;height:20px;padding:3px}
+  .ds-tabs span:nth-child(n+4){display:none}.ds-body{padding:20px 18px 8px}.doss li{grid-template-columns:30px minmax(0,1fr)}.doss i{grid-column:2;text-align:left}
+  .trail li{grid-template-columns:54px minmax(0,1fr)}.trail u{display:none}.trail ol::before{left:26px}
+  .vs2{grid-template-columns:minmax(0,1fr);gap:18px}.v-a svg{transform:rotate(90deg)}
+}

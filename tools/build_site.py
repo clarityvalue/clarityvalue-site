@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '7'
+V = '8'
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from shell_markup import shell as _shell
@@ -406,6 +406,59 @@ def flow(slug, crumb):
         body = f'<div class="flow-h rv">{head}{tb}</div><ol class="flow rv" style="--n:{n}">{lis}</ol>'
     return f'<section class="flow-s k-{kind}"><div class="wrap">{body}</div></section>'
 
+# --- exhibits: one drawn, product-specific composition per page -------------------------
+DOSSIER = {
+ 'land-management': ('The record', 'One permit. One folder. Nothing lives in somebody’s inbox.', 'Open the deck permit and everything the city did about it is there, in order.', 'BLD-2027-0381 · 412 Oak St',
+   [('Application', 'Filed Mon 9:02 AM'), ('Plans', '4 sheets, revision 1'), ('Reviews', 'Zoning, building, fire'), ('Fees', 'Assessed and paid'), ('Inspections', 'Footing, framing, final'), ('Permit', 'Issued from this record')]),
+ 'plan-review': ('The plan set', 'The plans, the markups and the letter. Same folder.', 'Reviewers work on the sheets inside the permit, so the comment letter is written from what they marked.', 'BLD-2027-0381 · Plan review',
+   [('Sheets', 'S-1, S-2, A-1'), ('Markups', 'On the sheet, by reviewer'), ('Comments', 'One list, every department'), ('Letter', 'Sent from the permit'), ('Resubmittal', 'Revision 1 beside revision 0')]),
+ 'licensing': ('The license', 'A license is a record with a history, not a certificate in a drawer.', 'Every term, fee and notice stays on the same license, in order.', 'Business license · Sample record',
+   [('Application', 'Filed by the business'), ('License', 'Issued from the record'), ('Fees', 'Assessed and paid'), ('Notices', 'Renewal reminders sent'), ('Renewals', 'Each term, in order')]),
+ 'record-requests': ('The request', 'The request, the documents and the response. One file.', 'The clerk works the request where it was filed, and the response leaves from the same place.', 'Records request · Sample record',
+   [('Request', 'Filed in the portal'), ('Due date', 'Counted from receipt'), ('Documents', 'Gathered on the request'), ('Redactions', 'Each approved by the clerk'), ('Response', 'Sent from the request')]),
+ '311': ('The case', 'From the first photo to the closing visit. One case.', 'Whoever picks up the case next sees what was reported, what staff found and what the owner was told.', 'Code case · Sample record',
+   [('Complaint', 'Photo and location'), ('Site visit', 'Findings and photos'), ('Notice', 'Sent and delivered'), ('Reinspection', 'Due date set'), ('Closure', 'Result on the case')]),
+}
+TRAIL = {
+ 'platform': ('The access log', 'Each entry is chained to the one before it. Tampering shows.', 'IT reads who opened what and who was refused, then reruns the check that proves the log is intact.',
+   [('09:30', 'D. Ruiz', 'Opened a locked record', 'JE-2027-004417', 'ok'), ('10:12', 'J. Okafor', 'Refused. Finance journal entry.', 'Utilities role', 'no'),
+    ('10:41', 'S. Kim', 'Opened a locked record', 'BLD-2027-0381', 'ok'), ('10:43', 'Integrity check', 'Every entry still links to the one before it', '1,284 entries', 'chk')]),
+ 'records-management': ('The life of a record', 'Kept as long as the law says. Not a day less.', 'The retention rule starts the clock, a legal hold stops it, and the destruction log says what happened in the end.',
+   [('2017', 'Deck permit', 'Closed. Ten-year retention starts.', 'BLD-2017-0114', 'ok'), ('2024', 'Legal hold', 'Placed by staff. Destruction blocked.', 'On hold', 'no'),
+    ('2026', 'Legal hold', 'Lifted by staff.', 'Hold ended', 'ok'), ('2027', 'Destruction log', 'What was destroyed, when and by whom.', 'Logged', 'chk')]),
+}
+
+def exhibit(slug):
+    tick = TICK
+    if slug == 'finance':
+        rows = [('Dec 02', 'Deposit', '$4,210.00', 'Receipts · Dec 02', 'ok'), ('Dec 03', 'Check 10482', '$1,860.00', 'Payment run · Dec 03', 'ok'),
+                ('Dec 04', 'Deposit', '$391.42', 'Receipts · Dec 04', 'ok'), ('Dec 05', 'Service fee', '$18.00', 'Recorded as a bank fee', 'fee')]
+        r = ''.join(f'<li class="x-{k}"><span class="rc-b"><em>{d}</em><b>{t}</b><i>{a}</i></span><span class="rc-l">{tick if k == "ok" else ""}</span><span class="rc-k"><b>{bk}</b><i>{a}</i></span></li>' for d, t, a, bk, k in rows)
+        inner = f'<div class="recon"><div class="rc-h"><span>Bank statement</span><span></span><span>City books</span></div><ol>{r}</ol><p class="x-cap">Three lines matched. One recorded before close. Sample records.</p></div>'
+        eb, h, pp = 'Bank matching', 'The statement on one side. The books on the other.', 'Each statement line is matched to an entry in the ledger. What does not match gets recorded before the period closes.'
+    elif slug in DOSSIER:
+        eb, h, pp, label, tabs = DOSSIER[slug]
+        t = ''.join(f'<span class="{"on" if i == 0 else ""}">{a}</span>' for i, (a, b) in enumerate(tabs))
+        r = ''.join(f'<li><span class="fl-n">{i+1:02d}</span><b>{a}</b><i>{b}</i></li>' for i, (a, b) in enumerate(tabs))
+        inner = f'<div class="doss"><div class="ds-tabs" aria-hidden="true">{t}</div><div class="ds-body"><div class="ds-lab">{label}</div><ol>{r}</ol></div><p class="x-cap">Sample record.</p></div>'
+    elif slug in TRAIL:
+        eb, h, pp, ev = TRAIL[slug]
+        r = ''.join(f'<li class="x-{k}"><em>{w}</em><span><b>{who}</b><i>{what}</i></span><u>{ref}</u></li>' for w, who, what, ref, k in ev)
+        inner = f'<div class="trail"><ol>{r}</ol><p class="x-cap">Sample records.</p></div>'
+    elif slug == 'ai':
+        L = [('Fence permit, residential', ''), ('Step 1 · Application', ''), ('Step 2 · Zoning review', ''), ('Step 3 · Fee', 'q'), ('Step 4 · Issue permit', '')]
+        R = [('Fence permit, residential', ''), ('Step 1 · Application', ''), ('Step 2 · Zoning review', ''), ('Step 3 · Fee · $45', 'e'), ('Step 4 · Issue permit', '')]
+        note = {'q': '<i>Clarity could not tell</i>', 'e': '<i>Set by staff</i>', '': ''}
+        l = ''.join(f'<li class="x-{k}"><b>{a}</b>{note[k]}</li>' for a, k in L); r = ''.join(f'<li class="x-{k}"><b>{a}</b>{note[k]}</li>' for a, k in R)
+        inner = f'<div class="vs2"><div class="v-d"><div class="ds-lab">Draft from Clarity</div><ol>{l}</ol></div><div class="v-a" aria-hidden="true">{ARROW}</div><div class="v-k"><div class="ds-lab">What staff kept</div><ol>{r}</ol></div></div><p class="x-cap">Sample workflow.</p>'
+        eb, h, pp = 'Draft and decision', 'Clarity writes the first draft. Staff write the last one.', 'The draft says what it could not tell. A person fills that in, changes what is wrong and decides what to keep.'
+    else:
+        return ''
+    return f'''<section class="exhibit x-{slug}"><div class="wrap"><div class="ex-g">
+  <div class="rv ex-t"><div class="eyebrow">{eb}</div><h2>{h}</h2><p>{pp}</p></div>
+  <div class="rv ex-d">{inner}</div>
+</div></div></section>'''
+
 def mrow(i, sec):
     """One module section: a cropped screen on a wash beside a line in our voice, then the feature list."""
     pid = sec['pid']
@@ -423,7 +476,9 @@ def mrow(i, sec):
 
 def modpage(slug, d):
     jump = ''.join(f'<a href="#{x["anchor"]}">{x["eyebrow"]}</a>' for x in d['sections'])
-    rows = ''.join(mrow(i, x) for i, x in enumerate(d['sections']))
+    rr = [mrow(i, x) for i, x in enumerate(d['sections'])]
+    rr.insert(1, exhibit(slug))
+    rows = ''.join(rr)
     links = ''.join(f'<a class="irow" href="{h}"><b>{n}</b><span>{t}</span>{ARROW}</a>' for n, t, h in d['connects'])
     body = f'''
 <section class="phero"><div class="wrap">
