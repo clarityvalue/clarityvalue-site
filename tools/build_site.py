@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '12'
+V = '14'
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from shell_markup import shell as _shell
@@ -470,10 +470,10 @@ def exhibit(slug):
   <div class="rc-s"><span>Checkout</span><i>The city’s card provider</i></div><div class="rc-s"><span>Status in Clarity</span><i class="g">Paid · recorded on the permit</i></div></div><p class="x-cap">Sample fees.</p>'''
         eb, h, pp = 'The receipt', 'Every line before she pays. Every payment on the permit.', 'The fee schedule sets the amounts, the city’s own provider takes the card, and Clarity records how the checkout ended on the permit.'
     elif slug == 'procurement':
-        crit = [('Technical', 35), ('Price', 30), ('Past work', 20), ('Schedule', 10), ('MWBE', 5)]
+        crit = [('Technical', 'Tech', 35), ('Price', 'Price', 30), ('Past work', 'Past', 20), ('Schedule', 'Sched', 10), ('MWBE', 'MWBE', 5)]
         bids = [('Greenfield', (31, 24, 18, 9, 5)), ('Summit', (28, 30, 15, 7, 3)), ('Parkline', (24, 27, 16, 8, 2))]
         best = max(sum(sc) for _, sc in bids)
-        hd = ''.join(f'<span>{c}<em>{w}</em></span>' for c, w in crit)
+        hd = ''.join(f'<span><b class="l">{c}</b><b class="s">{c2}</b><em>{w}</em></span>' for c, c2, w in crit)
         r = ''.join(f'<li class="{"x-ok" if sum(sc) == best else ""}"><b>{n}</b>' + ''.join(f'<i>{x}</i>' for x in sc) + f'<u>{sum(sc)}</u></li>' for n, sc in bids)
         inner = f'<div class="score"><div class="ds-lab">Scoring sheet · RFP-2027-014 · points</div><div class="sc-h"><span></span>{hd}<span>Total<em>100</em></span></div><ol>{r}</ol></div><p class="x-cap">Weights set before bids opened. Sample scores.</p>'
         eb, h, pp = 'The scoring sheet', 'The weights were set before the bids were opened.', 'Evaluators score every bid against the same criteria, the sheet does the weighting, and confirming the award creates the contract.'

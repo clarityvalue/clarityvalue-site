@@ -963,3 +963,24 @@ html:not(.js) .stage .panel + .panel{margin-top:72px}
   .doss li{grid-template-columns:30px minmax(0,1fr)}.doss .fl-n{grid-column:1;grid-row:1}.doss b{grid-column:2;grid-row:1}.doss i{grid-column:2;grid-row:2;text-align:left}
   .sc-h span{font-size:7px;letter-spacing:-.01em}.score li i,.score li u{font-size:13px}.score{padding-left:16px;padding-right:16px}.score li.x-ok{margin:0 -16px;padding:14px 16px}
 }
+
+/* device-matrix fixes, Dec 17 */
+.nav-links .nav-walk{display:none}
+.brand{min-height:44px}
+.phero ~ .cta-band h2{font-size:clamp(30px,3.9vw,50px)}
+.sc-h span{letter-spacing:.04em;overflow:visible;white-space:nowrap}
+@media (max-width:1080px){.sc-h span{font-size:9px;letter-spacing:0}}
+@media (max-width:820px){
+  .nav-links .nav-walk{display:flex;justify-content:center;align-items:center;margin-top:12px;height:46px;border-radius:8px;background:var(--blue);color:#fff;font-weight:500}
+  .sc-h span{font-size:7px;letter-spacing:-.02em}
+}
+
+.sc-h b{font-weight:inherit}.sc-h b.s{display:none}
+@media (max-width:820px){
+  .doss li{grid-template-columns:30px minmax(0,1fr)}.doss .fl-n{grid-column:1;grid-row:1}.doss b{grid-column:2;grid-row:1}.doss i{grid-column:2;grid-row:2;text-align:left}
+}
+@media (max-width:430px){
+  .sc-h b.l{display:none}.sc-h b.s{display:inline}.sc-h span{font-size:7.5px;letter-spacing:0}
+  .sc-h,.score li{grid-template-columns:66px repeat(5,minmax(0,1fr)) 30px}.score{padding-left:12px;padding-right:12px}.score li.x-ok{margin:0 -12px;padding:14px 12px}.score li b{font-size:12.5px}
+  .stmt{padding-left:14px;padding-right:14px}.st-h,.stmt li{grid-template-columns:minmax(0,1fr) 58px 62px;gap:6px}.stmt li i,.stmt li u{font-size:12px}.stmt li b{font-size:14px;overflow-wrap:anywhere}
+}
