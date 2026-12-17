@@ -7,7 +7,11 @@ Netlify attributes and field names are never touched.
 """
 import pathlib, re, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '6'
+V = '7'
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from shell_markup import shell as _shell
+NAV, FOOT = _shell()
 
 def src(name):
     return subprocess.run(['git', 'show', f'main:{name}'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
@@ -20,6 +24,8 @@ def shell(t):
     t = t.replace('<meta name="theme-color" content="#0F1430" />', '<meta name="theme-color" content="#001A3A" />')
     t = re.sub(r'<title>(.*?)</title>', lambda m: '<title>' + m.group(1).split(' — ')[0].strip() + ' | Clarity Value</title>', t, count=1)
     t = t.replace('og-image.png?v=2', 'og-image.png?v=3')
+    t = re.sub(r'<div data-slot="nav">.*?</div>(?=\s*<main|\s*\n)', lambda m: '<div data-slot="nav">' + NAV + '</div>', t, count=1, flags=re.S) if '<div data-slot="nav"></div>' not in t else t.replace('<div data-slot="nav"></div>', '<div data-slot="nav">' + NAV + '</div>')
+    t = t.replace('<div data-slot="footer"></div>', '<div data-slot="footer">' + FOOT + '</div>')
     assert 'data-slot="nav"' in t and 'site.js' in t and 'site.css' in t
     return t
 

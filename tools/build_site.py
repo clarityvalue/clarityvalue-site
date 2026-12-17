@@ -5,7 +5,11 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '6'   # cache key for site.css / site.js / product-screens.css
+V = '7'
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from shell_markup import shell as _shell
+NAV, FOOT = _shell()   # cache key for site.css / site.js / product-screens.css
 
 STATUS = {'live': ('live', 'In use with customers'),
           'built': ('built', 'Built and available'),
@@ -88,11 +92,11 @@ def page(path, title, desc, body, canonical):
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-91MDWR08NJ');</script>
 </head>
 <body>
-<div data-slot="nav"></div>
+<div data-slot="nav">{NAV}</div>
 <main>
 {body}
 </main>
-<div data-slot="footer"></div>
+<div data-slot="footer">{FOOT}</div>
 <script src="site.js?v={V}"></script>
 </body>
 </html>
@@ -351,16 +355,56 @@ FLOWS = {
  'ai': ('A', 'One draft, and the person who decides.', [('talk','Described','Staff describe the permit in plain words.'),('draft','Drafted','Clarity drafts and says what it could not tell.'),('look','Staff review','A person decides what to keep.')]),
 }
 
+LAYOUT = {'finance': 'ledger', 'procurement': 'ledger',
+          'land-management': 'route', 'plan-review': 'route', 'licensing': 'route', 'record-requests': 'route', '311': 'route',
+          'platform': 'rings', 'records-management': 'rings', 'human-resources': 'rings', 'reports': 'rings',
+          'ai': 'trip'}
+TICK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>'
+
+def _route_svg(n):
+    ys = [28 if i % 2 == 0 else 72 for i in range(n)]
+    d = f'M-20 {ys[0]} L50 {ys[0]}'
+    for i in range(1, n):
+        x0, x1 = 50 + 100 * (i - 1), 50 + 100 * i
+        d += f' C{x0 + 50} {ys[i-1]} {x1 - 50} {ys[i]} {x1} {ys[i]}'
+    d += f' L{100 * n + 20} {ys[-1]}'
+    return f'<svg class="route-l" viewBox="0 0 {100*n} 100" preserveAspectRatio="none" aria-hidden="true"><path d="{d}" vector-effect="non-scaling-stroke"/></svg>'
+
+def _rings_svg(nodes):
+    n = len(nodes); out = []
+    for i in range(n):
+        r = 168 - i * (132 / max(n - 1, 1)) if n > 1 else 168
+        out.append(f'<circle cx="200" cy="200" r="{r:.0f}" class="{"rg" if i == n - 1 else ""}"/>')
+        out.append(f'<rect x="184" y="{200 - r - 9:.0f}" width="32" height="18" class="rb"/><text x="200" y="{200 - r + 4:.0f}">{i+1:02d}</text>')
+    ticks = ''.join(f'<line x1="200" y1="14" x2="200" y2="{22 if k % 6 else 28}" transform="rotate({k*5} 200 200)"/>' for k in range(72))
+    return (f'<svg class="rings-d" viewBox="0 0 400 400" aria-hidden="true"><g class="rt">{ticks}</g>{"".join(out)}'
+            f'<path d="M200 200L332 332" class="rd"/><circle cx="200" cy="200" r="5" class="rc"/></svg>')
+
 def flow(slug, crumb):
     if slug not in FLOWS:
         return ''
     code, h, nodes = FLOWS[slug]
-    lis = ''.join(f'<li><span class="fl-n">{i+1:02d}</span><span class="fl-g">{glyph(g)}</span><b>{t}</b><span class="fl-c">{c}</span></li>' for i, (g, t, c) in enumerate(nodes))
-    return f'''<section class="flow-s"><div class="wrap">
-  <div class="flow-h rv"><div><div class="eyebrow">How it flows</div><h2>{h}</h2></div>
-    <div class="tblock" aria-hidden="true"><span>Clarity Value</span><span>{crumb}</span><span>Sheet {code}-01</span><span>Not to scale</span></div></div>
-  <ol class="flow rv" style="--n:{len(nodes)}">{lis}</ol>
-</div></section>'''
+    kind = LAYOUT.get(slug, 'rail')
+    n = len(nodes)
+    head = f'<div><div class="eyebrow">How it flows</div><h2>{h}</h2></div>'
+    tb = f'<div class="tblock" aria-hidden="true"><span>Clarity Value</span><span>{crumb}</span><span>Sheet {code}-01</span><span>Not to scale</span></div>'
+    if kind == 'ledger':
+        rows = ''.join(f'<li><span class="fl-n">{i+1:02d}</span><span class="lg-g">{glyph(g)}</span><span class="lg-t"><b>{t}</b><span class="fl-c">{c}</span></span><span class="lg-k">{TICK}</span></li>' for i, (g, t, c) in enumerate(nodes))
+        body = f'''<div class="ledg-w"><div class="ledg-a rv">{head}{tb}</div>
+  <div class="ledg rv"><div class="ledg-hd"><span>No.</span><span>Entry</span><span>On the books</span></div><ol>{rows}</ol><div class="ledg-ft"><span>End of sheet {code}-01</span></div></div></div>'''
+    elif kind == 'route':
+        lis = ''.join(f'<li><span class="fl-g sq">{glyph(g)}</span><span class="fl-n">Station {i+1:02d}</span><b>{t}</b><span class="fl-c">{c}</span></li>' for i, (g, t, c) in enumerate(nodes))
+        body = f'<div class="flow-h rv">{head}{tb}</div><div class="route rv" style="--n:{n}">{_route_svg(n)}<ol>{lis}</ol></div>'
+    elif kind == 'rings':
+        lis = ''.join(f'<li><span class="fl-n">{i+1:02d}</span><span class="lg-g">{glyph(g)}</span><span class="lg-t"><b>{t}</b><span class="fl-c">{c}</span></span></li>' for i, (g, t, c) in enumerate(nodes))
+        body = f'<div class="rings-w"><div class="rings-a rv">{_rings_svg(nodes)}</div><div class="rings-b rv">{head}<ol class="rings-l">{lis}</ol>{tb}</div></div>'
+    elif kind == 'trip':
+        lis = ''.join(f'<li><span class="tp-g">{glyph(g)}</span><span class="fl-n">{i+1:02d}</span><b>{t}</b><span class="fl-c">{c}</span></li>' for i, (g, t, c) in enumerate(nodes))
+        body = f'<div class="flow-h rv">{head}{tb}</div><ol class="trip rv">{lis}</ol>'
+    else:
+        lis = ''.join(f'<li><span class="fl-n">{i+1:02d}</span><span class="fl-g">{glyph(g)}</span><b>{t}</b><span class="fl-c">{c}</span></li>' for i, (g, t, c) in enumerate(nodes))
+        body = f'<div class="flow-h rv">{head}{tb}</div><ol class="flow rv" style="--n:{n}">{lis}</ol>'
+    return f'<section class="flow-s k-{kind}"><div class="wrap">{body}</div></section>'
 
 def mrow(i, sec):
     """One module section: a cropped screen on a wash beside a line in our voice, then the feature list."""
