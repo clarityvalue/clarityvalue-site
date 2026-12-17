@@ -104,7 +104,7 @@ def page(path, title, desc, body, canonical):
     (ROOT / path).write_text(out)
     print(path, len(out))
 
-def cta(h="Bring one workflow. We’ll be live in three weeks.",
+def cta(h="Bring one workflow. We’ll have it working in three weeks.",
         p="Start with one team and one workflow. We bring the platform. You bring the statute, the rulebook and the people who do the work.", topic=''):
     return f'''<section class="cta-band"><div class="wrap">
   <div><h2>{h}</h2><p>{p}</p></div>
@@ -563,7 +563,7 @@ MINE = {
      lede='Vendor invoices move from entry to approval to a payment run. The city’s bank moves the money, and Clarity matches the statement when it arrives.',
      feats=[("Vendor invoices", "Entered for a vendor, approved, then included in a payment run."),
       ("Payment runs", "Approved invoices are grouped into a run for checks or bank transfer."),
-      ("Bank files", "Clarity exports an ACH file and a positive-pay file. The city’s bank moves the money."),
+      ("Bank files", "Clarity exports an ACH file for each payment run. The city’s bank moves the money."),
       ("Bank matching", "Statement lines are matched to the books. Fees and differences are recorded before close."),
       ("Adjustments", "Credit memos, refunds and write-offs each need approval before they post."),
       ("1099 export", "Year-end 1099 forms come from the same vendor payments.")]),
@@ -770,8 +770,7 @@ MINE.update({
       ("Website scan", "Clarity reads the city’s current permit pages and drafts workflows from them."),
       ("Form drafts", "A PDF form becomes a draft online form."),
       ("Plan review", "Suggestions name the jurisdiction, code edition and source so the reviewer can check them."),
-      ("Redaction", "Suggested redactions wait for the clerk’s approval."),
-      ("Ask", "Staff ask a question about their records in plain words.")])],
+      ("Redaction", "Suggested redactions wait for the clerk’s approval.")])],
    connects=[('Permitting and inspections', 'Drafts for the record types staff build', '/land-management'), ('Plan review', 'Suggestions sit beside the reviewer’s own notes', '/plan-review'),
              ('Records requests', 'The clerk approves every redaction', '/record-requests')],
    cta_h='Bring one PDF form. We’ll draft it live.', cta_p='Bring a paper application and the rules that go with it. We will draft the workflow in front of you and show what staff review.'),

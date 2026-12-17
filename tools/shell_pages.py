@@ -47,7 +47,7 @@ def contacts():
     t = src('contacts.html')
     form_before = re.search(r'<form\b.*?</form>', t, flags=re.S).group(0)
     t = shell(t)
-    t = t.replace('Bring one workflow. <em class="cm-script">We&rsquo;ll be live in three weeks.</em>', 'Bring one workflow. We&rsquo;ll be live in three weeks.')
+    t = t.replace('Bring one workflow. <em class="cm-script">We&rsquo;ll be live in three weeks.</em>', 'Bring one workflow. We&rsquo;ll have it working in three weeks.')
     t = t.replace('Pilots start with one team and one workflow &mdash; three to six weeks to live records. Tell us what you&rsquo;re trying to modernize.',
                   'Start with one team and one workflow. Tell us what you&rsquo;re trying to modernize, and we will show it running on your forms.')
     t = t.replace('<div class="cm-form-eyebrow">Request a pilot</div>', '<div class="cm-form-eyebrow">Request a walkthrough</div>')
