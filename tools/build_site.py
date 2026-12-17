@@ -266,13 +266,13 @@ def home():
 </div></section>
 
 <section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
-  <div class="rv"><div class="eyebrow" style="color:#8FB8E6">How buying works</div>
-    <h2>From “hello” to PO. Three weeks.</h2>
-    <p class="cad-p">Most gov-tech sales cycles run twelve to eighteen months. We’re not most gov-tech.</p></div>
+  <div class="rv"><div class="eyebrow" style="color:#8FB8E6">The first workflow</div>
+    <h2>From kickoff to a working first workflow. Three weeks.</h2>
+    <p class="cad-p">Procurement follows your rules. Implementation doesn’t have to take a year.</p></div>
   <ol class="weeks rv">
-    <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Hello and discovery</h3><p>We listen to your statute, your team and the tools you already have.</p></li>
-    <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Live demo on your data</h3><p>Show, don’t tell.</p></li>
-    <li><em aria-hidden="true">3</em><span>Week 3</span><h3>Procurement</h3><p>Through GSA, Carahsoft, SHI or your existing IDIQ.</p></li>
+    <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Kickoff and discovery</h3><p>We listen to your statute, your team and the tools you already have.</p></li>
+    <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Configure on your workflow</h3><p>Working sessions turn your rules into a usable first configuration.</p></li>
+    <li><em aria-hidden="true">3</em><span>Week 3</span><h3>Working first workflow</h3><p>Review the configured workflow with the people who will use it.</p></li>
   </ol>
 </div></section>
 
@@ -801,13 +801,13 @@ def start():
   <p class="sample">An example path with sample records. Same sign-in, same records, same audit trail at every step.</p>
 </div></section>
 <section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
-  <div class="rv"><div class="eyebrow" style="color:#8FB8E6">How buying works</div>
-    <h2>From “hello” to PO. Three weeks.</h2>
-    <p class="cad-p">Most gov-tech sales cycles run twelve to eighteen months. We’re not most gov-tech.</p></div>
+  <div class="rv"><div class="eyebrow" style="color:#8FB8E6">The first workflow</div>
+    <h2>From kickoff to a working first workflow. Three weeks.</h2>
+    <p class="cad-p">Procurement follows your rules. Implementation doesn’t have to take a year.</p></div>
   <ol class="weeks rv">
-    <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Hello and discovery</h3><p>We listen to your statute, your team and the tools you already have.</p></li>
-    <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Live demo on your data</h3><p>Show, don’t tell.</p></li>
-    <li><em aria-hidden="true">3</em><span>Week 3</span><h3>Procurement</h3><p>Through GSA, Carahsoft, SHI or your existing IDIQ.</p></li>
+    <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Kickoff and discovery</h3><p>We listen to your statute, your team and the tools you already have.</p></li>
+    <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Configure on your workflow</h3><p>Working sessions turn your rules into a usable first configuration.</p></li>
+    <li><em aria-hidden="true">3</em><span>Week 3</span><h3>Working first workflow</h3><p>Review the configured workflow with the people who will use it.</p></li>
   </ol>
 </div></section>
 <section class="mission" id="bring"><div class="mis-wash"></div><div class="wrap">
@@ -820,7 +820,7 @@ def start():
 </div></section>
 {cta()}'''
     page('how-cities-start.html', 'How cities start | Clarity Value',
-         'Cities start on Clarity with one team and one workflow, then add departments to the same system. From hello to PO in three weeks.',
+         'Cities start on Clarity with one team and one workflow, then add departments to the same system. A working first workflow in three weeks.',
          body, '/how-cities-start')
 
 def pages():
