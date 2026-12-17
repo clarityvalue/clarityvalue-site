@@ -77,7 +77,7 @@
   "notes": [
    [
     "One check pays two bills",
-    "D. Ruiz applies $98.57 to water and sewer and $85.63 to stormwater. Clarity also records ACH payments, and the city’s bank moves the money."
+    "D. Ruiz applies $98.57 to water and sewer and $85.63 to stormwater from a single check."
    ],
    [
     "What the city is owed, by age",
@@ -85,7 +85,7 @@
    ],
    [
     "Clarity flags shutoff eligibility",
-    "Once an account meets the city’s overdue threshold, Clarity flags it and can store its shutoff order. Staff do not yet have a screen for those orders."
+    "Once an account meets the city’s overdue threshold, Clarity flags it for staff."
    ]
   ]
  },
@@ -265,7 +265,7 @@
    ],
    [
     "The city’s provider handles cards",
-    "The city uses hosted checkout from Stripe, OpenEdge or Shopify, and the provider holds the card data. Permit card payments do not post to the ledger automatically."
+    "Checkout runs on the city’s own card provider, which holds the card data. Clarity records how the checkout ended."
    ]
   ]
  },
@@ -350,8 +350,8 @@
     "The clerk sees the day count and the due date on the request itself."
    ],
    [
-    "Clarity suggests, the clerk decides",
-    "A suggested redaction is applied only after the clerk approves it."
+    "Suggested redactions wait in a queue",
+    "The clerk approves or rejects each one before the response goes out."
    ],
    [
     "The response leaves from the record",
@@ -386,12 +386,12 @@
     "Staff describe the permit the way they would explain it at the counter."
    ],
    [
-    "The draft is a draft",
-    "Clarity says what it could not tell and leaves that question for staff."
+    "Open questions stay open",
+    "Where the description left something out, the draft asks instead of guessing."
    ],
    [
-    "Staff decide what to keep",
-    "The draft is a starting point. Staff review it before anything is built from it."
+    "Staff finish it",
+    "Staff change what is wrong, fill in what is missing and keep the rest."
    ]
   ]
  }

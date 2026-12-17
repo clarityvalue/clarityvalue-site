@@ -90,8 +90,8 @@
       "Staff record checks, ACH, mailed and in-person payments received by the city."
      ],
      [
-      "Bank movement",
-      "The city’s bank moves ACH funds while Clarity records the payment."
+      "Bank payments",
+      "ACH payments reported by the bank are recorded against the invoice."
      ],
      [
       "Aging view",
@@ -138,8 +138,8 @@
   "desc": "Let residents pay fees by card through the city’s own payment provider and see permit and utility balances in one place.",
   "crumb": "Payments",
   "eyebrow": "Card payments · Resident balances",
-  "h1": "Maria pays the city through its own provider",
-  "punch": "Maria sees every amount before checkout. The city’s payment provider handles the card.",
+  "h1": "Residents pay by card through the city’s own provider",
+  "punch": "A resident sees every line before checkout. The city’s payment provider handles the card.",
   "lede": "Clarity calculates the approved fee and sends the resident to hosted card checkout with the city’s provider. The resident can also see utility and permit balances together before paying.",
   "sections": [
    {
@@ -399,7 +399,7 @@
   "crumb": "Platform",
   "eyebrow": "Access control · Audit trail · Reporting",
   "h1": "IT sees who accessed the city’s work",
-  "punch": "Access is earned, recorded and reviewable. Reports still lead back to the work behind them.",
+  "punch": "Who opened it, who was refused, and an integrity check IT can rerun.",
   "lede": "Clarity gives each city department its own workspace, teams and access rules. IT can review access events while staff report on the records they are allowed to see.",
   "sections": [
    {

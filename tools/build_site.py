@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '9'
+V = '10'
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from shell_markup import shell as _shell
@@ -221,12 +221,12 @@ def home():
 <section class="sec wide" id="platform"><div class="wrap">
   <div class="s-head rv"><div class="eyebrow">The platform</div>
     <h2>Start at the permit counter. Add departments when they are ready.</h2>
-    <p>Cities run permitting, plan review and licensing on Clarity today. Twelve more modules are built into the same system. Nobody makes a second platform decision.</p></div>
+    <p>Cities run permitting, plan review and licensing on Clarity today. The rest of the back office is built into the same system. Nobody makes a second platform decision.</p></div>
   <div class="pindex">
     <div class="rv">
       <div class="pi-h"><h3>Permitting and licensing</h3>{status("live")}</div>
       <div class="irows">{live}</div>
-      <div class="pi-h" style="margin-top:44px"><h3>Twelve more, already built</h3>{status("built")}</div>
+      <div class="pi-h" style="margin-top:44px"><h3>More modules, already built</h3>{status("built")}</div>
       <div class="ilist">{erp}</div>
     </div>
     <div class="rv pi-art">
@@ -420,7 +420,7 @@ DOSSIER = {
    [('Complaint', 'Photo and location'), ('Site visit', 'Findings and photos'), ('Notice', 'Sent and delivered'), ('Reinspection', 'Due date set'), ('Closure', 'Result on the case')]),
 }
 TRAIL = {
- 'platform': ('The access log', 'Each entry is chained to the one before it. Tampering shows.', 'IT reads who opened what and who was refused, then reruns the check that proves the log is intact.',
+ 'platform': ('The access log', 'Each entry is chained to the one before it. A broken link shows.', 'IT reads who opened what and who was refused, then reruns the check that proves the log is intact.',
    [('09:30', 'D. Ruiz', 'Opened a locked record', 'JE-2027-004417', 'ok'), ('10:12', 'J. Okafor', 'Refused. Finance journal entry.', 'Utilities role', 'no'),
     ('10:41', 'S. Kim', 'Opened a locked record', 'BLD-2027-0381', 'ok'), ('10:43', 'Integrity check', 'Every entry still links to the one before it', '1,284 entries', 'chk')]),
  'records-management': ('The life of a record', 'Kept as long as the law says. Not a day less.', 'The retention rule starts the clock, a legal hold stops it, and the destruction log says what happened in the end.',
@@ -432,7 +432,7 @@ def exhibit(slug):
     tick = TICK
     if slug == 'finance':
         rows = [('Dec 02', 'Deposit', '$4,210.00', 'Receipts · Dec 02', 'ok'), ('Dec 03', 'Check 10482', '$1,860.00', 'Payment run · Dec 03', 'ok'),
-                ('Dec 04', 'Deposit', '$391.42', 'Receipts · Dec 04', 'ok'), ('Dec 05', 'Service fee', '$18.00', 'Recorded as a bank fee', 'fee')]
+                ('Dec 04', 'Deposit', '$391.42', 'Receipts · Dec 04', 'ok'), ('Dec 05', 'Service fee', '$42.00', 'Recorded as a bank fee', 'fee')]
         r = ''.join(f'<li class="x-{k}"><span class="rc-b"><em>{d}</em><b>{t}</b><i>{a}</i></span><span class="rc-l">{tick if k == "ok" else ""}</span><span class="rc-k"><b>{bk}</b><i>{a}</i></span></li>' for d, t, a, bk, k in rows)
         inner = f'<div class="recon"><div class="rc-h"><span>Bank statement</span><span></span><span>City books</span></div><ol>{r}</ol><p class="x-cap">Three lines matched. One recorded before close. Sample records.</p></div>'
         eb, h, pp = 'Bank matching', 'The statement on one side. The books on the other.', 'Each statement line is matched to an entry in the ledger. What does not match gets recorded before the period closes.'
@@ -453,22 +453,22 @@ def exhibit(slug):
         inner = f'<div class="vs2"><div class="v-d"><div class="ds-lab">Draft from Clarity</div><ol>{l}</ol></div><div class="v-a" aria-hidden="true">{ARROW}</div><div class="v-k"><div class="ds-lab">What staff kept</div><ol>{r}</ol></div></div><p class="x-cap">Sample workflow.</p>'
         eb, h, pp = 'Draft and decision', 'Clarity writes the first draft. Staff write the last one.', 'The draft says what it could not tell. A person fills that in, changes what is wrong and decides what to keep.'
     elif slug == 'billing':
-        rows = [('Dec 01', 'Invoice sent', '$184.20', '$184.20', ''), ('Dec 09', 'Charge added', '$5.00', '$189.20', ''), ('Dec 12', 'Payment applied', '−$189.20', '$0.00', 'ok')]
+        rows = [('Dec 01', 'Water and sewer invoice', '$98.57', '$98.57', ''), ('Dec 01', 'Stormwater invoice', '$85.63', '$184.20', '')]
         r = ''.join(f'<li class="x-{k}"><em>{d}</em><b>{t}</b><i>{a}</i><u>{bal}</u></li>' for d, t, a, bal, k in rows)
-        inner = f'<div class="stmt"><div class="ds-lab">Account 20418 · Maria Garcia</div><div class="st-h"><span>Date</span><span>Activity</span><span>Amount</span><span>Balance</span></div><ol>{r}</ol><div class="st-f"><span>Balance due</span><b>$0.00</b></div></div><p class="x-cap">Sample account.</p>'
-        eb, h, pp = 'The account', 'Every charge, invoice and payment. One running balance.', 'Staff open the customer’s account and see what was billed, what was paid and what is still owed, in order.'
+        inner = f'<div class="stmt"><div class="ds-lab">Account 20-4471 · Maria Garcia</div><div class="st-h"><span>Date</span><span>Activity</span><span>Amount</span><span>Balance</span></div><ol>{r}</ol><div class="st-f"><span>Balance due</span><b>$184.20</b></div></div><p class="x-cap">Sample account.</p>'
+        eb, h, pp = 'The account', 'Every invoice on the account. One running balance.', 'Staff open the customer’s account and see what was billed, what was paid and what is still owed, in order.'
     elif slug == 'utility-billing':
         inner = '''<div class="tiers"><div class="ds-lab">Meter 88-2041 · Read 7,200 gallons</div>
-  <div class="t-bar"><span style="flex:4000"><b>Tier 1</b><i>4,000 gal × $3.10</i></span><span class="t2" style="flex:3200"><b>Tier 2</b><i>3,200 gal × $4.25</i></span><span class="t0" style="flex:1800"></span></div>
+  <div class="t-bar"><span style="flex:4000"><b>Tier 1</b><i>4,000 gal × $3.10</i></span><span class="t2" style="flex:3200"><b>Tier 2</b><i>3,200 gal × $4.65</i></span><span class="t0" style="flex:1800"></span></div>
   <div class="t-ax"><span>0</span><span style="left:44.4%">4,000</span><span style="left:80%">7,200</span><span style="left:100%">9,000</span></div>
-  <ol><li><b>Tier 1</b><i>$12.40</i></li><li><b>Tier 2</b><i>$13.60</i></li><li class="x-ok"><b>Water charge on the bill</b><i>$26.00</i></li></ol></div><p class="x-cap">Sample rates and reading.</p>'''
+  <ol><li><b>Tier 1</b><i>$12.40</i></li><li><b>Tier 2</b><i>$14.88</i></li><li class="x-ok"><b>Water charge on the bill</b><i>$27.28</i></li></ol></div><p class="x-cap">Sample rates and reading.</p>'''
         eb, h, pp = 'Tiered rates', 'The read goes in. The tiers do the arithmetic.', 'The city sets each tier and the date it starts. The billing run applies them to every reading and shows how the charge was built.'
     elif slug == 'payments':
         inner = '''<div class="rcpt"><div class="ds-lab">Receipt · BLD-2027-0381</div>
-  <ol><li><b>Building permit fee</b><i>$120.00</i></li><li><b>Plan review fee</b><i>$65.00</i></li><li><b>Technology fee</b><i>$6.00</i></li></ol>
-  <div class="rc-t"><span>Total paid by card</span><b>$191.00</b></div>
+  <ol><li><b>Deck permit fee</b><i>$300.00</i></li><li><b>Plan review fee</b><i>$50.00</i></li></ol>
+  <div class="rc-t"><span>Total paid by card</span><b>$350.00</b></div>
   <div class="rc-s"><span>Checkout</span><i>The city’s card provider</i></div><div class="rc-s"><span>Status in Clarity</span><i class="g">Paid · recorded on the permit</i></div></div><p class="x-cap">Sample fees.</p>'''
-        eb, h, pp = 'The receipt', 'Maria sees every line before she pays. The city sees it land.', 'The fee schedule sets the amounts, the city’s own provider takes the card, and Clarity records how the checkout ended on the permit.'
+        eb, h, pp = 'The receipt', 'Every line before she pays. Every payment on the permit.', 'The fee schedule sets the amounts, the city’s own provider takes the card, and Clarity records how the checkout ended on the permit.'
     elif slug == 'procurement':
         crit = [('Price', 40), ('Experience', 35), ('Schedule', 25)]
         bids = [('Bidder A', (8, 9, 7)), ('Bidder B', (9, 6, 8)), ('Bidder C', (7, 8, 9))]
@@ -488,7 +488,7 @@ def exhibit(slug):
         bars = ''.join(f'<span style="height:{v}%"></span>' for v in (48, 55, 61, 58, 70, 76, 82, 74, 66, 88, 71, 60))
         inner = f'''<div class="drill"><div class="dr-1"><div class="ds-lab">Permits issued</div><b>2,914</b></div>
   <div class="dr-2"><div class="ds-lab">By month</div><div class="dr-b">{bars}</div></div>
-  <div class="dr-3"><div class="ds-lab">October · the records</div><ol><li><b>BLD-2027-0381</b><i>Deck · 412 Oak St</i></li><li><b>BLD-2027-0379</b><i>Reroof · 88 Pine Ave</i></li><li><b>BLD-2027-0377</b><i>Fence · 15 Elm Ct</i></li></ol></div></div><p class="x-cap">Sample records.</p>'''
+  <div class="dr-3"><div class="ds-lab">December · the records</div><ol><li><b>BLD-2027-0381</b><i>Deck · 412 Oak St</i></li><li><b>BLD-2027-0379</b><i>Reroof · 88 Pine Ave</i></li><li><b>BLD-2027-0377</b><i>Fence · 15 Elm Ct</i></li></ol></div></div><p class="x-cap">Sample records.</p>'''
         eb, h, pp = 'The drill-down', 'A number, the chart behind it, the records behind that.', 'Staff select a figure and land on the permits it counts. Nothing on a chart is a dead end.'
     else:
         return ''
@@ -502,18 +502,25 @@ def mrow(i, sec):
     pid = sec['pid']
     steps = ''.join(f'<li><b>{h}</b><span>{b}</span></li>' for h, b in META[pid]['notes'])
     dl = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in sec['feats'])
+    st = '' if sec.get('_same') else ' ' + status(sec.get('status') or META[pid]['status'])
     return f'''<section class="mod mrow-s" id="{sec["anchor"]}"><div class="wrap">
   <div class="mrow{" flip" if i % 2 else ""}">
-    <div class="rv">{tease(pid, WASH.get(pid, "wash-mod-land"))}<p class="cap">{META[pid]["title"]}. Sample records.</p></div>
-    <div class="rv mrow-t"><div class="eyebrow">{sec["eyebrow"]} {status(sec.get("status") or META[pid]["status"])}</div>
+    <div class="rv">{tease(pid, WASH.get(pid, "wash-mod-land"))}<p class="cap">{META[pid]["title"]}.</p></div>
+    <div class="rv mrow-t"><div class="eyebrow">{sec["eyebrow"]}{st}</div>
       <h2>{sec["voice"]}</h2><p class="mlede">{sec["lede"]}</p>
       <ol class="msteps">{steps}</ol></div>
   </div>
   <div class="ccard feat rv"><dl>{dl}</dl></div>
 </div></section>'''
 
+CONNECT = {'billing': 'The bill starts in Utilities and ends in the ledger.', 'payments': 'The fee, the payment and the permit stay together.',
+           'procurement': 'The award becomes a contract, an order and a budget line.', 'human-resources': 'The employee record feeds payroll, access and retention.',
+           'platform': 'Every department reports from the work it already did.'}
+
 def modpage(slug, d):
     jump = ''.join(f'<a href="#{x["anchor"]}">{x["eyebrow"]}</a>' for x in d['sections'])
+    for x in d['sections']:
+        x['_same'] = (x.get('status') or META[x['pid']]['status']) == d.get('status', 'built')
     rr = [mrow(i, x) for i, x in enumerate(d['sections'])]
     rr.insert(1, exhibit(slug))
     rows = ''.join(rr)
@@ -531,7 +538,7 @@ def modpage(slug, d):
 {flow(slug, d["crumb"])}
 {rows}
 <section class="breath slim" id="connects"><div class="wrap">
-  <div class="rv"><div class="eyebrow">What it connects to</div><p class="big">{d.get("connect_h", "One record. Every department that touches it.")}</p></div>
+  <div class="rv"><div class="eyebrow">What it connects to</div><p class="big">{d.get("connect_h", CONNECT.get(slug, "What the rest of the city sees."))}</p></div>
   <div class="irows rv" style="margin-top:36px;max-width:860px">{links}</div>
 </div></section>
 {cta(d["cta_h"], d["cta_p"])}'''
@@ -572,7 +579,7 @@ MINE = {
    connects=[('Billing and receivables', 'Invoices and payments post to the ledger', '/billing'), ('Utility billing', 'Sent invoices record to the ledger', '/utility-billing'),
              ('Procurement', 'Purchase orders reserve budget', '/procurement')],
    cta_h='Bring last month’s close. We’ll show it in Clarity.',
-   cta_p='Bring a fund, a billing cycle or a vendor payment run. We will show how it posts, how the bank statement matches and what your finance team sets up first. Show, don’t tell.'),
+   cta_p='Bring a fund, a billing cycle or a vendor payment run. We will show how it posts, how the bank statement matches and what your finance team sets up first.'),
 
  'land-management': dict(status='live', title='Permitting and inspections | Clarity Value',
    desc='Applications, department reviews, fees, inspections and issuance on one record, with a portal residents use to file, pay and track.',
@@ -721,7 +728,7 @@ MINE.update({
    connect_h='The documents are already here. So is the retention rule.',
    sections=[
     dict(anchor='review', eyebrow='Review and redaction', pid='prr', voice='Clarity suggests the redaction. The clerk decides.',
-     lede='Every request shows its day count and due date. Suggested redactions wait for the clerk, and nothing is blacked out without an approval on file.',
+     lede='Every request shows its day count and due date. The documents and the redaction queue sit on the same record.',
      feats=[("Intake", "Requesters file in the portal and track the request there."),
       ("Statutory clock", "Business-day deadlines that pause, resume and extend with a reason."),
       ("File versions", "Each document keeps its earlier versions and a fingerprint of each."),
@@ -754,12 +761,12 @@ MINE.update({
  'ai': dict(title='AI in Clarity | Clarity Value',
    desc='AI in Clarity drafts workflows, forms and redactions for staff to review. Nothing is published or released until a person approves it.',
    crumb='AI', eyebrow='Workflow drafts · Form drafts · Suggestions', h1='AI drafts. Staff decide.',
-   punch='It does the typing. It never makes the decision.',
-   lede='Clarity uses AI where it saves a clerk an afternoon: drafting a workflow, turning a PDF into a form, suggesting a redaction. A person reviews every result before it counts.',
+   punch='Describe the permit. Get the workflow drafted.',
+   lede='Clarity uses AI where it saves a clerk an afternoon: drafting a workflow, turning a PDF into a form, suggesting a redaction. Staff check the result and decide.',
    connect_h='Every suggestion lands in work staff already review.',
    sections=[
     dict(anchor='builder', eyebrow='Workflow builder', pid='pai', voice='Describe the permit the way you’d explain it at the counter.',
-     lede='Staff describe a permit in plain words and get a draft workflow. Clarity says what it could not tell, and the draft stays a draft until staff act on it.',
+     lede='Staff describe a permit in plain words and get a draft workflow with its steps, rules and fees. Where the description left something out, the draft asks.',
      feats=[("Workflow drafts", "A description becomes draft steps, rules and fees."),
       ("Website scan", "Clarity reads the city’s current permit pages and drafts workflows from them."),
       ("Form drafts", "A PDF form becomes a draft online form."),
@@ -792,13 +799,13 @@ def start():
   <div class="crumb"><a href="/">Clarity Value</a> / How cities start</div>
   <div class="eyebrow" style="margin-top:22px">How cities start</div>
   <h1>One workflow is the beginning. We earn the next department.</h1>
-  <p class="punch">Nobody signs up for a five-year replacement project. Nobody makes a second platform decision.</p>
+  <p class="punch">Nobody wants a five-year replacement project. Nobody makes a second platform decision.</p>
   <p class="lede">Cities start with one team and one workflow. The next department joins the same system when it is ready, and the records already in Clarity stay where they are.</p>
   <div class="cta"><a class="cbtn primary" href="/contacts?topic=start">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#path">See the path</a></div>
 </div></section>
 <section class="sec path-s" id="path"><div class="wrap">
   <ol class="path">{steps}</ol>
-  <p class="sample">An example path with sample records. Same sign-in, same records, same audit trail at every step.</p>
+  <p class="sample">An example path. Same sign-in, same records, same audit trail at every step.</p>
 </div></section>
 <section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
   <div class="rv"><div class="eyebrow" style="color:#8FB8E6">The first workflow</div>
