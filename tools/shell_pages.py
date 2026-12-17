@@ -23,7 +23,7 @@ def shell(t):
     t = t.replace('<div data-cm-slot="nav"></div>', '<div data-slot="nav"></div>').replace('<div data-cm-slot="footer"></div>', '<div data-slot="footer"></div>')
     t = t.replace('<meta name="theme-color" content="#0F1430" />', '<meta name="theme-color" content="#001A3A" />')
     t = re.sub(r'<title>(.*?)</title>', lambda m: '<title>' + m.group(1).split(' — ')[0].strip() + ' | Clarity Value</title>', t, count=1)
-    t = t.replace('og-image.png?v=2', 'og-image.png?v=3')
+    t = t.replace('og-image.png?v=2', 'og-image.png?v=4')
     t = re.sub(r'<div data-slot="nav">.*?</div>(?=\s*<main|\s*\n)', lambda m: '<div data-slot="nav">' + NAV + '</div>', t, count=1, flags=re.S) if '<div data-slot="nav"></div>' not in t else t.replace('<div data-slot="nav"></div>', '<div data-slot="nav">' + NAV + '</div>')
     t = t.replace('<div data-slot="footer"></div>', '<div data-slot="footer">' + FOOT + '</div>')
     # plain typos on the terms page; no term is changed
@@ -57,7 +57,7 @@ def contacts():
                   'It usually starts with a 30-minute walkthrough. We bring the platform. You bring the statute and the people who do the work.')
     t = t.replace('Request a pilot or demo.', 'Request a walkthrough.')
     # visible placeholder punctuation and one hidden field that records which page sent the visitor
-    t = t.replace('placeholder="e.g. City of Atlanta — HR"', 'placeholder="e.g. City of Atlanta, HR"')
+    t = t.replace('placeholder="e.g. City of Atlanta — HR"', 'placeholder="e.g. County Clerk&rsquo;s Office"')
     t = t.replace('placeholder="We&rsquo;re looking at modernizing our open-records process &mdash; right now we&rsquo;re fielding everything by email&hellip;"',
                   'placeholder="We&rsquo;re looking at modernizing our open-records process. Right now we&rsquo;re fielding everything by email."')
     t = t.replace('<input type="hidden" name="form-name" value="demo-request" />', '<input type="hidden" name="form-name" value="demo-request" />\n        <input type="hidden" name="topic" value="" />')

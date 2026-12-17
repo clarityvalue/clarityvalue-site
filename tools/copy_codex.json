@@ -1,12 +1,12 @@
 {
  "billing": {
   "title": "Billing and receivables | Clarity Value",
-  "desc": "Manage customer accounts, recurring billing, invoices, recorded payments and receivables aging in one system for local government.",
+  "desc": "Manage customer accounts, recurring billing, invoices, recorded payments and receivables aging in one system.",
   "crumb": "Billing",
   "eyebrow": "Customer accounts · Billing cycles · Receivables",
   "h1": "Customer service sends the bill and sees it paid",
   "punch": "Every charge, invoice and payment stays on the same account. Customer service answers the question without sending residents elsewhere.",
-  "lede": "Clarity keeps utility bills, other city invoices and renewals on one customer account. Staff run billing, record payments and see what the city is still owed.",
+  "lede": "Clarity keeps utility bills, other invoices and renewals on one customer account. Staff run billing, record payments and see what is still owed.",
   "sections": [
    {
     "anchor": "accounts",
@@ -25,11 +25,11 @@
      ],
      [
       "Utility invoices",
-      "Metered service charges appear beside the resident’s other city invoices."
+      "Metered service charges appear beside the customer’s other invoices."
      ],
      [
       "Other invoices",
-      "One-time city charges stay visible on the same customer account."
+      "One-time charges stay visible on the same customer account."
      ],
      [
       "Renewal charges",
@@ -46,15 +46,15 @@
     "eyebrow": "Billing runs",
     "pid": "pbill",
     "voice": "The exceptions stay out of the mail.",
-    "lede": "Staff start a billing run or schedule it for the city’s chosen cycle. Exceptions stay on hold while the ready invoices go out.",
+    "lede": "Staff start a billing run or schedule it for the agency’s billing cycle. Exceptions stay on hold while the ready invoices go out.",
     "feats": [
      [
       "Scheduled cycles",
-      "Billing runs can repeat monthly, quarterly or annually on the city’s schedule."
+      "Billing runs can repeat monthly, quarterly or annually."
      ],
      [
       "Manual starts",
-      "Authorized staff can start a billing run when the city is ready."
+      "Authorized staff can start a billing run by hand."
      ],
      [
       "Exception holds",
@@ -62,7 +62,7 @@
      ],
      [
       "Standard charges",
-      "The city sets the charges that repeat for each billing cycle."
+      "Staff set the charges that repeat for each billing cycle."
      ],
      [
       "One-time bills",
@@ -87,7 +87,7 @@
      ],
      [
       "Payment sources",
-      "Staff record checks, ACH, mailed and in-person payments received by the city."
+      "Staff record checks, ACH, mailed and in-person payments."
      ],
      [
       "Bank payments",
@@ -99,7 +99,7 @@
      ],
      [
       "Overdue thresholds",
-      "The city sets the overdue threshold used to flag shutoff eligibility."
+      "The agency sets the overdue threshold used to flag shutoff eligibility."
      ],
      [
       "Account balance",
@@ -135,19 +135,19 @@
  },
  "payments": {
   "title": "Card payments | Clarity Value",
-  "desc": "Let residents pay fees by card through the city’s own payment provider and see permit and utility balances in one place.",
+  "desc": "Let residents pay fees by card through the agency’s own payment provider and see permit and utility balances in one place.",
   "crumb": "Payments",
   "eyebrow": "Card payments · Resident balances",
-  "h1": "Residents pay by card through the city’s own provider",
-  "punch": "A resident sees every line before checkout. The city’s payment provider handles the card.",
-  "lede": "Clarity calculates the approved fee and sends the resident to hosted card checkout with the city’s provider. The resident can also see utility and permit balances together before paying.",
+  "h1": "Residents pay by card through the agency’s own provider",
+  "punch": "A resident sees every line before checkout. The agency’s payment provider handles the card.",
+  "lede": "Clarity calculates the approved fee and sends the resident to hosted card checkout with the agency’s provider. The resident can also see utility and permit balances together before paying.",
   "sections": [
    {
     "anchor": "card-checkout",
     "eyebrow": "Card checkout",
     "pid": "ppay",
     "voice": "She sees the fee before she pays.",
-    "lede": "Current fee schedules determine what Maria owes for her permit. Her card payment runs through the city’s own card provider.",
+    "lede": "Current fee schedules determine what Maria owes for her permit. Her card payment runs through the agency’s own card provider.",
     "feats": [
      [
       "Current rates",
@@ -167,7 +167,7 @@
      ],
      [
       "Hosted checkout",
-      "Card checkout runs through the city’s configured payment provider."
+      "Card checkout runs through the agency’s configured payment provider."
      ],
      [
       "Checkout status",
@@ -179,7 +179,7 @@
     "anchor": "resident-balance",
     "eyebrow": "Resident balance",
     "pid": "ppay2",
-    "voice": "One balance. Two departments.",
+    "voice": "One balance, from two departments.",
     "lede": "Maria sees what she owes for utilities and a permit without searching two systems. Each charge still keeps its source and record.",
     "feats": [
      [
@@ -192,7 +192,7 @@
      ],
      [
       "Utility account",
-      "Maria sees the same customer account used by the city’s service staff."
+      "Maria sees the same customer account customer service staff use."
      ],
      [
       "Statement download",
@@ -221,7 +221,7 @@
     "/utility-billing"
    ],
    [
-    "Land management",
+    "Permitting and inspections",
     "Permit fees stay with the record",
     "/land-management"
    ],
@@ -232,7 +232,7 @@
    ]
   ],
   "cta_h": "Follow one fee through the resident experience",
-  "cta_p": "Bring the city’s current fee schedule and payment-provider setup. We will follow one resident balance from assessment through hosted card checkout."
+  "cta_p": "Bring your current fee schedule and payment-provider setup. We will follow one resident balance from assessment through hosted card checkout."
  },
  "procurement": {
   "title": "Procurement and vendor contracts | Clarity Value",
@@ -323,7 +323,7 @@
    ],
    [
     "Records management",
-    "Contracts follow city retention rules",
+    "Contracts follow retention rules",
     "/records-management"
    ]
   ],
@@ -395,23 +395,23 @@
  },
  "platform": {
   "title": "Platform and security | Clarity Value",
-  "desc": "Give city staff secure sign-in, access logs, scoped system connections and reports that drill back to the underlying work.",
+  "desc": "Give staff secure sign-in, access logs, scoped system connections and reports that drill back to the underlying work.",
   "crumb": "Platform",
   "eyebrow": "Access control · Audit trail · Reporting",
-  "h1": "IT sees who accessed the city’s work",
+  "h1": "IT sees who opened which record",
   "punch": "Who opened it, who was refused, and an integrity check IT can rerun.",
-  "lede": "Clarity gives each city department its own workspace, teams and access rules. IT can review access events while staff report on the records they are allowed to see.",
+  "lede": "Clarity gives each department its own workspace, teams and access rules. IT can review access events while staff report on the records they are allowed to see.",
   "sections": [
    {
     "anchor": "access",
     "eyebrow": "Access control",
     "pid": "pplat",
-    "voice": "Every sensitive open. Every refusal. Logged.",
-    "lede": "Staff sign in with the city’s identity system and a second verification step. The access log records sensitive reads and refused attempts for review.",
+    "voice": "The log shows who opened a sensitive record and who was refused.",
+    "lede": "Staff sign in with the agency’s identity system and a second verification step. The access log records sensitive reads and refused attempts for review.",
     "feats": [
      [
-      "City sign-in",
-      "Staff can sign in through Microsoft Entra or the city’s SAML provider."
+      "Single sign-on",
+      "Staff can sign in through Microsoft Entra or the agency’s SAML provider."
      ],
      [
       "Second factor",
@@ -419,7 +419,7 @@
      ],
      [
       "Team access",
-      "Workspaces, teams and record rules control which city work each person can reach."
+      "Workspaces, teams and record rules control which records each person can reach."
      ],
      [
       "Access log",
@@ -437,10 +437,10 @@
    },
    {
     "anchor": "reporting",
-    "eyebrow": "City reporting",
+    "eyebrow": "Reporting",
     "pid": "pplat2",
     "voice": "Every number leads back to a record.",
-    "lede": "Charts lead staff back to the records behind each result. Scheduled reports can arrive by email as a PDF on the city’s chosen cadence.",
+    "lede": "Charts lead staff back to the records behind each result. Scheduled reports can arrive by email as a PDF on the schedule staff choose.",
     "feats": [
      [
       "Record drilldown",
@@ -471,8 +471,8 @@
   ],
   "connects": [
    [
-    "Land management",
-    "Permit records support citywide reporting",
+    "Permitting and inspections",
+    "Permit records feed agency-wide reporting",
     "/land-management"
    ],
    [
