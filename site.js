@@ -33,7 +33,7 @@
       '<nav class="nav-links" aria-label="Main">' +
       '<a href="/#platform">Platform</a>' +
       '<div class="dd"><button type="button" aria-expanded="false">Solutions <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-panel">' + cols + '</div></div>' +
-      '<a href="/#growth">How cities start</a>' +
+      '<a href="/how-cities-start">How cities start</a>' +
       '<a href="/#customers">Customers</a>' +
       '</nav>' +
       '<a class="cbtn primary" href="/contacts">Request a walkthrough ' + ARROW + '</a>' +

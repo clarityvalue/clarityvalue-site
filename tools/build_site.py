@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '3'   # cache key for site.css / site.js / product-screens.css
+V = '4'   # cache key for site.css / site.js / product-screens.css
 
 STATUS = {'live': ('live', 'In use with customers'),
           'built': ('built', 'Built and available'),
@@ -257,6 +257,7 @@ def home():
       <ul><li class="new">General ledger</li><li class="new">Payables and cash</li><li class="new">Budget</li><li class="new">Procurement and contracts</li><li class="new">HR</li><li class="new">Records management</li></ul></div>
   </div>
   <p class="sample">An example path. Same sign-in, same records, same audit trail at every step.</p>
+  <p style="margin-top:22px"><a class="tlink" href="/how-cities-start">See how cities start {ARROW}</a></p>
 </div></section>
 
 <section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
@@ -300,63 +301,263 @@ def home():
          body, '/')
 
 # ============================================================== FINANCE
-def mod(anchor, eyebrow, pid, title, lede, feats):
-    dl = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in feats)
-    return f'''<section class="mod" id="{anchor}"><div class="wrap">
-  <div class="mod-h rv"><div><div class="eyebrow">{eyebrow} {status(META[pid]["status"])}</div><h2>{title}</h2></div><p>{lede}</p></div>
-  <div class="rv">{screen(pid)}{notes(pid)}</div>
+WASH = {'plive': 'wash-mod-land', 'plive2': 'wash-mod-land', 'pacct': 'wash-mod-licensing', 'pbill': 'wash-mod-reports',
+        'par': 'wash-mod-licensing', 'plic': 'wash-mod-licensing', 'putil': 'wash-mod-reports', 'pproc': 'wash-mod-hr',
+        'pproc2': 'wash-mod-311', 'pgl': 'wash-mod-budget', 'pap': 'wash-mod-budget', 'pbud': 'wash-mod-hr', 'phr': 'wash-mod-hr',
+        'prec': 'wash-mod-foia', 'ppay': 'wash-mod-311', 'ppay2': 'wash-mod-licensing', 'pplat': 'wash-mod-foia', 'pplat2': 'wash-mod-reports'}
+
+def mrow(i, sec):
+    """One module section: a cropped screen on a wash beside a line in our voice, then the feature list."""
+    pid = sec['pid']
+    steps = ''.join(f'<li><b>{h}</b><span>{b}</span></li>' for h, b in META[pid]['notes'])
+    dl = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in sec['feats'])
+    return f'''<section class="mod mrow-s" id="{sec["anchor"]}"><div class="wrap">
+  <div class="mrow{" flip" if i % 2 else ""}">
+    <div class="rv">{tease(pid, WASH.get(pid, "wash-mod-land"))}<p class="cap">{META[pid]["title"]}. Sample records.</p></div>
+    <div class="rv mrow-t"><div class="eyebrow">{sec["eyebrow"]} {status(sec.get("status") or META[pid]["status"])}</div>
+      <h2>{sec["voice"]}</h2><p class="mlede">{sec["lede"]}</p>
+      <ol class="msteps">{steps}</ol></div>
+  </div>
   <div class="ccard feat rv"><dl>{dl}</dl></div>
 </div></section>'''
 
-def finance():
+def modpage(slug, d):
+    jump = ''.join(f'<a href="#{x["anchor"]}">{x["eyebrow"]}</a>' for x in d['sections'])
+    rows = ''.join(mrow(i, x) for i, x in enumerate(d['sections']))
+    links = ''.join(f'<a class="irow" href="{h}"><b>{n}</b><span>{t}</span>{ARROW}</a>' for n, t, h in d['connects'])
     body = f'''
 <section class="phero"><div class="wrap">
-  <div class="crumb"><a href="/">Clarity Value</a> / Finance</div>
-  <div class="eyebrow" style="margin-top:22px">General ledger · Payables and cash · Budget {status("built")}</div>
-  <h1>Close the month in the system that sent the bills</h1>
-  <p class="punch">The bills went out from here. The payments came back here. The month should close here too.</p>
-  <p class="lede">Clarity records what the city is owed when it sends an invoice and records the cash when staff apply a payment. Finance checks each fund, matches the bank statement and closes the period.</p>
-  <div class="cta"><a class="cbtn primary" href="/contacts?topic=finance">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#ledger">See the screens</a></div>
+  <div class="crumb"><a href="/">Clarity Value</a> / {d["crumb"]}</div>
+  <div class="eyebrow" style="margin-top:22px">{d["eyebrow"]} {status(d.get("status", "built"))}</div>
+  <h1>{d["h1"]}</h1>
+  <p class="punch">{d["punch"]}</p>
+  <p class="lede">{d["lede"]}</p>
+  <div class="cta"><a class="cbtn primary" href="/contacts?topic={slug}">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#{d["sections"][0]["anchor"]}">See the screens</a></div>
 </div></section>
-<nav class="jump" aria-label="On this page"><div class="wrap"><a href="#ledger">General ledger</a><a href="#payables">Payables and cash</a><a href="#budget">Budget and assets</a><a href="#connects">What it connects to</a></div></nav>
-{mod("ledger", "General ledger", "pgl", "D. Ruiz checks what December billing posted",
-     "Each city fund has its own accounts. Posting rules set by the city decide how invoices and applied payments reach the ledger, and finance reviews the result before closing the period.",
-     [("Funds and accounts", "A chart of accounts organized by fund, with fiscal years and accounting periods."),
+<nav class="jump" aria-label="On this page"><div class="wrap">{jump}<a href="#connects">What it connects to</a></div></nav>
+{rows}
+<section class="breath slim" id="connects"><div class="wrap">
+  <div class="rv"><div class="eyebrow">What it connects to</div><p class="big">{d.get("connect_h", "One record. Every department that touches it.")}</p></div>
+  <div class="irows rv" style="margin-top:36px;max-width:860px">{links}</div>
+</div></section>
+{cta(d["cta_h"], d["cta_p"])}'''
+    page(f'{slug}.html', d['title'], d['desc'], body, f'/{slug}')
+
+MINE = {
+ 'finance': dict(title='Finance: general ledger, payables and budget | Clarity Value',
+   desc='A fund-based general ledger, vendor payments, bank matching, budget and fixed assets in the same system as the city’s billing and purchasing.',
+   crumb='Finance', eyebrow='General ledger · Payables and cash · Budget', h1='Close the month in the system that sent the bills',
+   punch='The bills went out from here. The payments came back here. The month should close here too.',
+   lede='Clarity records what the city is owed when it sends an invoice and records the cash when staff apply a payment. Finance checks each fund, matches the bank statement and closes the period.',
+   connect_h='Finance sees the work other departments already did.',
+   sections=[
+    dict(anchor='ledger', eyebrow='General ledger', pid='pgl', voice='Posted entries can’t be edited. That’s the point.',
+     lede='Each city fund has its own accounts. Posting rules set by the city decide how invoices and applied payments reach the ledger, and finance reviews the result before closing the period.',
+     feats=[("Funds and accounts", "A chart of accounts organized by fund, with fiscal years and accounting periods."),
       ("Journals", "Manual and system journals. A posted journal can be reversed, never edited."),
       ("Posting rules", "The city sets which accounts each kind of bill and payment posts to."),
       ("Trial balance", "Finance checks that every fund balances before the period closes."),
       ("Billing to ledger", "Sending an invoice records the receivable. Applying a payment records the cash."),
-      ("Periods", "Finance opens and closes each accounting period by fiscal year.")])}
-{mod("payables", "Payables and cash", "pap", "D. Ruiz matches bank payments to the city’s books",
-     "Vendor invoices move from entry to approval to a payment run. The city’s bank moves the money, and Clarity matches the statement when it arrives.",
-     [("Vendor invoices", "Entered for a vendor, approved, then included in a payment run."),
+      ("Periods", "Finance opens and closes each accounting period by fiscal year.")]),
+    dict(anchor='payables', eyebrow='Payables and cash', pid='pap', voice='The bank moves the money. Clarity proves it matched.',
+     lede='Vendor invoices move from entry to approval to a payment run. The city’s bank moves the money, and Clarity matches the statement when it arrives.',
+     feats=[("Vendor invoices", "Entered for a vendor, approved, then included in a payment run."),
       ("Payment runs", "Approved invoices are grouped into a run for checks or bank transfer."),
       ("Bank files", "Clarity exports an ACH file and a positive-pay file. The city’s bank moves the money."),
       ("Bank matching", "Statement lines are matched to the books. Fees and differences are recorded before close."),
       ("Adjustments", "Credit memos, refunds and write-offs each need approval before they post."),
-      ("1099 export", "Year-end 1099 forms come from the same vendor payments.")])}
-{mod("budget", "Budget and assets", "pbud", "N. Haddad checks funds for the playground",
-     "A contract or purchase order reserves its budget when it is approved, so a department sees what is left before it commits to the next purchase.",
-     [("Budget versions", "Adopted budgets and amendments, each kept as its own version."),
+      ("1099 export", "Year-end 1099 forms come from the same vendor payments.")]),
+    dict(anchor='budget', eyebrow='Budget and assets', pid='pbud', voice='Know what’s left before you commit to the next purchase.',
+     lede='A contract or purchase order reserves its budget when it is approved, so a department sees what is left before it commits to the next purchase.',
+     feats=[("Budget versions", "Adopted budgets and amendments, each kept as its own version."),
       ("Reserved funds", "Contracts and purchase orders reserve budget. An order over the available amount stops at approval."),
       ("Fixed assets", "An asset register with monthly depreciation recorded in the ledger."),
       ("Payroll import", "Staff import the file from the city’s payroll provider, and Clarity records the results in the books."),
       ("Budget to actual", "Each account shows budget, reserved, spent and available."),
-      ("Financial statements", "Government financial statements prepared from the ledger and the budget.")])}
-<section class="mod" id="connects"><div class="wrap">
-  <div class="s-head rv" style="margin-bottom:28px"><div class="eyebrow">What it connects to</div><h2>Finance sees the work other departments already did</h2></div>
-  <div class="connect rv">
-    {tile('cycle', 'Billing and receivables', 'Invoices and payments post to the ledger', '/billing')}
-    {tile('drop', 'Utility billing', 'Sent invoices record to the ledger', '/utility-billing')}
-    {tile('tag', 'Procurement', 'Purchase orders reserve budget', '/procurement')}
-    {tile('chart', 'Reporting', 'Statements, exports and schedules', '/reports')}
-  </div>
-  <p class="sample">Screens show a fictional city and sample records.</p>
+      ("Financial statements", "Government financial statements prepared from the ledger and the budget.")])],
+   connects=[('Billing and receivables', 'Invoices and payments post to the ledger', '/billing'), ('Utility billing', 'Sent invoices record to the ledger', '/utility-billing'),
+             ('Procurement', 'Purchase orders reserve budget', '/procurement')],
+   cta_h='Bring last month’s close. We’ll show it in Clarity.',
+   cta_p='Bring a fund, a billing cycle or a vendor payment run. We will show how it posts, how the bank statement matches and what your finance team sets up first. Show, don’t tell.'),
+
+ 'land-management': dict(status='live', title='Permitting and inspections | Clarity Value',
+   desc='Applications, department reviews, fees, inspections and issuance on one record, with a portal residents use to file, pay and track.',
+   crumb='Permitting and inspections', eyebrow='Permitting · Inspections · Applicant portal', h1='Permits, reviews and inspections on one record',
+   punch='Without the printer. Without the email archaeology.',
+   lede='A resident files once. Every department works the same record, the fees and inspections live on it, and the permit issues when the city’s own checks pass.',
+   connect_h='The permit is where the rest of the city’s work begins.',
+   sections=[
+    dict(anchor='workflow', eyebrow='Workflow', pid='plive', voice='A clerk can re-route a workflow on a Tuesday afternoon.',
+     lede='Record types, steps, forms and rules are set up by city staff. When the code changes, the city changes the workflow, tests it and publishes it.',
+     feats=[("Record types", "Each permit type has its own steps, forms, fees and reviews."),
+      ("Rules", "Answers on the application decide which reviews and documents a filing needs."),
+      ("Test first", "Staff try a rule change with sample answers before anyone files against it."),
+      ("Versions", "Every publish is recorded. Open permits keep the version they were filed under."),
+      ("Issuance checks", "The city chooses what must be true at issue: fees paid, reviews approved, sub-permits approved."),
+      ("Inspections", "Residents request an inspection. Inspectors record the result and photos in the field.")]),
+    dict(anchor='review', eyebrow='Plan review', pid='plive2', voice='The plans never leave the permit.',
+     lede='Departments review in parallel on the same sheets. The decision and the comment letter go to the applicant from the record.',
+     feats=[("Parallel reviews", "Zoning, Building and Structural each record their own decision."),
+      ("Markup", "Reviewers mark up sheets and cite the code section beside the note."),
+      ("Comment letter", "One letter, issued once every required department has decided."),
+      ("Resubmittals", "The applicant uploads a revised sheet to the same record."),
+      ("Signatures", "Applicants and staff sign on the record."),
+      ("Activity", "The record shows who did what, and when.")])],
+   connects=[('Plan review', 'Markup and sign-off inside the permit', '/plan-review'), ('Licensing', 'Same applicant, same account', '/licensing'),
+             ('Card payments', 'Permit fees paid in the portal', '/payments'), ('Records management', 'Retention rules follow the permit', '/records-management')],
+   cta_h='Bring one permit type. We’ll build it with you.', cta_p='Bring the application form, the fee schedule and the departments that review it. We will show the permit running from filing to issuance.'),
+
+ 'plan-review': dict(status='live', title='Plan review | Clarity Value',
+   desc='Electronic plan review inside the permit: sheet markup, parallel department decisions, the comment letter and resubmittals on one record.',
+   crumb='Plan review', eyebrow='Plan review · Markup · Comment letters', h1='Review the plans inside the permit',
+   punch='The plans never leave the permit. Neither does the comment letter.',
+   lede='Reviewers open the sheets from the permit record, mark them up and record a decision. The applicant sees the result in the same portal they filed in.',
+   connect_h='One review. Every department on the same sheets.',
+   sections=[
+    dict(anchor='markup', eyebrow='Markup and decisions', pid='plive2', voice='Three departments. One set of sheets.',
+     lede='Each department records its own decision. The coordinator issues one letter when every required review is in.',
+     feats=[("Sheets", "Plan sets are split into sheets that reviewers open in the browser."),
+      ("Markup", "Notes, stamps and standard comments, saved on the sheet."),
+      ("Department decisions", "Every active department records approve or changes requested."),
+      ("Comment letter", "Exported as PDF and Word, and issued to the applicant from the record."),
+      ("Resubmittals", "Approved sheets can carry their approval forward when a department allows it."),
+      ("Outside agencies", "An outside reviewer is invited by email to their part of one review, with an end date.")]),
+    dict(anchor='routing', eyebrow='Who reviews', pid='plive', voice='The rule adds the reviewer. Nobody has to remember.',
+     lede='The city sets when a review is required. A deck over 200 square feet gets a structural review because the rule says so.',
+     feats=[("Review rules", "Answers on the application add or skip a department’s review."),
+      ("No developer", "Staff change the rule themselves and publish it."),
+      ("Test first", "Try the change with sample answers before it goes live."),
+      ("Versions", "Open reviews keep the workflow version they started under."),
+      ("Due dates", "Each review carries its due date on the record."),
+      ("Issuance check", "The permit can require every plan review approved before it issues.")])],
+   connects=[('Permitting and inspections', 'The permit the plans belong to', '/land-management'), ('Card payments', 'Review fees paid in the portal', '/payments'),
+             ('Platform and security', 'Who opened which sheet, and when', '/platform')],
+   cta_h='Bring a plan set. We’ll review it together.', cta_p='Bring a real submittal and the departments that sign off on it. We will mark it up and issue the letter in front of you.'),
+
+ 'licensing': dict(status='live', title='Licensing | Clarity Value',
+   desc='Applications, issuance, renewals and notices for business and professional licenses, each with its full history on one record.',
+   crumb='Licensing', eyebrow='Applications · Issuance · Renewals', h1='Apply, issue and renew licenses in one place',
+   punch='Every license keeps its history. Every renewal goes out on time.',
+   lede='Applicants file and pay in the portal. Staff issue the license from the record, and the renewal schedule sends the reminders.',
+   connect_h='The license, the account and the bill belong to the same business.',
+   sections=[
+    dict(anchor='licenses', eyebrow='Business licenses', pid='plic', voice='The license remembers every year it was held.',
+     lede='A license is a record with a number, a holder and a history. Staff see every renewal, notice and lien in one place.',
+     feats=[("Applications", "Forms and rules set by the city for each license type."),
+      ("License numbers", "Issued in sequence by year, and never reused."),
+      ("Renewals", "Schedules send renewal reminders on the dates the city sets."),
+      ("Notices", "Notices go out on schedule and stay on the license record."),
+      ("Liens", "A lien is recorded against the license and shown to staff."),
+      ("Expired licenses", "Licenses past their date are marked expired automatically.")])],
+   connects=[('Billing and receivables', 'License fees on the customer’s account', '/billing'), ('Card payments', 'Paid in the portal by card', '/payments'),
+             ('Permitting and inspections', 'Same applicant, same sign-in', '/land-management')],
+   cta_h='Bring one license type. We’ll issue it together.', cta_p='Bring the application, the fee and the renewal calendar. We will show the license from filing to next year’s reminder.'),
+
+ 'utility-billing': dict(title='Utility billing | Clarity Value',
+   desc='Meters, reads, tiered rates, billing runs and notices in the same system as the city’s customer accounts and receivables.',
+   crumb='Utility billing', eyebrow='Meters · Rates · Billing runs', h1='From the meter read to the mailed bill',
+   punch='The meter read becomes the bill. The bill becomes the receivable.',
+   lede='Utilities staff check the reads, the rates apply on their effective date and the billing run sends the invoices. Customer service sees the same account the resident does.',
+   connect_h='The water bill and the permit fee land on one account.',
+   sections=[
+    dict(anchor='meters', eyebrow='Meters and rates', pid='putil', voice='Above 4,000 gallons, the rate changes. Clarity does the math.',
+     lede='Each service has its rate structure and tiers. A new rate starts on the date the council set, not the day someone remembers to update it.',
+     feats=[("Meters", "Each account’s meters and their reading history."),
+      ("Reads", "Staff review unusual readings before they reach a bill."),
+      ("Tiered rates", "Rate structures with tiers and a start date."),
+      ("Services", "Water, sewer and sanitation billed to one account."),
+      ("Notices", "Utility notices sent from the account and kept with it."),
+      ("Shutoff eligibility", "Clarity flags accounts that meet the city’s shutoff rule.")]),
+    dict(anchor='runs', eyebrow='Billing runs', pid='pbill', voice='4,218 accounts billed. The exceptions stay out of the mail.',
+     lede='Billing runs on the schedule the city sets. Accounts that need a second look are held back for staff before anything is sent.',
+     feats=[("Billing cycles", "Recurring cycles that run on their scheduled date."),
+      ("Exceptions", "Accounts with a problem are held for review, not mailed."),
+      ("Standard charges", "Charges that repeat every cycle are set once."),
+      ("Invoices", "Every invoice is listed on the customer’s account."),
+      ("Ledger", "Sending an invoice records the receivable in the general ledger."),
+      ("Payments", "Checks, cash and bank payments are recorded and applied by staff. Cards are paid in the portal.")])],
+   connects=[('Billing and receivables', 'One account, every invoice', '/billing'), ('Card payments', 'Residents pay the bill by card', '/payments'), ('Finance', 'Invoices post to the ledger', '/finance')],
+   cta_h='Bring one billing cycle. We’ll run it in Clarity.', cta_p='Bring a rate schedule and a month of reads. We will show the run, the exceptions and the invoices that come out.'),
+
+ 'records-management': dict(title='Records management | Clarity Value',
+   desc='Retention schedules, legal holds, a destruction queue and a custody trail for the records the city already keeps in Clarity.',
+   crumb='Records management', eyebrow='Retention · Legal holds · Destruction', h1='Keep what the law requires. Destroy what it allows.',
+   punch='A legal hold always wins.',
+   lede='Every record type carries its retention rule. The clerk sees what is due, what is on hold and what was destroyed, with the reason on file.',
+   connect_h='The retention rule follows the record from the day it was filed.',
+   sections=[
+    dict(anchor='retention', eyebrow='Retention and holds', pid='prec', voice='The clerk sees what needs attention today.',
+     lede='Clarity counts the retention period for each record. Nothing is destroyed without the clerk, and a record on legal hold cannot be destroyed at all.',
+     feats=[("Retention schedules", "Each record type has a retention rule set by the clerk."),
+      ("Legal holds", "A hold stops destruction, even one already under way."),
+      ("Destruction queue", "Records past retention wait in a queue for the clerk’s decision."),
+      ("Destruction log", "What was destroyed, when and by whom."),
+      ("File versions", "A file keeps its earlier versions and a fingerprint of each."),
+      ("Custody trail", "Every action on a file is recorded with the person who took it.")])],
+   connects=[('Permitting and inspections', 'Permit records carry their retention rule', '/land-management'), ('Platform and security', 'The audit trail behind every record', '/platform'),
+             ('Licensing', 'License history kept for its full term', '/licensing')],
+   cta_h='Bring your retention schedule. We’ll load it.', cta_p='Bring the schedule your clerk works from today. We will show the queue, a legal hold and the destruction log.'),
+}
+
+def start():
+    def step(n, who, h, p, on, pid, flip):
+        items = ''.join(f'<li>{x}</li>' for x in on)
+        return f'''<li class="path-step rv{" flip" if flip else ""}"><div class="path-n"><em aria-hidden="true">{n}</em></div>
+  <div class="path-t"><div class="eyebrow">Step {n} · {who}</div><h2>{h}</h2><p class="mlede">{p}</p>
+    <div class="path-on"><span>Turned on</span><ul>{items}</ul></div></div>
+  <div class="path-a">{tease(pid, WASH[pid])}</div></li>'''
+    steps = ''.join([
+      step(1, 'Building Division', 'Start with one workflow.', 'Pick the permit that causes the most phone calls. We build it with your staff, on your forms and your fee schedule, and residents start filing.',
+           ['Workflow engine', 'Forms and rules', 'Applicant portal', 'Plan review'], 'plive2', False),
+      step(2, 'Planning joins', 'Add a department. Keep the sign-in.', 'Planning gets its own workspace in the same city account. Staff use the sign-in and the roles they already have.',
+           ['Planning workspace', 'Parcel maps', 'Reporting'], 'pplat2', True),
+      step(3, 'Utilities joins', 'Turn on billing. Nothing is reinstalled.', 'When Utilities buys billing, we turn that module on for the same city account. Maria’s water bill appears beside her permit fee.',
+           ['Customer accounts', 'Billing cycles', 'Receivables', 'Utility billing'], 'putil', False),
+      step(4, 'Finance, Purchasing, HR, Clerk', 'Close the books where the work happened.', 'The bills, the payments and the purchase orders are already here. Finance closes the month on top of them.',
+           ['General ledger', 'Payables and cash', 'Budget', 'Procurement and contracts', 'HR', 'Records management'], 'pgl', True)])
+    body = f'''
+<section class="phero tall"><div class="wrap">
+  <div class="crumb"><a href="/">Clarity Value</a> / How cities start</div>
+  <div class="eyebrow" style="margin-top:22px">How cities start</div>
+  <h1>One workflow is the beginning. We earn the next department.</h1>
+  <p class="punch">Nobody signs up for a five-year replacement project. Nobody makes a second platform decision.</p>
+  <p class="lede">Cities start with one team and one workflow. The next department joins the same system when it is ready, and the records already in Clarity stay where they are.</p>
+  <div class="cta"><a class="cbtn primary" href="/contacts?topic=start">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#path">See the path</a></div>
 </div></section>
-{cta("Bring last month’s close. We’ll show it in Clarity.", "Bring a fund, a billing cycle or a vendor payment run. We will show how it posts, how the bank statement matches and what your finance team sets up first. Show, don’t tell.")}'''
-    page('finance.html', 'Finance: general ledger, payables and budget | Clarity Value',
-         'A fund-based general ledger, vendor payments, bank matching, budget and fixed assets in the same system as the city’s billing and purchasing.',
-         body, '/finance')
+<section class="sec path-s" id="path"><div class="wrap">
+  <ol class="path">{steps}</ol>
+  <p class="sample">An example path with sample records. Same sign-in, same records, same audit trail at every step.</p>
+</div></section>
+<section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
+  <div class="rv"><div class="eyebrow" style="color:#8FB8E6">How buying works</div>
+    <h2>From “hello” to PO. Three weeks.</h2>
+    <p class="cad-p">Most gov-tech sales cycles run twelve to eighteen months. We’re not most gov-tech.</p></div>
+  <ol class="weeks rv">
+    <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Hello and discovery</h3><p>We listen to your statute, your team and the tools you already have.</p></li>
+    <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Live demo on your data</h3><p>Show, don’t tell.</p></li>
+    <li><em aria-hidden="true">3</em><span>Week 3</span><h3>Procurement</h3><p>Through GSA, Carahsoft, SHI or your existing IDIQ.</p></li>
+  </ol>
+</div></section>
+<section class="mission" id="bring"><div class="mis-wash"></div><div class="wrap">
+  <div class="rv"><div class="eyebrow">Who brings what</div>
+    <blockquote>We bring the platform. You bring the statute, the rulebook and the people who do the work.</blockquote></div>
+  <div class="values two rv">
+    <div><h3>We bring</h3><p>The product, the configuration and the team that built it. We answer email. We fix the bug. We stay through deployment.</p></div>
+    <div><h3>You bring</h3><p>The ordinance, the forms, the fee schedule and one person who knows how the work really gets done.</p></div>
+  </div>
+</div></section>
+{cta()}'''
+    page('how-cities-start.html', 'How cities start | Clarity Value',
+         'Cities start on Clarity with one team and one workflow, then add departments to the same system. From hello to PO in three weeks.',
+         body, '/how-cities-start')
+
+def pages():
+    extra = ROOT / 'tools' / 'copy_codex.json'
+    allp = dict(MINE)
+    if extra.exists():
+        allp.update(json.loads(extra.read_text()))
+    for slug, d in allp.items():
+        modpage(slug, d)
 
 if __name__ == '__main__':
-    home(); finance()
+    home(); pages(); start()
