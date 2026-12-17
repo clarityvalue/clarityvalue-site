@@ -950,3 +950,7 @@ body{counter-reset:sheet}
   .drill{display:block}.drill > div{margin-top:10px}
 }
 @media (max-width:820px){.tblock{max-width:100%;font-size:9.5px}.tblock span{white-space:normal;padding:6px 9px}}
+
+/* without the script the six stories read as a list, so the tab strip is not offered */
+html:not(.js) [data-tabs] [role="tablist"]{display:none}
+html:not(.js) .stage .panel + .panel{margin-top:72px}

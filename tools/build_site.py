@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '8'
+V = '9'
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from shell_markup import shell as _shell
@@ -131,7 +131,7 @@ def home():
     tabs = ''.join(
         f'<button role="tab" id="t-{s}" aria-controls="p-{s}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><small>{k}</small>{l}<i class="prog" aria-hidden="true"></i></button>'
         for i, (k, l, s, *_) in enumerate(STORY))
-    panels = ''.join(f'''<div class="panel" role="tabpanel" id="p-{s}" aria-labelledby="t-{s}"{"" if i == 0 else " hidden"}>
+    panels = ''.join(f'''<div class="panel" role="tabpanel" id="p-{s}" aria-labelledby="t-{s}">
   {tease(s, wash)}
   <div class="ccard float">{status(META[s]["status"])}
     <h3>{voice}</h3>

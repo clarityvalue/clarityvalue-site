@@ -90,6 +90,8 @@
       });
       if (focus) t.focus(); fit();
     }
+    /* panels ship visible; the tabbed view starts here */
+    pick(tabs.filter(function (x) { return x.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]);
     /* autoplay: advances while on screen, stops for good once the visitor takes over */
     var dur = +root.dataset.autoplay || 0, timer = null, stage = root.closest('.stage') || root;
     var calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
