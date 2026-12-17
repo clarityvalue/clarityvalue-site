@@ -646,3 +646,6 @@ body{counter-reset:sheet}
 .irow:hover b::before,.irow:focus-visible b::before{color:#B77A1A}
 .foot .seal{right:auto;top:auto;left:50%;margin-left:-38px;bottom:10px;width:76px;height:76px;border-radius:50%;background:#00122A;opacity:1;color:#5F7896}
 @media (max-width:820px){.foot .seal{position:static;display:block;margin:28px 0 0;animation:none}.irow b{padding-left:30px}}
+.cvs .st-t.g{color:#3B6D11}
+.mrow-t > .eyebrow{flex-wrap:wrap}
+.mrow-t > .eyebrow::after{content:"";min-width:24px;background-size:100% 1px}

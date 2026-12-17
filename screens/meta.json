@@ -340,5 +340,59 @@
     "The work in development would help staff track scholarship funds and confirm that coaches meet screening requirements."
    ]
   ]
+ },
+ "prr": {
+  "title": "E. Vasquez answers a records request on day 8 of 30",
+  "status": "built",
+  "notes": [
+   [
+    "The clock is on the request",
+    "The clerk sees the day count and the due date on the request itself."
+   ],
+   [
+    "Clarity suggests, the clerk decides",
+    "A suggested redaction is applied only after the clerk approves it."
+   ],
+   [
+    "The response leaves from the record",
+    "The documents, the redactions and the response stay together."
+   ]
+  ]
+ },
+ "p311": {
+  "title": "R. Patel follows a resident’s complaint to reinspection",
+  "status": "built",
+  "notes": [
+   [
+    "The report starts the case",
+    "A resident’s report with a photo becomes the first step of the case."
+   ],
+   [
+    "The notice keeps its proof",
+    "Clarity records when the notice was delivered and when the owner acknowledged it."
+   ],
+   [
+    "Reinspection has a due date",
+    "The inspector’s visit is scheduled on the case, not in someone’s calendar."
+   ]
+  ]
+ },
+ "pai": {
+  "title": "T. Nguyen describes a fence permit and gets a draft",
+  "status": "built",
+  "notes": [
+   [
+    "Describe it in plain words",
+    "Staff describe the permit the way they would explain it at the counter."
+   ],
+   [
+    "The draft is a draft",
+    "Clarity says what it could not tell and leaves that question for staff."
+   ],
+   [
+    "Staff test, then publish",
+    "Nothing goes live until someone tests it and publishes it."
+   ]
+  ]
  }
 }

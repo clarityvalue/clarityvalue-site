@@ -12,7 +12,17 @@
 # these silently become no-ops that still LOOK correct in this file.
 /311.html                   /311                     301!
 /ai.html                    /ai                      301!
-/budget-management.html     /budget-management        301!
+/budget-management.html     /finance                  301!
+/budget-management          /finance                  301!
+/billing.html               /billing                  301!
+/finance.html               /finance                  301!
+/how-cities-start.html      /how-cities-start         301!
+/payments.html              /payments                 301!
+/plan-review.html           /plan-review              301!
+/platform.html              /platform                 301!
+/procurement.html           /procurement              301!
+/records-management.html    /records-management       301!
+/utility-billing.html       /utility-billing          301!
 /human-resources.html       /human-resources          301!
 /land-management.html       /land-management          301!
 /licensing.html             /licensing                301!
@@ -30,8 +40,8 @@
 
 # Section shortcuts
 /home          /                        200
-/solutions     /#modules                302
-/approach      /#approach               302
+/solutions     /#platform               302
+/approach      /how-cities-start        302
 
 # Old Webflow slugs → canonical clean paths (active at cutover)
 /citizen-service-requests   /311                     301
@@ -41,9 +51,19 @@
 
 # Pages that exist on the old site but NOT yet on new (defer until rebuild):
 # /about, /product, /articles/* — temporary 302 to homepage
-/about         /             302
-/product       /             302
+/about         /#about       302
+/product       /#platform    302
 /articles/*    /             302
 
 # Legacy SPA fallback for SEO links we may not know about yet
 # (catch-all 404 still served by netlify.toml)
+
+# Build and working files live in the repo but are not part of the site.
+# publish = "." would otherwise serve them; the "!" makes the 404 win over the file.
+/tools/*              /404.html   404!
+/screens/*            /404.html   404!
+/rescue/*             /404.html   404!
+/.claude/*            /404.html   404!
+/BRAND_VOICE.md       /404.html   404!
+/SESSION_HANDOFF.md   /404.html   404!
+/README.md            /404.html   404!

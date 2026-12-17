@@ -304,7 +304,7 @@ def home():
 WASH = {'plive': 'wash-mod-land', 'plive2': 'wash-mod-land', 'pacct': 'wash-mod-licensing', 'pbill': 'wash-mod-reports',
         'par': 'wash-mod-licensing', 'plic': 'wash-mod-licensing', 'putil': 'wash-mod-reports', 'pproc': 'wash-mod-hr',
         'pproc2': 'wash-mod-311', 'pgl': 'wash-mod-budget', 'pap': 'wash-mod-budget', 'pbud': 'wash-mod-hr', 'phr': 'wash-mod-hr',
-        'prec': 'wash-mod-foia', 'ppay': 'wash-mod-311', 'ppay2': 'wash-mod-licensing', 'pplat': 'wash-mod-foia', 'pplat2': 'wash-mod-reports'}
+        'prec': 'wash-mod-foia', 'ppay': 'wash-mod-311', 'ppay2': 'wash-mod-licensing', 'pplat': 'wash-mod-foia', 'pplat2': 'wash-mod-reports', 'prr': 'wash-mod-foia', 'p311': 'wash-mod-311', 'pai': 'wash-mod-land'}
 
 def mrow(i, sec):
     """One module section: a cropped screen on a wash beside a line in our voice, then the feature list."""
@@ -498,6 +498,84 @@ MINE = {
              ('Licensing', 'License history kept for its full term', '/licensing')],
    cta_h='Bring your retention schedule. We’ll load it.', cta_p='Bring the schedule your clerk works from today. We will show the queue, a legal hold and the destruction log.'),
 }
+
+MINE.update({
+ 'reports': dict(title='Reporting | Clarity Value',
+   desc='Charts, dashboards, exports and scheduled reports that read the same records staff work in, and lead back to them.',
+   crumb='Reporting', eyebrow='Charts · Dashboards · Scheduled delivery', h1='Every number leads back to a record',
+   punch='The council report and the permit counter read the same data. Click the number and see the permits.',
+   lede='Staff build charts and dashboards on the records they already work in. Reports go out on a schedule, and each one respects who is allowed to see what.',
+   connect_h='Other departments report from their own work.',
+   sections=[
+    dict(anchor='charts', eyebrow='Charts and dashboards', pid='pplat2', voice='Click the bar. See the 314 permits behind it.',
+     lede='A chart is a view of live records. When a council member asks where a number came from, staff open it.',
+     feats=[("Custom charts", "Staff build charts from any record type and its fields."),
+      ("Dashboards", "Each team sets the dashboard it lands on."),
+      ("Drill to records", "A number on a chart opens the records it counts."),
+      ("Scheduled delivery", "Weekly, quarterly and yearly reports arrive by email."),
+      ("Exports", "Table and compliance exports, with a log of who exported what."),
+      ("Access", "A report shows each person only the records they are allowed to open.")])],
+   connects=[('Permitting and inspections', 'Permit volume and time to issue', '/land-management'), ('Finance', 'Statements from the ledger', '/finance'),
+             ('Platform and security', 'Access rules apply to every report', '/platform')],
+   cta_h='Bring the report your council asks for.', cta_p='Bring the monthly report you build by hand today. We will rebuild it on sample records and schedule it.'),
+
+ 'record-requests': dict(title='Records requests | Clarity Value',
+   desc='Intake, document review, clerk-approved redaction and response for public records requests, with the statutory clock on every request.',
+   crumb='Records requests', eyebrow='Intake · Review · Redaction · Response', h1='Answer the records request before the deadline does',
+   punch='Open records without the spreadsheet. Built for the statute, not against it.',
+   lede='A request comes in through the portal and starts its clock. The clerk gathers the documents, approves the redactions and sends the response from one record.',
+   connect_h='The documents are already here. So is the retention rule.',
+   sections=[
+    dict(anchor='review', eyebrow='Review and redaction', pid='prr', voice='Clarity suggests the redaction. The clerk decides.',
+     lede='Every request shows its day count and due date. Suggested redactions wait for the clerk, and nothing is blacked out without an approval on file.',
+     feats=[("Intake", "Requesters file in the portal and track the request there."),
+      ("Statutory clock", "Business-day deadlines that pause, resume and extend with a reason."),
+      ("Email review", "Staff load an email export, duplicates are removed, and messages wait in a review queue."),
+      ("Redaction", "Clarity suggests personal information to redact. The clerk approves each one."),
+      ("Response", "Documents and the response letter go out from the request."),
+      ("Custody trail", "Every action on a file is recorded with the person who took it.")])],
+   connects=[('Records management', 'Retention rules and legal holds', '/records-management'), ('Permitting and inspections', 'Permit files are already on the record', '/land-management'),
+             ('Platform and security', 'Who opened which document', '/platform')],
+   cta_h='Bring one request. We’ll answer it together.', cta_p='Bring a recent request and your statutory deadline. We will show the clock, the review queue and the response.'),
+
+ '311': dict(title='Service requests and code enforcement | Clarity Value',
+   desc='A resident’s report becomes a case with steps, notices, inspections and a due date, from complaint to closure.',
+   crumb='Service requests', eyebrow='Resident reports · Code cases · Notices', h1='From “there’s a problem” to a closed case',
+   punch='The resident who reported it shouldn’t have to call twice to find out what happened.',
+   lede='A report from the portal becomes a case. Staff investigate, send the notice, reinspect and close it, and every step stays on the record.',
+   connect_h='The case sits beside the permits and the parcel it concerns.',
+   sections=[
+    dict(anchor='cases', eyebrow='Complaint to closure', pid='p311', voice='The complaint is step one of the case.',
+     lede='The city sets the steps for each kind of report. A code case moves from complaint to investigation, determination, notice, reinspection and closure.',
+     feats=[("Resident reports", "Residents file a report in the portal with an address and a photo."),
+      ("Case steps", "Each kind of report has the steps the city sets for it."),
+      ("Assignment", "Rules send a step to the right team by area or skill."),
+      ("Notices", "Clarity records delivery and the owner’s acknowledgement."),
+      ("Reinspection", "Follow-up visits are scheduled on the case with a due date."),
+      ("Linked records", "The case links to the permits and the parcel it concerns.")])],
+   connects=[('Permitting and inspections', 'Same inspectors, same record', '/land-management'), ('Records management', 'Case files keep their retention rule', '/records-management'),
+             ('Reporting', 'Open cases by area and age', '/reports')],
+   cta_h='Bring one complaint type. We’ll close a case.', cta_p='Bring the ordinance, the notice you send today and the people who inspect. We will run one case from report to closure.'),
+
+ 'ai': dict(title='AI in Clarity | Clarity Value',
+   desc='AI in Clarity drafts workflows, forms and redactions for staff to review. Nothing is published or released until a person approves it.',
+   crumb='AI', eyebrow='Workflow drafts · Form drafts · Suggestions', h1='AI drafts. Staff decide.',
+   punch='It does the typing. It never makes the decision.',
+   lede='Clarity uses AI where it saves a clerk an afternoon: drafting a workflow, turning a PDF into a form, suggesting a redaction. A person reviews every result before it counts.',
+   connect_h='Every suggestion lands in work staff already review.',
+   sections=[
+    dict(anchor='builder', eyebrow='Workflow builder', pid='pai', voice='Describe the permit the way you’d explain it at the counter.',
+     lede='Staff describe a permit in plain words and get a draft workflow. Clarity says what it could not tell, and nothing is live until staff test and publish it.',
+     feats=[("Workflow drafts", "A description becomes draft steps, rules and fees."),
+      ("Website scan", "Clarity reads the city’s current permit pages and drafts workflows from them."),
+      ("Form drafts", "A PDF form becomes a draft online form."),
+      ("Plan review", "Suggested comments cite only the code edition the city has adopted."),
+      ("Redaction", "Suggested redactions wait for the clerk’s approval."),
+      ("Ask", "Staff ask a question about their records in plain words.")])],
+   connects=[('Permitting and inspections', 'Drafts become record types staff publish', '/land-management'), ('Plan review', 'Suggestions sit beside the reviewer’s own notes', '/plan-review'),
+             ('Records requests', 'The clerk approves every redaction', '/record-requests')],
+   cta_h='Bring one PDF form. We’ll draft it live.', cta_p='Bring a paper application and the rules that go with it. We will draft the workflow in front of you and show what staff review before it is published.'),
+})
 
 def start():
     def step(n, who, h, p, on, pid, flip):

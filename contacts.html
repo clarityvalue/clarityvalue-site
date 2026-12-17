@@ -7,8 +7,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="theme-color" content="#0F1430" />
-<title>Talk to us — Clarity Value</title>
+<meta name="theme-color" content="#001A3A" />
+<title>Talk to us | Clarity Value</title>
 <meta name="description" content="Request a pilot or demo. We typically reply within one business day. Built in Miami, working with state and local governments across the country." />
 <!-- Canonical is declared here rather than as a _redirects 301 like the other
      pages: this page's form POSTs to its own URL, and browsers downgrade a
@@ -34,6 +34,8 @@
 <link rel="stylesheet" href="tokens/components-display.css?v=2" />
 <link rel="stylesheet" href="tokens/components-shell.css?v=2" />
 <link rel="stylesheet" href="module-shell.css?v=3" />
+<link rel="stylesheet" href="site.css?v=5" />
+<link rel="stylesheet" href="legacy-pages.css?v=5" />
 
 <style>
 /* ====== Contact page ====== */
@@ -101,7 +103,7 @@
 </head>
 <body>
 
-<div data-cm-slot="nav"></div>
+<div data-slot="nav"></div>
 
 <main>
 
@@ -112,8 +114,8 @@
         <span class="sep">/</span>
         <span>Talk to us</span>
       </div>
-      <h1 class="cm-contact-h1">Bring one workflow. <em class="cm-script">We&rsquo;ll be live in three weeks.</em></h1>
-      <p class="cm-contact-lede">Pilots start with one team and one workflow &mdash; three to six weeks to live records. Tell us what you&rsquo;re trying to modernize.</p>
+      <h1 class="cm-contact-h1">Bring one workflow. We&rsquo;ll be live in three weeks.</h1>
+      <p class="cm-contact-lede">Start with one team and one workflow. Tell us what you&rsquo;re trying to modernize, and we will show it running on your forms.</p>
     </div>
   </section>
 
@@ -140,7 +142,7 @@
         <input type="hidden" name="form-name" value="demo-request" />
         <p class="cm-form-honey"><label>Don&rsquo;t fill this out: <input name="bot-field" /></label></p>
 
-        <div class="cm-form-eyebrow">Request a pilot</div>
+        <div class="cm-form-eyebrow">Request a walkthrough</div>
         <h2 class="cm-form-h">Start with one workflow</h2>
 
         <div class="cm-form-row-grid">
@@ -175,7 +177,7 @@
 
         <div class="cm-form-submit-row">
           <button class="cm-form-submit" type="submit">
-            Request a pilot
+            Request a walkthrough
             <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h7M6 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </button>
           <p class="cm-form-fineprint">By submitting, you agree to our <a href="/privacy-policy">Privacy Policy</a>. We never share your info.</p>
@@ -185,7 +187,7 @@
       <aside class="cm-contact-side">
         <div class="cm-side-block">
           <div class="cm-side-eyebrow">Email</div>
-          <p class="cm-side-body"><a href="mailto:info@clarityvalue.co" class="cm-side-mono">info@clarityvalue.co</a><br/>For demos, partnerships, anything sales-related.</p>
+          <p class="cm-side-body"><a href="mailto:crobiou@clarityvalue.co" class="cm-side-mono">crobiou@clarityvalue.co</a><br/>For demos, partnerships, anything sales-related.</p>
         </div>
         <div class="cm-side-block">
           <div class="cm-side-eyebrow">Support</div>
@@ -197,7 +199,7 @@
         </div>
         <div class="cm-side-block">
           <div class="cm-side-eyebrow">Response time</div>
-          <p class="cm-side-body">We typically reply within one business day. Pilots usually start with a 30-minute walkthrough &mdash; we bring the platform, you bring the statute and the people who do the work.</p>
+          <p class="cm-side-body">We typically reply within one business day. It usually starts with a 30-minute walkthrough. We bring the platform. You bring the statute and the people who do the work.</p>
         </div>
       </aside>
 
@@ -206,8 +208,8 @@
 
 </main>
 
-<div data-cm-slot="footer"></div>
+<div data-slot="footer"></div>
 
-<script src="module-shell.js?v=4"></script>
+<script src="site.js" defer></script>
 </body>
 </html>

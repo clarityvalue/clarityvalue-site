@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-cm-module="ai">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -7,256 +7,69 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="theme-color" content="#0F1430" />
+<meta name="theme-color" content="#001A3A" />
 <link rel="canonical" href="https://clarityvalue.co/ai" />
-<title>AI for the work — Clarity Value</title>
-<meta name="description" content="The first govtech platform engineered with LLMs as a first-class architectural primitive. AI as the first set of eyes — on every record. The clerk still owns the call." />
+<title>AI in Clarity | Clarity Value</title>
+<meta name="description" content="AI in Clarity drafts workflows, forms and redactions for staff to review. Nothing is published or released until a person approves it." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Clarity Value" />
 <meta property="og:url" content="https://clarityvalue.co/ai" />
-<meta property="og:title" content="AI for the work — Clarity Value" />
-<meta property="og:description" content="AI as the first set of eyes on every record. The clerk still owns the call. Six concrete use cases live across permits, FOIA, 311, budgets, and more." />
+<meta property="og:title" content="AI in Clarity | Clarity Value" />
+<meta property="og:description" content="AI in Clarity drafts workflows, forms and redactions for staff to review. Nothing is published or released until a person approves it." />
 <meta property="og:image" content="https://clarityvalue.co/art/og-image.png?v=2" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="AI for the work — Clarity Value" />
-<meta name="twitter:description" content="AI as the first set of eyes on every record. The clerk still owns the call." />
-<meta name="twitter:image" content="https://clarityvalue.co/art/og-image.png?v=2" />
-
-<link rel="stylesheet" href="tokens/colors.css?v=2" />
 <link rel="stylesheet" href="tokens/typography.css?v=2" />
-<link rel="stylesheet" href="tokens/density.css?v=2" />
-<link rel="stylesheet" href="tokens/components-controls.css?v=2" />
-<link rel="stylesheet" href="tokens/components-display.css?v=2" />
-<link rel="stylesheet" href="tokens/components-shell.css?v=2" />
-<link rel="stylesheet" href="module-shell.css?v=3" />
-
-<style>
-/* AI page-specific styles. Borrows the cm-mhero pattern from module-shell.css for the hero,
-   adds bespoke chrome for the 6-use-case grid + architectural-moat band. */
-
-/* Six use cases — 3x2 grid of bordered cards. Bigger than the homepage 3-card section. */
-.cm-aip-uses{padding:88px 0 96px;background:#fff;border-bottom:0.5px solid var(--cv-line-hairline)}
-.cm-aip-head{max-width:680px;margin-bottom:48px}
-.cm-aip-head .cm-eyebrow{display:block;margin-bottom:12px}
-.cm-aip-h2{margin:0 0 14px;font-size:36px;font-weight:500;line-height:1.1;letter-spacing:-0.02em;color:var(--cv-text-primary);text-wrap:balance}
-.cm-aip-h2 em{font-style:normal;color:var(--cv-brand-blue);font-weight:500}
-.cm-aip-h2 em.cm-script{font-family:var(--cv-font-display);font-style:italic;color:#A07A38}
-.cm-aip-sub{margin:0;font-size:16px;line-height:1.55;color:var(--cv-text-secondary);max-width:620px}
-.cm-aip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.cm-aip-card{background:#fff;border:0.5px solid rgba(31,39,51,0.18);border-radius:8px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(0,0,0,0.03),0 8px 24px rgba(0,0,0,0.04)}
-.cm-aip-card-eyebrow{font-family:var(--cv-font-mono);font-size:10px;font-weight:500;letter-spacing:0.10em;text-transform:uppercase;color:var(--cv-brand-blue);display:flex;align-items:center;gap:8px}
-.cm-aip-card-eyebrow .num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:0.5px solid rgba(24,95,165,0.30);font-size:9px;color:var(--cv-brand-blue)}
-.cm-aip-card-h{margin:0;font-size:16px;font-weight:500;line-height:1.3;letter-spacing:-0.005em;color:var(--cv-text-primary)}
-.cm-aip-card-b{margin:0;font-size:13.5px;line-height:1.55;color:var(--cv-text-secondary);flex:1}
-.cm-aip-card-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;background:rgba(24,95,165,0.05);border:0.5px solid rgba(24,95,165,0.18);border-radius:999px;font-family:var(--cv-font-mono);font-size:9.5px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--cv-brand-blue);align-self:flex-start;margin-top:4px}
-.cm-aip-card-tag.cm-aip-card-tag--green{background:#EAF3DE;border-color:#C0DD97;color:#27500A}
-.cm-aip-card-tag.cm-aip-card-tag--amber{background:#FAEEDA;border-color:#F0CB8E;color:#633806}
-@media (max-width:980px){.cm-aip-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.cm-aip-grid{grid-template-columns:1fr}}
-
-/* Architectural moat — dark navy band. Three claims that nobody else can make. */
-.cm-aip-moat{background:var(--cm-navy);color:var(--cm-on-dark);padding:96px 0;position:relative;overflow:hidden}
-.cm-aip-moat::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 70% at 50% 50%,#000 30%,transparent 100%);pointer-events:none}
-.cm-aip-moat>.cm-wrap{position:relative;z-index:1}
-.cm-aip-moat-head{max-width:680px;margin-bottom:56px}
-.cm-aip-moat-h2{margin:0 0 14px;font-size:36px;font-weight:500;line-height:1.1;letter-spacing:-0.02em;color:#fff;text-wrap:balance}
-.cm-aip-moat-h2 em{font-style:normal;color:#85B7EB;font-weight:500}
-.cm-aip-moat-h2 em.cm-script{font-family:var(--cv-font-display);font-style:italic;color:#E8C28A}
-.cm-aip-moat-sub{margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,0.65);max-width:600px}
-.cm-aip-claims{display:grid;grid-template-columns:repeat(3,1fr);border-top:0.5px solid rgba(255,255,255,0.14)}
-.cm-aip-claim{padding:32px 28px 0 0}
-.cm-aip-claim+.cm-aip-claim{border-left:0.5px solid rgba(255,255,255,0.14);padding-left:28px}
-.cm-aip-claim-num{font-family:var(--cv-font-mono);font-size:11px;letter-spacing:0.14em;color:rgba(255,255,255,0.45);margin-bottom:18px;display:block}
-.cm-aip-claim-h{margin:0 0 12px;font-family:var(--cv-font-display);font-size:20px;font-weight:500;line-height:1.18;letter-spacing:-0.01em;color:#fff;text-wrap:balance}
-.cm-aip-claim-b{margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,0.65)}
-.cm-aip-claim-b b{color:#fff;font-weight:500}
-@media (max-width:780px){
-  .cm-aip-uses{padding:56px 0 64px}
-  .cm-aip-h2{font-size:26px}
-  .cm-aip-moat{padding:64px 0}
-  .cm-aip-moat-h2{font-size:26px}
-  .cm-aip-claims{grid-template-columns:1fr;border-top:0}
-  .cm-aip-claim{padding:24px 0;border-top:0.5px solid rgba(255,255,255,0.14)}
-  .cm-aip-claim+.cm-aip-claim{border-left:0;padding-left:0}
-}
-</style>
-<!-- Google Analytics -->
+<link rel="stylesheet" href="product-screens.css?v=5" />
+<link rel="stylesheet" href="site.css?v=5" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-91MDWR08NJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-91MDWR08NJ');
-</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-91MDWR08NJ');</script>
 </head>
 <body>
-
-<div data-cm-slot="nav"></div>
-
+<div data-slot="nav"></div>
 <main>
 
-  <!-- HERO -->
-  <section class="cm-mhero">
-    <div class="cm-mhero-row">
-      <div>
-        <div class="cm-mhero-crumb">
-          <a href="/">Clarity Value</a>
-          <span>/</span>
-          <span>AI for the work</span>
-        </div>
-        <h1>AI as the first set of eyes &mdash; <em class="cm-script">on every record.</em></h1>
-        <p class="cm-mhero-lede">Not a chatbot bolted onto a 1990s database. The model is in the platform &mdash; reading plans, parsing requests, configuring workflows, watching the queue. The clerk still owns the call. They just see what to look at first. Citizens get faster service. Staff get amplified judgment.</p>
-        <div class="cm-mhero-ctas">
-          <a class="cm-btn cm-btn--primary" href="/contacts">Request a pilot
-            <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h7M6 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </a>
-          <a class="cm-btn cm-btn--ghost" href="#use-cases">See six use cases</a>
-        </div>
-        <div class="cm-mhero-trust">SOC 2 Type II<span class="sep">&middot;</span>Every AI suggestion logged<span class="sep">&middot;</span>US-only on Google Cloud<span class="sep">&middot;</span>Built in Miami</div>
-      </div>
-      <div class="cm-mhero-art">
-        <div class="cm-mhero-surface" id="hero-surface" style="left:0;right:0;top:14px;bottom:14px;transform:rotate(-1deg)"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SIX USE CASES -->
-  <section class="cm-aip-uses" id="use-cases">
-    <div class="cm-wrap">
-      <div class="cm-aip-head">
-        <span class="cm-eyebrow cm-eyebrow--blue">Use cases</span>
-        <h2 class="cm-aip-h2">Six places the model already earns its keep, <em class="cm-script">across the platform.</em></h2>
-        <p class="cm-aip-sub">Three for citizens, three for staff. Each one with a clear human check at the end. Each one calibrated to your statute, your code, your operations &mdash; not generic defaults. Each suggestion logged for audit.</p>
-      </div>
-      <div class="cm-aip-grid">
-
-        <div class="cm-aip-card">
-          <span class="cm-aip-card-eyebrow"><span class="num">01</span>Plan review</span>
-          <h3 class="cm-aip-card-h">Flagged before the planner opens it.</h3>
-          <p class="cm-aip-card-b">A citizen uploads plans. The model reads them against your code &mdash; surfaces likely non-compliance for the planner to verify, releases obvious passes through, leaves borderline cases for human review with the model&rsquo;s reasoning attached.</p>
-          <span class="cm-aip-card-tag">Citizen-side &middot; staff-side</span>
-        </div>
-
-        <div class="cm-aip-card">
-          <span class="cm-aip-card-eyebrow"><span class="num">02</span>Record requests</span>
-          <h3 class="cm-aip-card-h">Exemptions caught at intake.</h3>
-          <p class="cm-aip-card-b">A FOIA request lands. The model evaluates against your statute &mdash; surfaces likely exemptions, releases clear cases, routes the gray-zone requests to your officer with the relevant statutory text attached.</p>
-          <span class="cm-aip-card-tag">Citizen-side &middot; staff-side</span>
-        </div>
-
-        <div class="cm-aip-card">
-          <span class="cm-aip-card-eyebrow"><span class="num">03</span>Conversational config</span>
-          <h3 class="cm-aip-card-h">Configured by typing.</h3>
-          <p class="cm-aip-card-b">&ldquo;Add an inspector approval step before issuance.&rdquo; The model reconfigures the workflow inline. The clerk does it on a Tuesday afternoon &mdash; no vendor ticket, no sprint to wait through.</p>
-          <span class="cm-aip-card-tag">Architect-side</span>
-        </div>
-
-        <div class="cm-aip-card">
-          <span class="cm-aip-card-eyebrow"><span class="num">04</span>Health audit</span>
-          <h3 class="cm-aip-card-h">An AI health check on your operation.</h3>
-          <p class="cm-aip-card-b">Records with no assignee. Steps that have stalled. Queues drifting out of balance. The model surfaces them on a single screen every Monday morning &mdash; and points the manager at exactly what to triage today.</p>
-          <span class="cm-aip-card-tag cm-aip-card-tag--green">Manager-side</span>
-        </div>
-
-        <div class="cm-aip-card">
-          <span class="cm-aip-card-eyebrow"><span class="num">05</span>Cross-module reasoning</span>
-          <h3 class="cm-aip-card-h">One database means the model sees everything.</h3>
-          <p class="cm-aip-card-b">A FOIA request mentions Coral Way construction. The model preloads the relevant permit files at intake. A vendor flagged in HR can&rsquo;t be issued a new PO. Permits, FOIA, 311, budgets &mdash; all in one Postgres, all visible to one model.</p>
-          <span class="cm-aip-card-tag">Architect-side &middot; CIO</span>
-        </div>
-
-        <div class="cm-aip-card">
-          <span class="cm-aip-card-eyebrow"><span class="num">06</span>Proactive escalation</span>
-          <h3 class="cm-aip-card-h">Catch issues before they ripen.</h3>
-          <p class="cm-aip-card-b">A reviewer hasn&rsquo;t synced. A request is approaching SLA. A step has been overdue for three days. The model surfaces these to your director on Tuesday morning &mdash; before they show up in next week&rsquo;s council meeting.</p>
-          <span class="cm-aip-card-tag cm-aip-card-tag--amber">Manager-side</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ARCHITECTURAL MOAT -->
-  <section class="cm-aip-moat">
-    <div class="cm-wrap">
-      <div class="cm-aip-moat-head">
-        <span class="cm-eyebrow cm-eyebrow--blue" style="color:#85B7EB">Why ours is different</span>
-        <h2 class="cm-aip-moat-h2" style="margin-top:14px">Three things only one platform can claim. <em class="cm-script">This one.</em></h2>
-        <p class="cm-aip-moat-sub">The incumbents are bolting AI onto products that were built in the 1990s and acquired in the 2010s. We engineered the platform from day one with the model as a first-class primitive. That gives us three structural advantages no roll-up can replicate.</p>
-      </div>
-      <div class="cm-aip-claims">
-        <div class="cm-aip-claim">
-          <span class="cm-aip-claim-num">01 / Architecture</span>
-          <h3 class="cm-aip-claim-h">One database. The model sees across modules.</h3>
-          <p class="cm-aip-claim-b"><b>The model has full read access to every record across permits, FOIA, 311, and budgets</b> &mdash; all in one Postgres, in real time. Stitched-together platforms with a different product per module can&rsquo;t claim this; their AI sees one silo at a time.</p>
-        </div>
-        <div class="cm-aip-claim">
-          <span class="cm-aip-claim-num">02 / Calibration</span>
-          <h3 class="cm-aip-claim-h">Your statute. Your code. Not generic defaults.</h3>
-          <p class="cm-aip-claim-b"><b>The FOIA classifier reads against your state&rsquo;s open-records law.</b> The plan compliance pre-check reads against your municipal code. The escalation rules match your operational tempo. Per-tenant calibration with shared platform improvements.</p>
-        </div>
-        <div class="cm-aip-claim">
-          <span class="cm-aip-claim-num">03 / Defensibility</span>
-          <h3 class="cm-aip-claim-h">Every AI suggestion logged. Every override audited.</h3>
-          <p class="cm-aip-claim-b"><b>Defensible at FOIA, defensible at audit, defensible in court.</b> The model recommends. The human decides. Both are timestamped against your statutory record. When the auditor asks why a permit was approved, you have the trail.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CROSS-LINKS slot — module-shell.js renders 'Continue exploring' with all 7 modules -->
-  <div data-cm-slot="xlinks"></div>
-
-  <!-- CTA slot -->
-  <div data-cm-slot="cta"></div>
-
+<section class="phero"><div class="wrap">
+  <div class="crumb"><a href="/">Clarity Value</a> / AI</div>
+  <div class="eyebrow" style="margin-top:22px">Workflow drafts · Form drafts · Suggestions <span class="stat built"><i></i>Built and available</span></div>
+  <h1>AI drafts. Staff decide.</h1>
+  <p class="punch">It does the typing. It never makes the decision.</p>
+  <p class="lede">Clarity uses AI where it saves a clerk an afternoon: drafting a workflow, turning a PDF into a form, suggesting a redaction. A person reviews every result before it counts.</p>
+  <div class="cta"><a class="cbtn primary" href="/contacts?topic=ai">Request a walkthrough <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn ghost" href="#builder">See the screens</a></div>
+</div></section>
+<nav class="jump" aria-label="On this page"><div class="wrap"><a href="#builder">Workflow builder</a><a href="#connects">What it connects to</a></div></nav>
+<section class="mod mrow-s" id="builder"><div class="wrap">
+  <div class="mrow">
+    <div class="rv"><div class="tease " style="--wash:url(art/wash-mod-land.webp)" role="img" aria-label="Clarity screen: T. Nguyen describes a fence permit and gets a draft. Sample data."><div class="cvs crop"><div class="shot"><div class="chrome"><i></i><i></i><i></i><span>city.clarity.gov/record-types/new/describe</span></div><div class="ui zw" style="zoom:0.8136;width:1180px;height:620px"><div class="app full"><nav class="side"><div class="logo lg"><svg viewBox="0 0 24 24" style="height:15px;width:15px;flex-shrink:0" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#fff" stroke="none"/><line x1="12" y1="6" x2="12" y2="2.5"/><line x1="15" y1="6.8" x2="16.75" y2="3.77"/><line x1="17.2" y1="9" x2="20.23" y2="7.25"/><line x1="18" y1="12" x2="21.5" y2="12"/><line x1="17.2" y1="15" x2="20.23" y2="16.75"/><line x1="15" y1="17.2" x2="16.75" y2="20.23"/><line x1="12" y1="18" x2="12" y2="21.5"/><line x1="9" y1="17.2" x2="7.25" y2="20.23"/><line x1="6.8" y1="15" x2="3.77" y2="16.75"/><line x1="6" y1="12" x2="2.5" y2="12"/><line x1="6.8" y1="9" x2="3.77" y2="7.25"/><line x1="9" y1="6.8" x2="7.25" y2="3.77"/></svg><span>Clarity</span></div><div class="ws"><span class="wsl">CE</span><div><b>City of Example</b><small>All departments</small></div><svg class="ic" width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M6 7l3 3 3-3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="items"><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><path d="M3 8.5L9 3l6 5.5V15a1 1 0 01-1 1h-3v-5H7v5H4a1 1 0 01-1-1V8.5z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Home</span></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><rect x="3" y="3" width="12" height="12" rx="2" stroke="currentColor"/><path d="M6 7h6M6 9.5h6M6 12h4" stroke="currentColor" stroke-linecap="round"/></svg>
+<span>Applications</span></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="3" width="13" height="12" rx="1.5" stroke="currentColor"/><path d="M6 5v6M9 5v9M12 5v4" stroke="currentColor" stroke-linecap="round"/></svg>
+<span>Tasks</span><b class=cnt>8</b></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><path d="M8.4 2.5H3.6a1 1 0 0 0-1 1v4.8a1 1 0 0 0 .29.71l6.3 6.3a1 1 0 0 0 1.42 0l4.5-4.5a1 1 0 0 0 0-1.42L8.81 2.79a1 1 0 0 0-.71-.29z" stroke="currentColor" stroke-linejoin="round"/><circle cx="5.7" cy="5.7" r="1.05" stroke="currentColor"/></svg>
+<span>Procurement</span></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="4" width="13" height="10" rx="1.5" stroke="currentColor"/><path d="M2.5 7.5h13" stroke="currentColor" stroke-linecap="round"/><path d="M5 11h3" stroke="currentColor" stroke-linecap="round"/></svg>
+<span>Accounts</span></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><path d="M9 16s5.5-4.6 5.5-8.7A5.5 5.5 0 0 0 3.5 7.3C3.5 11.4 9 16 9 16Z" stroke="currentColor" stroke-linejoin="round"/><circle cx="9" cy="7" r="2" stroke="currentColor"/></svg>
+<span>Parcels</span></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><path d="M15 9a6 6 0 1 1-1.8-4.3" stroke="currentColor" stroke-linecap="round"/><path d="M15 2.8V5.2H12.6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 6v3l2 1.3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Billing (AR)</span></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="2.5" width="13" height="13" rx="1.5" stroke="currentColor"/><path d="M2.5 6.5h13M7.5 6.5v9M12 6.5v9M4.5 9.5h1.5M4.5 12.5h1.5M9 9.5h1.5M9 12.5h1.5M13.2 9.5h.8M13.2 12.5h.8" stroke="currentColor" stroke-linecap="round"/></svg>
+<span>Finance</span></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><path d="M3 14h12M5 14V8M8 14V5M11 14V10M14 14V7" stroke="currentColor" stroke-linecap="round"/></svg>
+<span>Reports</span></div><div class="item on"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><rect x="3" y="3" width="5" height="5" rx="1" stroke="currentColor"/><rect x="10" y="3" width="5" height="5" rx="1" stroke="currentColor"/><rect x="3" y="10" width="5" height="5" rx="1" stroke="currentColor"/><rect x="10" y="10" width="5" height="5" rx="1" stroke="currentColor"/></svg>
+<span>Record types</span></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><rect x="3.5" y="3.5" width="11" height="11" rx="1.5" stroke="currentColor"/><path d="M6 7h6M6 9.5h6M6 12h3" stroke="currentColor" stroke-linecap="round"/></svg>
+<span>Form builder</span></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><path d="M2 5.5a1 1 0 011-1h3.5l1.5 2H15a1 1 0 011 1v6a1 1 0 01-1 1H3a1 1 0 01-1-1z" stroke="currentColor" stroke-linejoin="round"/></svg>
+<span>Documents</span></div><div class="item"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="2" stroke="currentColor"/><path d="M9 2v2M9 14v2M2 9h2M14 9h2M4 4l1.5 1.5M12.5 12.5L14 14M4 14l1.5-1.5M12.5 5.5L14 4" stroke="currentColor" stroke-linecap="round"/></svg>
+<span>Settings</span></div></div><div class="sfoot"><span class="avatar">TN</span><div><b>T. Nguyen</b><small>Building official</small></div></div></nav><div class="main"><div class="ph"><div><div class="pop-crumb">Record types · New</div><div class="title">Fence permit · draft</div></div><div class="acts"><span class="btn outlined">Test with sample answers</span><span class="btn primary">Review and publish</span></div></div><nav class="tabs"><span class="tab on">Describe</span><span class="tab">Steps</span><span class="tab">Forms</span><span class="tab">Rules</span><span class="tab">Fees</span><span class="tab">Versions</span></nav><div class="content"><div class="g2x" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="stack"><div class="card"><div class="card-h">Describe the permit <span class="s2">AI workflow builder</span></div><div style="margin:10px 16px;padding:10px 12px;border:1px solid #B5D4F4;background:#F0F6FD;border-radius:8px;font-size:12.5px;line-height:1.55;color:#1F2328"><b style="display:block;font-size:11px;color:#6B7280;font-weight:500;margin-bottom:3px">T. Nguyen</b>Fence permit. Homeowner applies online. Zoning reviews anything over 6 feet. $75 fee. One final inspection, then issue.</div><div style="margin:10px 16px;padding:10px 12px;border:1px solid #E4E7EC;background:#fff;border-radius:8px;font-size:12.5px;line-height:1.55;color:#1F2328"><b style="display:block;font-size:11px;color:#6B7280;font-weight:500;margin-bottom:3px">Clarity</b>Drafted 5 steps, 1 rule and 1 fee. I could not tell whether corner lots need a sight-triangle check, so I left that question for you.</div><div style="margin:10px 16px;padding:10px 12px;border:1px solid #B5D4F4;background:#F0F6FD;border-radius:8px;font-size:12.5px;line-height:1.55;color:#1F2328"><b style="display:block;font-size:11px;color:#6B7280;font-weight:500;margin-bottom:3px">T. Nguyen</b>Yes. Add a question for corner lots and send those to Zoning too.</div><div class="note-s">Nothing here is live. The draft is published only after staff review it.</div></div></div><div class="stack"><div class="card" style="border-color:#85B7EB;box-shadow:0 10px 30px -12px rgba(0,26,58,.35)"><div class="card-h">Draft workflow <span class="s2">Draft · not published</span></div><div class="thead" style="grid-template-columns:24px minmax(0,1fr) 150px"><div></div><div>Step</div><div>Drafted from</div></div><div class="row " style="grid-template-columns:24px minmax(0,1fr) 150px"><div class="s1">1</div><div class="s1"><b>Application</b> · 9 questions</div><div class="s1">Your description</div></div><div class="row hl-row" style="grid-template-columns:24px minmax(0,1fr) 150px"><div class="s1">2</div><div class="s1"><b>Rule</b> · over 6 ft or corner lot adds Zoning review</div><div class="s1">Your description</div></div><div class="row " style="grid-template-columns:24px minmax(0,1fr) 150px"><div class="s1">3</div><div class="s1"><b>Fee</b> · $75 at filing</div><div class="s1">Your description</div></div><div class="row " style="grid-template-columns:24px minmax(0,1fr) 150px"><div class="s1">4</div><div class="s1"><b>Final inspection</b></div><div class="s1">Your description</div></div><div class="row " style="grid-template-columns:24px minmax(0,1fr) 150px"><div class="s1">5</div><div class="s1"><b>Issue permit</b> · fees paid, reviews approved</div><div class="s1">City default</div></div></div><div class="card"><div class="card-h">Before it goes live</div><div style="padding:10px 16px;font-size:12.5px;color:#3F4650;line-height:1.7">Test with sample answers · <b>not run</b><br>Reviewed by · <b>nobody yet</b></div></div></div></div></div></div></div></div><span class="pin" style="left:22%;top:30%">1</span><span class="pin" style="left:60%;top:27%">2</span><span class="pin" style="left:60%;top:72%">3</span></div></div></div><p class="cap">T. Nguyen describes a fence permit and gets a draft. Sample records.</p></div>
+    <div class="rv mrow-t"><div class="eyebrow">Workflow builder <span class="stat built"><i></i>Built and available</span></div>
+      <h2>Describe the permit the way you’d explain it at the counter.</h2><p class="mlede">Staff describe a permit in plain words and get a draft workflow. Clarity says what it could not tell, and nothing is live until staff test and publish it.</p>
+      <ol class="msteps"><li><b>Describe it in plain words</b><span>Staff describe the permit the way they would explain it at the counter.</span></li><li><b>The draft is a draft</b><span>Clarity says what it could not tell and leaves that question for staff.</span></li><li><b>Staff test, then publish</b><span>Nothing goes live until someone tests it and publishes it.</span></li></ol></div>
+  </div>
+  <div class="ccard feat rv"><dl><div><dt>Workflow drafts</dt><dd>A description becomes draft steps, rules and fees.</dd></div><div><dt>Website scan</dt><dd>Clarity reads the city’s current permit pages and drafts workflows from them.</dd></div><div><dt>Form drafts</dt><dd>A PDF form becomes a draft online form.</dd></div><div><dt>Plan review</dt><dd>Suggested comments cite only the code edition the city has adopted.</dd></div><div><dt>Redaction</dt><dd>Suggested redactions wait for the clerk’s approval.</dd></div><div><dt>Ask</dt><dd>Staff ask a question about their records in plain words.</dd></div></dl></div>
+</div></section>
+<section class="breath slim" id="connects"><div class="wrap">
+  <div class="rv"><div class="eyebrow">What it connects to</div><p class="big">Every suggestion lands in work staff already review.</p></div>
+  <div class="irows rv" style="margin-top:36px;max-width:860px"><a class="irow" href="/land-management"><b>Permitting and inspections</b><span>Drafts become record types staff publish</span><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="irow" href="/plan-review"><b>Plan review</b><span>Suggestions sit beside the reviewer’s own notes</span><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="irow" href="/record-requests"><b>Records requests</b><span>The clerk approves every redaction</span><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <div><h2>Bring one PDF form. We’ll draft it live.</h2><p>Bring a paper application and the rules that go with it. We will draft the workflow in front of you and show what staff review before it is published.</p></div>
+  <div class="act"><a class="cbtn primary" href="/contacts">Request a walkthrough <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="mail" href="mailto:crobiou@clarityvalue.co">or write to crobiou@clarityvalue.co</a></div>
+</div></section>
 </main>
-
-<div data-cm-slot="footer"></div>
-
-<script src="module-shell.js?v=4"></script>
-
-<script>
-/* Hero surface — Health Audit modal mockup. Shows the AI surfacing what the manager
-   should triage today: 3 records with no assignee, 5 stale steps, 2 queues out of balance. */
-(function(){
-  const el = document.getElementById('hero-surface');
-  if (!el) return;
-  el.innerHTML = `
-    <div style="padding:14px 16px;border-bottom:0.5px solid var(--cv-line-hairline)">
-      <div class="cv-breadcrumb" style="margin-bottom:5px">Dashboard <span style="color:var(--cv-text-muted);margin:0 5px">/</span> <span style="color:var(--cv-text-secondary)">Health audit</span></div>
-      <div style="display:flex;align-items:baseline;gap:10px">
-        <span class="cv-page-title">Operation health</span>
-        <span style="font-size:11px;color:var(--cv-text-tertiary);font-family:var(--cv-font-mono)">5 categories &middot; refreshed 4m ago</span>
-      </div>
-    </div>
-    <div style="padding:14px;display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:start;border-bottom:0.5px solid var(--cv-line-hairline)">
-      <div style="position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center">
-        <svg viewBox="0 0 120 120" style="width:120px;height:120px;transform:rotate(-90deg)">
-          <circle cx="60" cy="60" r="48" fill="none" stroke="var(--cv-line-hairline)" stroke-width="8"/>
-          <circle cx="60" cy="60" r="48" fill="none" stroke="#5C8D2D" stroke-width="8" stroke-dasharray="226" stroke-dashoffset="38" stroke-linecap="round"/>
-        </svg>
-        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-family:var(--cv-font-display);font-size:24px;font-weight:500;color:var(--cv-text-primary)">87</div><div style="font-family:var(--cv-font-mono);font-size:9px;letter-spacing:0.10em;text-transform:uppercase;color:var(--cv-text-tertiary)">SCORE</div></div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:6px">
-        ${[
-          {k:'No assignee',v:3,s:'amber'},
-          {k:'Stale steps',v:5,s:'amber'},
-          {k:'Activity recency',v:'OK',s:'green'},
-          {k:'On-time rate',v:'92%',s:'green'},
-          {k:'Distribution',v:'Skewed',s:'amber'},
-        ].map(r=>`<div style="display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:6px 10px;border:0.5px solid var(--cv-line-hairline);border-radius:4px;background:#fff"><span style="font-size:12px;color:var(--cv-text-primary)">${r.k}</span><span style="font-family:var(--cv-font-mono);font-size:11px;color:var(--cv-text-secondary)">${r.v}</span><span class="cv-pill cv-pill--${r.s}">${r.s==='amber'?'Watch':'Healthy'}</span></div>`).join('')}
-      </div>
-    </div>
-    <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:var(--cv-font-mono);font-size:10px;color:var(--cv-text-tertiary);letter-spacing:0.06em">
-      <span>RECOMMENDED &middot; reassign 2 stale records to L. Carder</span>
-      <span style="color:var(--cv-brand-blue);font-weight:500">REVIEW &nbsp;&rarr;</span>
-    </div>
-  `;
-})();
-</script>
-
+<div data-slot="footer"></div>
+<script src="site.js?v=5"></script>
 </body>
 </html>

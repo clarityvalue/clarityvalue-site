@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Move the hand-written pages (contact, thanks, legal) onto the new nav and footer.
+
+Reads each page as it is on main, so it can be re-run. The demo-request <form> is
+carried over byte for byte apart from two visible labels; its name, method, action,
+Netlify attributes and field names are never touched.
+"""
+import pathlib, re, subprocess
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+V = '5'
+
+def src(name):
+    return subprocess.run(['git', 'show', f'main:{name}'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+def shell(t):
+    t = re.sub(r'<link rel="stylesheet" href="module-shell\.css[^"]*" ?/?>',
+               lambda m: m.group(0) + f'\n<link rel="stylesheet" href="site.css?v={V}" />\n<link rel="stylesheet" href="legacy-pages.css?v={V}" />', t)
+    t = re.sub(r'<script src="module-shell\.js[^"]*"></script>', '<script src="site.js" defer></script>', t)
+    t = t.replace('<div data-cm-slot="nav"></div>', '<div data-slot="nav"></div>').replace('<div data-cm-slot="footer"></div>', '<div data-slot="footer"></div>')
+    t = t.replace('<meta name="theme-color" content="#0F1430" />', '<meta name="theme-color" content="#001A3A" />')
+    t = re.sub(r'<title>(.*?)</title>', lambda m: '<title>' + m.group(1).split(' — ')[0].strip() + ' | Clarity Value</title>', t, count=1)
+    assert 'data-slot="nav"' in t and 'site.js' in t and 'site.css' in t
+    return t
+
+def contacts():
+    t = src('contacts.html')
+    form_before = re.search(r'<form\b.*?</form>', t, flags=re.S).group(0)
+    t = shell(t)
+    t = t.replace('Bring one workflow. <em class="cm-script">We&rsquo;ll be live in three weeks.</em>', 'Bring one workflow. We&rsquo;ll be live in three weeks.')
+    t = t.replace('Pilots start with one team and one workflow &mdash; three to six weeks to live records. Tell us what you&rsquo;re trying to modernize.',
+                  'Start with one team and one workflow. Tell us what you&rsquo;re trying to modernize, and we will show it running on your forms.')
+    t = t.replace('<div class="cm-form-eyebrow">Request a pilot</div>', '<div class="cm-form-eyebrow">Request a walkthrough</div>')
+    t = t.replace('            Request a pilot\n', '            Request a walkthrough\n')
+    t = t.replace('<a href="mailto:info@clarityvalue.co" class="cm-side-mono">info@clarityvalue.co</a>', '<a href="mailto:crobiou@clarityvalue.co" class="cm-side-mono">crobiou@clarityvalue.co</a>')
+    t = t.replace('Pilots usually start with a 30-minute walkthrough &mdash; we bring the platform, you bring the statute and the people who do the work.',
+                  'It usually starts with a 30-minute walkthrough. We bring the platform. You bring the statute and the people who do the work.')
+    form_after = re.search(r'<form\b.*?</form>', t, flags=re.S).group(0)
+    strip = lambda f: f.replace('Request a pilot', '').replace('Request a walkthrough', '')
+    assert strip(form_before) == strip(form_after), 'form markup changed'
+    (ROOT / 'contacts.html').write_text(t)
+
+def simple(name, subs=()):
+    t = shell(src(name))
+    for a, b in subs:
+        assert a in t, a
+        t = t.replace(a, b)
+    (ROOT / name).write_text(t)
+
+if __name__ == '__main__':
+    contacts()
+    simple('thanks.html', [('Thanks &mdash; <em>we&rsquo;ll be in touch.</em>', 'Thanks. We&rsquo;ll be in touch.'), ('mailto:info@clarityvalue.co', 'mailto:crobiou@clarityvalue.co'), ('>info@clarityvalue.co<', '>crobiou@clarityvalue.co<'), ('href="/#modules"', 'href="/#platform"')])
+    simple('privacy-policy.html', [('<title>Privacy Policy — Clarity Value</title>', '<title>Privacy Policy | Clarity Value</title>')])
+    simple('terms-of-use.html', [('<title>Terms of Use — Clarity Value</title>', '<title>Terms of Use | Clarity Value</title>')])
+    print('ok')
