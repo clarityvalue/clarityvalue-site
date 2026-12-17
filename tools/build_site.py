@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '4'   # cache key for site.css / site.js / product-screens.css
+V = '5'   # cache key for site.css / site.js / product-screens.css
 
 STATUS = {'live': ('live', 'In use with customers'),
           'built': ('built', 'Built and available'),
@@ -559,5 +559,16 @@ def pages():
     for slug, d in allp.items():
         modpage(slug, d)
 
+def notfound():
+    body = f'''
+<section class="nf"><div class="wrap"><div class="ccard nf-card">
+  <svg class="nf-seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor"/><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width=".5"/><text x="60" y="56" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="11" letter-spacing="2" fill="currentColor">NOT ON</text><text x="60" y="72" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="11" letter-spacing="2" fill="currentColor">FILE</text></svg>
+  <div class="eyebrow">Record 404 · Not on file</div>
+  <h1>We looked. This page isn’t in the record.</h1>
+  <p>It may have moved when we rebuilt the site. The front counter is still open.</p>
+  <div class="cta"><a class="cbtn primary" href="/">Back to the homepage {ARROW}</a><a class="cbtn ghost dark" href="/contacts">Request a walkthrough</a></div>
+</div></div></section>'''
+    page('404.html', 'Not on file | Clarity Value', 'This page is not on file.', body, '/404')
+
 if __name__ == '__main__':
-    home(); pages(); start()
+    home(); pages(); start(); notfound()

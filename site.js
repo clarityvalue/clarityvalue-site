@@ -46,7 +46,8 @@
     return '<footer class="foot"><div class="wrap"><div><a class="brand" href="/">' + SUN + '<span>Clarity Value</span></a>' +
       '<p style="margin-top:14px;max-width:30ch">One system for city, county and state government.</p>' +
       '<a href="/contacts" style="margin-top:14px">Request a walkthrough</a><a href="mailto:crobiou@clarityvalue.co">crobiou@clarityvalue.co</a></div>' + cols +
-      '<div class="legal"><span>© ' + new Date().getFullYear() + ' Clarity Value</span><span><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a></span></div></div></footer>';
+      '<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealp" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="60" cy="60" r="53.5" fill="none" stroke="currentColor" stroke-width=".5"/><circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width=".5"/><text font-family="Roboto Mono,monospace" font-size="8.2" letter-spacing="2.6" fill="currentColor"><textPath href="#sealp">CLARITY VALUE · MIAMI · ONE SYSTEM · </textPath></text><g transform="translate(60 60)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle r="8" fill="currentColor" stroke="none"/>' + [0,45,90,135,180,225,270,315].map(function(d){return '<line x1="0" y1="-13" x2="0" y2="-21" transform="rotate('+d+')"/>';}).join('') + '</g></svg>' +
+      '<div class="legal"><span>© ' + new Date().getFullYear() + ' Clarity Value <i class="colo">Set in Public Sans and Roboto Mono</i></span><span><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a></span></div></div></footer>';
   }
   document.querySelectorAll('[data-slot="nav"]').forEach(function (el) { el.outerHTML = nav(); });
   document.querySelectorAll('[data-slot="footer"]').forEach(function (el) { el.outerHTML = foot(); });
@@ -120,3 +121,31 @@
     rv.forEach(function (el) { io.observe(el); });
   } else { rv.forEach(function (el) { el.classList.add('is-in'); }); }
 })();
+
+/* the plan sheet draws itself, once, when the stage first comes into view */
+(function () {
+  var sheet = document.querySelector('.stage svg.sheet');
+  if (!sheet || window.matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)) return;
+  var marks = sheet.querySelectorAll('line,path,circle,rect[fill="none"],polyline');
+  marks.forEach(function (el, i) {
+    if (el.closest('defs')) return;
+    el.setAttribute('pathLength', '1');
+    el.style.strokeDasharray = '1';
+    el.style.strokeDashoffset = '1';
+    el.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1) ' + (120 + i * 9) + 'ms';
+  });
+  var labels = sheet.querySelectorAll('text');
+  labels.forEach(function (el, i) { el.style.opacity = '0'; el.style.transition = 'opacity .5s ease ' + (700 + i * 8) + 'ms'; });
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    requestAnimationFrame(function () {
+      marks.forEach(function (el) { el.style.strokeDashoffset = '0'; });
+      labels.forEach(function (el) { el.style.opacity = '1'; });
+    });
+    setTimeout(function () { marks.forEach(function (el) { el.style.strokeDasharray = ''; el.style.strokeDashoffset = ''; el.style.transition = ''; el.removeAttribute('pathLength'); }); }, 4200);
+  }, { threshold: 0.2 });
+  io.observe(sheet);
+})();
+/* nav hairline turns gold once the page has scrolled */
+(function () { var n = document.querySelector('.nav'); if (!n) return; var f = function () { n.classList.toggle('scrolled', window.scrollY > 8); }; f(); window.addEventListener('scroll', f, { passive: true }); })();

@@ -539,3 +539,110 @@ section.sec.wide{padding:150px 0}
   .path-on ul,.values.two{grid-template-columns:minmax(0,1fr)}
   .phero.tall{padding-bottom:56px}
 }
+
+/* ===== craft pass: the record sheet (Dec 16) ======================= */
+::selection{background:#E8A33B;color:#001A3A}
+html{scrollbar-color:#185FA5 transparent;accent-color:#185FA5}
+[id]{scroll-margin-top:96px}
+p{text-wrap:pretty}
+.stat,.eyebrow,.weeks,.msteps,.path-n,.cap,.sample{font-variant-numeric:tabular-nums lining-nums}
+.cvs,.cvs *{font-variant-numeric:tabular-nums}
+.cadence h2{hanging-punctuation:first;text-indent:-.42em}
+
+/* buttons: a real press */
+.cbtn{transition:transform .08s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
+.cbtn svg{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.cbtn:hover svg{transform:translateX(3px)}
+.cbtn.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(0,26,58,.3)}
+.cbtn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(0,0,0,.25)}
+.cbtn:focus-visible,.tlink:focus-visible,.irow:focus-visible,.nav a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.hero .cbtn:focus-visible,.phero .cbtn:focus-visible,.cta-band .cbtn:focus-visible,.nav .cbtn:focus-visible{outline-color:var(--gold)}
+.cbtn.ghost.dark{color:var(--navy);border-color:var(--hair-2)}
+.nav{transition:border-color .3s}.nav.scrolled{border-bottom-color:rgba(232,163,59,.7)}
+
+/* title-block section headers: rule to the margin, sheet index at the end */
+body{counter-reset:sheet}
+.s-head > .eyebrow,.breath .eyebrow,.mission .eyebrow,.cadence .eyebrow,.mrow-t > .eyebrow{counter-increment:sheet;display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+.s-head > .eyebrow::before,.breath .eyebrow::before,.mission .eyebrow::before,.cadence .eyebrow::before,.mrow-t > .eyebrow::before{content:"";width:6px;height:6px;background:var(--gold);flex:none}
+.s-head > .eyebrow::after,.breath .eyebrow::after,.mission .eyebrow::after,.cadence .eyebrow::after,.mrow-t > .eyebrow::after{content:"Sheet " counter(sheet,decimal-leading-zero);flex:1;text-align:right;color:var(--ink-3);opacity:.75;
+  background:linear-gradient(currentColor,currentColor) left 0 center/calc(100% - 96px) 1px no-repeat}
+.cadence .eyebrow::after{color:#8FB8E6}
+.s-head{max-width:none}.s-head h2,.s-head p{max-width:22ch}.s-head p{max-width:62ch}
+
+/* teasers read as sheets: crop marks, deliberate fade, gold edge on hover */
+.tease{border-radius:12px}
+.tease::before{content:"";position:absolute;inset:9px;z-index:2;pointer-events:none;opacity:.55;
+  --t:rgba(0,26,58,.75);
+  background:
+   linear-gradient(var(--t),var(--t)) 0 0/11px 1px,linear-gradient(var(--t),var(--t)) 0 0/1px 11px,
+   linear-gradient(var(--t),var(--t)) 100% 0/11px 1px,linear-gradient(var(--t),var(--t)) 100% 0/1px 11px,
+   linear-gradient(var(--t),var(--t)) 0 100%/11px 1px,linear-gradient(var(--t),var(--t)) 0 100%/1px 11px,
+   linear-gradient(var(--t),var(--t)) 100% 100%/11px 1px,linear-gradient(var(--t),var(--t)) 100% 100%/1px 11px;
+  background-repeat:no-repeat}
+.tease::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,transparent 84%,rgba(240,235,224,.94)),linear-gradient(180deg,transparent 86%,rgba(240,235,224,.9))}
+.tease .cvs .shot{border-top:1px solid transparent;transition:border-color .5s}
+.tease:hover .cvs{transform:translateY(-6px)}
+.tease:hover .cvs .shot{border-top-color:var(--gold)}
+.stage .float{width:min(372px,40%)}
+.stage .tease .cvs{width:70%}
+
+/* engraved line work over the washes */
+.breath,.mission,.cta-band,.cadence{position:relative;overflow:hidden}
+.breath{background-size:cover;background-position:50% 50%}
+.breath::after,.mission::after{content:"";position:absolute;right:-180px;top:50%;width:760px;height:760px;margin-top:-380px;background:url(art/guilloche-navy.svg) center/contain no-repeat;opacity:.13;pointer-events:none}
+.cadence::after,.cta-band::before{content:"";position:absolute;right:-200px;top:50%;width:820px;height:820px;margin-top:-410px;background:url(art/guilloche-white.svg) center/contain no-repeat;opacity:.1;pointer-events:none}
+.breath .wrap,.cta-band .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference){
+  .breath::after,.mission::after,.cadence::after,.cta-band::before{animation:cv-spin 240s linear infinite}
+}
+
+/* index rows: mono number appears, rule draws */
+.irows{counter-reset:ir}
+.irow{counter-increment:ir;position:relative;transition:none;background:linear-gradient(var(--navy),var(--navy)) 0 100%/0 1px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.irow:hover{padding-left:0;background-size:100% 1px}
+.irow b::before{content:counter(ir,decimal-leading-zero);font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#B77A1A;margin-right:10px;opacity:0;transition:opacity .25s;vertical-align:.3em}
+.irow:hover b::before,.irow:focus-visible b::before{opacity:1}
+
+/* step cards: straight bar, no horns */
+.step{border-top:0;position:relative;overflow:hidden}
+.step::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--blue)}
+.step:nth-child(1)::before{background:var(--green)}
+.coat em,.one em{border-radius:2px}
+
+/* receipt perforation, used twice */
+#growth::before,.cta-band::after{content:none}
+.perf{height:6px;background:radial-gradient(circle at 5px 3px,rgba(0,26,58,.28) 1.5px,transparent 1.6px) 0 0/10px 6px repeat-x}
+#growth{position:relative}
+#growth::before{content:"";position:absolute;left:0;right:0;top:-3px;height:6px;background:radial-gradient(circle at 5px 3px,var(--slate) 2.4px,transparent 2.5px) 0 0/10px 6px repeat-x}
+
+/* footer colophon */
+.foot{position:relative;overflow:hidden}
+.foot .seal{position:absolute;right:max(24px,calc((100vw - 1136px)/2));top:44px;width:92px;height:92px;color:#8FA6C2;opacity:.5}
+@media (prefers-reduced-motion:no-preference){.foot .seal{animation:cv-spin 90s linear infinite}}
+.colo{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;opacity:.6;margin-left:18px}
+
+/* 404 */
+.nf{padding:120px 0 140px;background:var(--slate)}
+.nf-card{max-width:640px;margin:0 auto;padding:56px 48px;position:relative;overflow:hidden}
+.nf-card h1{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;color:var(--navy);margin-top:16px;font-weight:500}
+.nf-card p{color:var(--ink-2);font-size:18px;margin-top:14px}
+.nf-card .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.nf-seal{position:absolute;right:-18px;top:-14px;width:170px;height:170px;color:#B3261E;opacity:.16;transform:rotate(-8deg)}
+@media (max-width:820px){
+  .foot .seal{width:64px;height:64px;top:28px}.colo{display:block;margin:6px 0 0}
+  .breath::after,.mission::after,.cadence::after,.cta-band::before{width:460px;height:460px;margin-top:-230px;right:-200px}
+  .nf-card{padding:36px 24px}.stage .float{width:auto}.stage .tease .cvs{width:112%}
+  .s-head > .eyebrow::after,.breath .eyebrow::after,.mission .eyebrow::after,.cadence .eyebrow::after,.mrow-t > .eyebrow::after{background-size:calc(100% - 84px) 1px}
+}
+
+/* craft pass fixes */
+.tease{isolation:isolate}
+.stage .float{z-index:3}
+.cta-band::after{content:""}
+.cta-band::before{right:auto;left:-260px}
+.irow b{position:relative;padding-left:34px}
+.irow b::before{position:absolute;left:0;top:.5em;margin:0;opacity:1;color:var(--ink-3);vertical-align:0;transition:color .25s}
+.irow:hover b::before,.irow:focus-visible b::before{color:#B77A1A}
+.foot .seal{right:auto;top:auto;left:50%;margin-left:-38px;bottom:10px;width:76px;height:76px;border-radius:50%;background:#00122A;opacity:1;color:#5F7896}
+@media (max-width:820px){.foot .seal{position:static;display:block;margin:28px 0 0;animation:none}.irow b{padding-left:30px}}
