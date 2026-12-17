@@ -159,7 +159,7 @@ def home():
         ('HR', 'Employees, jobs, certifications', '/human-resources'),
         ('Records management', 'Retention, holds, destruction', '/records-management')])
     WORD = {'nyc', 'aurora-il', 'north-miami', 'miami-dade', 'granite-falls'}
-    logos = ''.join(f'<div><img class="{"lw" if f in WORD else "ls"} l-{f}" src="art/customers/{f}{"-sm" if f == "granite-falls" else "-dk" if f == "ga-opb" else ""}.png" alt="{n}" width="140" height="64"></div>' for f, n in LOGOS)
+    logos = ''.join(f'<div><img class="{"lw" if f in WORD else "ls"} l-{f}" src="art/customers/{f}{"-sm" if f == "granite-falls" else "-dk" if f in ("ga-opb", "florida-health") else ""}.png" alt="{n}" width="140" height="64"></div>' for f, n in LOGOS)
     coats = ''.join(f'<span style="--r:{r}deg;--d:{i}"><i></i>{n}<em>Sign in</em></span>' for i, (n, r) in enumerate(
         [("Permits", -3), ("Licensing", 2), ("Utility billing", -1.5), ("Purchasing", 3), ("Finance", -2.5), ("HR", 1.5), ("Records", -1)]))
 
@@ -452,6 +452,44 @@ def exhibit(slug):
         l = ''.join(f'<li class="x-{k}"><b>{a}</b>{note[k]}</li>' for a, k in L); r = ''.join(f'<li class="x-{k}"><b>{a}</b>{note[k]}</li>' for a, k in R)
         inner = f'<div class="vs2"><div class="v-d"><div class="ds-lab">Draft from Clarity</div><ol>{l}</ol></div><div class="v-a" aria-hidden="true">{ARROW}</div><div class="v-k"><div class="ds-lab">What staff kept</div><ol>{r}</ol></div></div><p class="x-cap">Sample workflow.</p>'
         eb, h, pp = 'Draft and decision', 'Clarity writes the first draft. Staff write the last one.', 'The draft says what it could not tell. A person fills that in, changes what is wrong and decides what to keep.'
+    elif slug == 'billing':
+        rows = [('Dec 01', 'Invoice sent', '$184.20', '$184.20', ''), ('Dec 09', 'Charge added', '$5.00', '$189.20', ''), ('Dec 12', 'Payment applied', '−$189.20', '$0.00', 'ok')]
+        r = ''.join(f'<li class="x-{k}"><em>{d}</em><b>{t}</b><i>{a}</i><u>{bal}</u></li>' for d, t, a, bal, k in rows)
+        inner = f'<div class="stmt"><div class="ds-lab">Account 20418 · Maria Garcia</div><div class="st-h"><span>Date</span><span>Activity</span><span>Amount</span><span>Balance</span></div><ol>{r}</ol><div class="st-f"><span>Balance due</span><b>$0.00</b></div></div><p class="x-cap">Sample account.</p>'
+        eb, h, pp = 'The account', 'Every charge, invoice and payment. One running balance.', 'Staff open the customer’s account and see what was billed, what was paid and what is still owed, in order.'
+    elif slug == 'utility-billing':
+        inner = '''<div class="tiers"><div class="ds-lab">Meter 88-2041 · Read 7,200 gallons</div>
+  <div class="t-bar"><span style="flex:4000"><b>Tier 1</b><i>4,000 gal × $3.10</i></span><span class="t2" style="flex:3200"><b>Tier 2</b><i>3,200 gal × $4.25</i></span><span class="t0" style="flex:1800"></span></div>
+  <div class="t-ax"><span>0</span><span style="left:44.4%">4,000</span><span style="left:80%">7,200</span><span style="left:100%">9,000</span></div>
+  <ol><li><b>Tier 1</b><i>$12.40</i></li><li><b>Tier 2</b><i>$13.60</i></li><li class="x-ok"><b>Water charge on the bill</b><i>$26.00</i></li></ol></div><p class="x-cap">Sample rates and reading.</p>'''
+        eb, h, pp = 'Tiered rates', 'The read goes in. The tiers do the arithmetic.', 'The city sets each tier and the date it starts. The billing run applies them to every reading and shows how the charge was built.'
+    elif slug == 'payments':
+        inner = '''<div class="rcpt"><div class="ds-lab">Receipt · BLD-2027-0381</div>
+  <ol><li><b>Building permit fee</b><i>$120.00</i></li><li><b>Plan review fee</b><i>$65.00</i></li><li><b>Technology fee</b><i>$6.00</i></li></ol>
+  <div class="rc-t"><span>Total paid by card</span><b>$191.00</b></div>
+  <div class="rc-s"><span>Checkout</span><i>The city’s card provider</i></div><div class="rc-s"><span>Status in Clarity</span><i class="g">Paid · recorded on the permit</i></div></div><p class="x-cap">Sample fees.</p>'''
+        eb, h, pp = 'The receipt', 'Maria sees every line before she pays. The city sees it land.', 'The fee schedule sets the amounts, the city’s own provider takes the card, and Clarity records how the checkout ended on the permit.'
+    elif slug == 'procurement':
+        crit = [('Price', 40), ('Experience', 35), ('Schedule', 25)]
+        bids = [('Bidder A', (8, 9, 7)), ('Bidder B', (9, 6, 8)), ('Bidder C', (7, 8, 9))]
+        tot = lambda sc: sum(x * w for x, (_, w) in zip(sc, crit)) / 100
+        best = max(tot(sc) for _, sc in bids)
+        hd = ''.join(f'<span>{c}<em>{w}%</em></span>' for c, w in crit)
+        r = ''.join(f'<li class="{"x-ok" if tot(sc) == best else ""}"><b>{n}</b>' + ''.join(f'<i>{x}</i>' for x in sc) + f'<u>{tot(sc):.2f}</u></li>' for n, sc in bids)
+        inner = f'<div class="score"><div class="ds-lab">Scoring sheet · Sample solicitation</div><div class="sc-h"><span></span>{hd}<span>Weighted</span></div><ol>{r}</ol></div><p class="x-cap">Weights set before bids opened. Sample scores.</p>'
+        eb, h, pp = 'The scoring sheet', 'The weights were set before the bids were opened.', 'Evaluators score every bid against the same criteria, the sheet does the weighting, and confirming the award creates the contract.'
+    elif slug == 'human-resources':
+        ev = [(8, 'Feb', 'CDL medical card', 'T. Alvarez'), (37, 'May', 'Water operator license', 'R. Chen'), (62, 'Aug', 'Backflow tester', 'M. Diaz'), (88, 'Nov', 'Pesticide applicator', 'J. Brooks')]
+        pins = ''.join(f'<li style="left:{x}%" class="{"up" if i % 2 else ""}"><b>{t}</b><i>{w}</i><em>{m}</em></li>' for i, (x, m, t, w) in enumerate(ev))
+        mo = ''.join(f'<span>{m}</span>' for m in 'JFMAMJJASOND')
+        inner = f'<div class="horizon"><div class="ds-lab">Certifications due · next twelve months</div><ol>{pins}</ol><div class="hz-r">{mo}</div></div><p class="x-cap">Sample employees.</p>'
+        eb, h, pp = 'The year ahead', 'HR sees the expiry date months before the employee does.', 'Each certification sits on the employee’s record with its date, so the whole year of deadlines is visible at once.'
+    elif slug == 'reports':
+        bars = ''.join(f'<span style="height:{v}%"></span>' for v in (48, 55, 61, 58, 70, 76, 82, 74, 66, 88, 71, 60))
+        inner = f'''<div class="drill"><div class="dr-1"><div class="ds-lab">Permits issued</div><b>2,914</b></div>
+  <div class="dr-2"><div class="ds-lab">By month</div><div class="dr-b">{bars}</div></div>
+  <div class="dr-3"><div class="ds-lab">October · the records</div><ol><li><b>BLD-2027-0381</b><i>Deck · 412 Oak St</i></li><li><b>BLD-2027-0379</b><i>Reroof · 88 Pine Ave</i></li><li><b>BLD-2027-0377</b><i>Fence · 15 Elm Ct</i></li></ol></div></div><p class="x-cap">Sample records.</p>'''
+        eb, h, pp = 'The drill-down', 'A number, the chart behind it, the records behind that.', 'Staff select a figure and land on the permits it counts. Nothing on a chart is a dead end.'
     else:
         return ''
     return f'''<section class="exhibit x-{slug}"><div class="wrap"><div class="ex-g">
