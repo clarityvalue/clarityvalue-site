@@ -49,6 +49,5 @@ def simple(name, subs=()):
 if __name__ == '__main__':
     contacts()
     simple('thanks.html', [('Thanks &mdash; <em>we&rsquo;ll be in touch.</em>', 'Thanks. We&rsquo;ll be in touch.'), ('mailto:info@clarityvalue.co', 'mailto:crobiou@clarityvalue.co'), ('>info@clarityvalue.co<', '>crobiou@clarityvalue.co<'), ('href="/#modules"', 'href="/#platform"')])
-    simple('privacy-policy.html', [('<title>Privacy Policy — Clarity Value</title>', '<title>Privacy Policy | Clarity Value</title>')])
-    simple('terms-of-use.html', [('<title>Terms of Use — Clarity Value</title>', '<title>Terms of Use | Clarity Value</title>')])
+    simple('privacy-policy.html'); simple('terms-of-use.html')
     print('ok')
