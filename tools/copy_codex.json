@@ -406,7 +406,7 @@
     "anchor": "access",
     "eyebrow": "Access control",
     "pid": "pplat",
-    "voice": "Every open, every change, every refusal. Logged.",
+    "voice": "Every sensitive open. Every refusal. Logged.",
     "lede": "Staff sign in with the city’s identity system and a second verification step. The access log records sensitive reads and refused attempts for review.",
     "feats": [
      [

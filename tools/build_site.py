@@ -120,7 +120,7 @@ STORY = [  # (tab kicker, tab label, screen id, link, link label, wash, voice li
     ("Customer service", "Apply the payment", "par", "/billing", "Billing and receivables", "wash-mod-licensing", "One check pays two bills."),
     ("Purchasing", "Score the bids", "pproc", "/procurement", "Procurement", "wash-mod-hr", "The lowest price doesn’t win on points."),
     ("Finance", "Close the month", "pgl", "/finance", "Finance", "wash-mod-budget", "Posted entries can’t be edited. That’s the point."),
-    ("IT", "See who opened the record", "pplat", "/platform", "Platform and security", "wash-mod-foia", "Every open, every change, every refusal. Logged."),
+    ("IT", "See who opened the record", "pplat", "/platform", "Platform and security", "wash-mod-foia", "Every sensitive open. Every refusal. Logged."),
 ]
 
 def home():
@@ -422,9 +422,9 @@ MINE = {
       ("Comment letter", "Exported as PDF and Word, and issued to the applicant from the record."),
       ("Resubmittals", "Approved sheets can carry their approval forward when a department allows it."),
       ("Outside agencies", "An outside reviewer is invited by email to their part of one review, with an end date.")]),
-    dict(anchor='routing', eyebrow='Who reviews', pid='plive', voice='The rule adds the reviewer. Nobody has to remember.',
-     lede='The city sets when a review is required. A deck over 200 square feet gets a structural review because the rule says so.',
-     feats=[("Review rules", "Answers on the application add or skip a department’s review."),
+    dict(anchor='routing', eyebrow='Who reviews', pid='plive', voice='The city sets who reviews. Staff change it themselves.',
+     lede='Each permit type carries the review steps the city sets for it. Staff change a step, test the change and publish it.',
+     feats=[("Review steps", "The city sets which review steps each permit type requires."),
       ("No developer", "Staff change the rule themselves and publish it."),
       ("Test first", "Try the change with sample answers before it goes live."),
       ("Versions", "Open reviews keep the workflow version they started under."),
@@ -437,7 +437,7 @@ MINE = {
  'licensing': dict(status='live', title='Licensing | Clarity Value',
    desc='Applications, issuance, renewals and notices for business and professional licenses, each with its full history on one record.',
    crumb='Licensing', eyebrow='Applications · Issuance · Renewals', h1='Apply, issue and renew licenses in one place',
-   punch='Every license keeps its history. Every renewal goes out on time.',
+   punch='Every license keeps its history. Renewal reminders run on the city’s schedule.',
    lede='Applicants file and pay in the portal. Staff issue the license from the record, and the renewal schedule sends the reminders.',
    connect_h='The license, the account and the bill belong to the same business.',
    sections=[
@@ -530,7 +530,7 @@ MINE.update({
      lede='Every request shows its day count and due date. Suggested redactions wait for the clerk, and nothing is blacked out without an approval on file.',
      feats=[("Intake", "Requesters file in the portal and track the request there."),
       ("Statutory clock", "Business-day deadlines that pause, resume and extend with a reason."),
-      ("Email review", "Staff load an email export, duplicates are removed, and messages wait in a review queue."),
+      ("File versions", "Each document keeps its earlier versions and a fingerprint of each."),
       ("Redaction", "Clarity suggests personal information to redact. The clerk approves each one."),
       ("Response", "Documents and the response letter go out from the request."),
       ("Custody trail", "Every action on a file is recorded with the person who took it.")])],
@@ -550,7 +550,7 @@ MINE.update({
      feats=[("Resident reports", "Residents file a report in the portal with an address and a photo."),
       ("Case steps", "Each kind of report has the steps the city sets for it."),
       ("Assignment", "Rules send a step to the right team by area or skill."),
-      ("Notices", "Clarity records delivery and the owner’s acknowledgement."),
+      ("Notices", "Clarity records when each notice was sent and delivered."),
       ("Reinspection", "Follow-up visits are scheduled on the case with a due date."),
       ("Linked records", "The case links to the permits and the parcel it concerns.")])],
    connects=[('Permitting and inspections', 'Same inspectors, same record', '/land-management'), ('Records management', 'Case files keep their retention rule', '/records-management'),
@@ -565,16 +565,16 @@ MINE.update({
    connect_h='Every suggestion lands in work staff already review.',
    sections=[
     dict(anchor='builder', eyebrow='Workflow builder', pid='pai', voice='Describe the permit the way you’d explain it at the counter.',
-     lede='Staff describe a permit in plain words and get a draft workflow. Clarity says what it could not tell, and nothing is live until staff test and publish it.',
+     lede='Staff describe a permit in plain words and get a draft workflow. Clarity says what it could not tell, and the draft stays a draft until staff act on it.',
      feats=[("Workflow drafts", "A description becomes draft steps, rules and fees."),
       ("Website scan", "Clarity reads the city’s current permit pages and drafts workflows from them."),
       ("Form drafts", "A PDF form becomes a draft online form."),
-      ("Plan review", "Suggested comments cite only the code edition the city has adopted."),
+      ("Plan review", "Suggestions name the jurisdiction, code edition and source so the reviewer can check them."),
       ("Redaction", "Suggested redactions wait for the clerk’s approval."),
       ("Ask", "Staff ask a question about their records in plain words.")])],
-   connects=[('Permitting and inspections', 'Drafts become record types staff publish', '/land-management'), ('Plan review', 'Suggestions sit beside the reviewer’s own notes', '/plan-review'),
+   connects=[('Permitting and inspections', 'Drafts for the record types staff build', '/land-management'), ('Plan review', 'Suggestions sit beside the reviewer’s own notes', '/plan-review'),
              ('Records requests', 'The clerk approves every redaction', '/record-requests')],
-   cta_h='Bring one PDF form. We’ll draft it live.', cta_p='Bring a paper application and the rules that go with it. We will draft the workflow in front of you and show what staff review before it is published.'),
+   cta_h='Bring one PDF form. We’ll draft it live.', cta_p='Bring a paper application and the rules that go with it. We will draft the workflow in front of you and show what staff review.'),
 })
 
 def start():

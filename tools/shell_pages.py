@@ -34,6 +34,7 @@ def contacts():
     t = t.replace('<a href="mailto:info@clarityvalue.co" class="cm-side-mono">info@clarityvalue.co</a>', '<a href="mailto:crobiou@clarityvalue.co" class="cm-side-mono">crobiou@clarityvalue.co</a>')
     t = t.replace('Pilots usually start with a 30-minute walkthrough &mdash; we bring the platform, you bring the statute and the people who do the work.',
                   'It usually starts with a 30-minute walkthrough. We bring the platform. You bring the statute and the people who do the work.')
+    t = t.replace('Request a pilot or demo.', 'Request a walkthrough.')
     form_after = re.search(r'<form\b.*?</form>', t, flags=re.S).group(0)
     strip = lambda f: f.replace('Request a pilot', '').replace('Request a walkthrough', '')
     assert strip(form_before) == strip(form_after), 'form markup changed'

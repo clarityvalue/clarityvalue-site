@@ -247,7 +247,7 @@
    ],
    [
     "A legal hold prevents destruction",
-    "The city must keep the permit until staff lift the hold. If staff later destroy an eligible record, Clarity records the action and its certificate."
+    "The city must keep the permit until staff lift the hold. If staff later destroy an eligible record, Clarity logs what was destroyed, when and by whom."
    ]
   ]
  },
@@ -292,7 +292,7 @@
   "status": "built",
   "notes": [
    [
-    "IT checks the log for changes",
+    "IT can check the log itself",
     "Each entry is linked to the one before it, so a broken link shows up when IT reruns the check."
    ],
    [
@@ -368,8 +368,8 @@
     "A resident’s report with a photo becomes the first step of the case."
    ],
    [
-    "The notice keeps its proof",
-    "Clarity records when the notice was delivered and when the owner acknowledged it."
+    "The notice keeps its delivery record",
+    "Clarity records when the notice was sent and when it was delivered."
    ],
    [
     "Reinspection has a due date",
@@ -390,8 +390,8 @@
     "Clarity says what it could not tell and leaves that question for staff."
    ],
    [
-    "Staff test, then publish",
-    "Nothing goes live until someone tests it and publishes it."
+    "Staff decide what to keep",
+    "The draft is a starting point. Staff review it before anything is built from it."
    ]
   ]
  }
