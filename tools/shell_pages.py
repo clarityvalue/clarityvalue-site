@@ -26,6 +26,13 @@ def shell(t):
     t = t.replace('og-image.png?v=2', 'og-image.png?v=3')
     t = re.sub(r'<div data-slot="nav">.*?</div>(?=\s*<main|\s*\n)', lambda m: '<div data-slot="nav">' + NAV + '</div>', t, count=1, flags=re.S) if '<div data-slot="nav"></div>' not in t else t.replace('<div data-slot="nav"></div>', '<div data-slot="nav">' + NAV + '</div>')
     t = t.replace('<div data-slot="footer"></div>', '<div data-slot="footer">' + FOOT + '</div>')
+    # plain typos on the terms page; no term is changed
+    for x, y in (('protected by copyright and trademark laws and is ', 'protected by copyright and trademark laws and are '), ('transferrable', 'transferable'),
+                 ('sell, reseller', 'sell, resell'), ('interfere with how the proper functioning', 'interfere with the proper functioning'), ('under no circumstance ', 'under no circumstances ')):
+        t = t.replace(x, y)
+    t = t.replace('Talk to us — Clarity Value', 'Talk to us | Clarity Value')
+    if 'cm-legal' in t:
+        t = t.replace(' &mdash; ', '. ').replace(' — that is governed', '. That is governed').replace(' — ', ': ')
     assert 'data-slot="nav"' in t and 'site.js' in t and 'site.css' in t
     return t
 
