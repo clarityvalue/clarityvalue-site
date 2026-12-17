@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '10'
+V = '12'
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from shell_markup import shell as _shell
@@ -105,10 +105,10 @@ def page(path, title, desc, body, canonical):
     print(path, len(out))
 
 def cta(h="Bring one workflow. We’ll be live in three weeks.",
-        p="Start with one team and one workflow. We bring the platform. You bring the statute, the rulebook and the people who do the work."):
+        p="Start with one team and one workflow. We bring the platform. You bring the statute, the rulebook and the people who do the work.", topic=''):
     return f'''<section class="cta-band"><div class="wrap">
   <div><h2>{h}</h2><p>{p}</p></div>
-  <div class="act"><a class="cbtn primary" href="/contacts">Request a walkthrough {ARROW}</a>
+  <div class="act"><a class="cbtn primary" href="/contacts{("?topic=" + topic) if topic else ""}">Request a walkthrough {ARROW}</a>
   <a class="mail" href="mailto:crobiou@clarityvalue.co">or write to crobiou@clarityvalue.co</a></div>
 </div></section>'''
 
@@ -420,7 +420,7 @@ DOSSIER = {
    [('Complaint', 'Photo and location'), ('Site visit', 'Findings and photos'), ('Notice', 'Sent and delivered'), ('Reinspection', 'Due date set'), ('Closure', 'Result on the case')]),
 }
 TRAIL = {
- 'platform': ('The access log', 'Each entry is chained to the one before it. A broken link shows.', 'IT reads who opened what and who was refused, then reruns the check that proves the log is intact.',
+ 'platform': ('The access log', 'Each entry is chained to the one before it. A broken link shows.', 'IT reads who opened what and who was refused, then reruns the integrity check.',
    [('09:30', 'D. Ruiz', 'Opened a locked record', 'JE-2027-004417', 'ok'), ('10:12', 'J. Okafor', 'Refused. Finance journal entry.', 'Utilities role', 'no'),
     ('10:41', 'S. Kim', 'Opened a locked record', 'BLD-2027-0381', 'ok'), ('10:43', 'Integrity check', 'Every entry still links to the one before it', '1,284 entries', 'chk')]),
  'records-management': ('The life of a record', 'Kept as long as the law says. Not a day less.', 'The retention rule starts the clock, a legal hold stops it, and the destruction log says what happened in the end.',
@@ -470,13 +470,12 @@ def exhibit(slug):
   <div class="rc-s"><span>Checkout</span><i>The city’s card provider</i></div><div class="rc-s"><span>Status in Clarity</span><i class="g">Paid · recorded on the permit</i></div></div><p class="x-cap">Sample fees.</p>'''
         eb, h, pp = 'The receipt', 'Every line before she pays. Every payment on the permit.', 'The fee schedule sets the amounts, the city’s own provider takes the card, and Clarity records how the checkout ended on the permit.'
     elif slug == 'procurement':
-        crit = [('Price', 40), ('Experience', 35), ('Schedule', 25)]
-        bids = [('Bidder A', (8, 9, 7)), ('Bidder B', (9, 6, 8)), ('Bidder C', (7, 8, 9))]
-        tot = lambda sc: sum(x * w for x, (_, w) in zip(sc, crit)) / 100
-        best = max(tot(sc) for _, sc in bids)
-        hd = ''.join(f'<span>{c}<em>{w}%</em></span>' for c, w in crit)
-        r = ''.join(f'<li class="{"x-ok" if tot(sc) == best else ""}"><b>{n}</b>' + ''.join(f'<i>{x}</i>' for x in sc) + f'<u>{tot(sc):.2f}</u></li>' for n, sc in bids)
-        inner = f'<div class="score"><div class="ds-lab">Scoring sheet · Sample solicitation</div><div class="sc-h"><span></span>{hd}<span>Weighted</span></div><ol>{r}</ol></div><p class="x-cap">Weights set before bids opened. Sample scores.</p>'
+        crit = [('Technical', 35), ('Price', 30), ('Past work', 20), ('Schedule', 10), ('MWBE', 5)]
+        bids = [('Greenfield', (31, 24, 18, 9, 5)), ('Summit', (28, 30, 15, 7, 3)), ('Parkline', (24, 27, 16, 8, 2))]
+        best = max(sum(sc) for _, sc in bids)
+        hd = ''.join(f'<span>{c}<em>{w}</em></span>' for c, w in crit)
+        r = ''.join(f'<li class="{"x-ok" if sum(sc) == best else ""}"><b>{n}</b>' + ''.join(f'<i>{x}</i>' for x in sc) + f'<u>{sum(sc)}</u></li>' for n, sc in bids)
+        inner = f'<div class="score"><div class="ds-lab">Scoring sheet · RFP-2027-014 · points</div><div class="sc-h"><span></span>{hd}<span>Total<em>100</em></span></div><ol>{r}</ol></div><p class="x-cap">Weights set before bids opened. Sample scores.</p>'
         eb, h, pp = 'The scoring sheet', 'The weights were set before the bids were opened.', 'Evaluators score every bid against the same criteria, the sheet does the weighting, and confirming the award creates the contract.'
     elif slug == 'human-resources':
         ev = [(8, 'Feb', 'CDL medical card', 'T. Alvarez'), (37, 'May', 'Water operator license', 'R. Chen'), (62, 'Aug', 'Backflow tester', 'M. Diaz'), (88, 'Nov', 'Pesticide applicator', 'J. Brooks')]
@@ -541,7 +540,7 @@ def modpage(slug, d):
   <div class="rv"><div class="eyebrow">What it connects to</div><p class="big">{d.get("connect_h", CONNECT.get(slug, "What the rest of the city sees."))}</p></div>
   <div class="irows rv" style="margin-top:36px;max-width:860px">{links}</div>
 </div></section>
-{cta(d["cta_h"], d["cta_p"])}'''
+{cta(d["cta_h"], d["cta_p"], slug)}'''
     page(f'{slug}.html', d['title'], d['desc'], body, f'/{slug}')
 
 MINE = {
@@ -825,7 +824,7 @@ def start():
     <div><h3>You bring</h3><p>The ordinance, the forms, the fee schedule and one person who knows how the work really gets done.</p></div>
   </div>
 </div></section>
-{cta()}'''
+{cta(topic='start')}'''
     page('how-cities-start.html', 'How cities start | Clarity Value',
          'Cities start on Clarity with one team and one workflow, then add departments to the same system. A working first workflow in three weeks.',
          body, '/how-cities-start')

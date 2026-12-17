@@ -954,3 +954,12 @@ body{counter-reset:sheet}
 /* without the script the six stories read as a list, so the tab strip is not offered */
 html:not(.js) [data-tabs] [role="tablist"]{display:none}
 html:not(.js) .stage .panel + .panel{margin-top:72px}
+
+/* walk-through fixes, Dec 17 */
+.cadence h2{hanging-punctuation:none;text-indent:0;font-size:clamp(40px,6.6vw,92px);max-width:13ch;line-height:.98}
+.sc-h,.score li{grid-template-columns:minmax(0,1.9fr) repeat(5,minmax(0,1fr)) minmax(0,1.1fr)}
+.score li.x-ok u::after{content:""}.score li.x-ok b::after{content:"Award";display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8A5A0B;margin-top:2px}
+@media (max-width:760px){
+  .doss li{grid-template-columns:30px minmax(0,1fr)}.doss .fl-n{grid-column:1;grid-row:1}.doss b{grid-column:2;grid-row:1}.doss i{grid-column:2;grid-row:2;text-align:left}
+  .sc-h span{font-size:7px;letter-spacing:-.01em}.score li i,.score li u{font-size:13px}.score{padding-left:16px;padding-right:16px}.score li.x-ok{margin:0 -16px;padding:14px 16px}
+}
