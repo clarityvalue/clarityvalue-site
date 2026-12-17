@@ -880,3 +880,5 @@ body{counter-reset:sheet}
   .trail li{grid-template-columns:54px minmax(0,1fr)}.trail u{display:none}.trail ol::before{left:26px}
   .vs2{grid-template-columns:minmax(0,1fr);gap:18px}.v-a svg{transform:rotate(90deg)}
 }
+.logos img.l-nyc{max-height:50px;max-width:124px}
+.logos img.l-florida-health{filter:grayscale(1) contrast(1.25);max-height:66px;max-width:66px}
