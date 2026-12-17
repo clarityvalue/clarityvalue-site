@@ -83,7 +83,7 @@ def page(path, title, desc, body, canonical):
 <meta property="og:url" content="https://clarityvalue.co{canonical}" />
 <meta property="og:title" content="{title}" />
 <meta property="og:description" content="{desc}" />
-<meta property="og:image" content="https://clarityvalue.co/art/og-image.png?v=4" />
+<meta property="og:image" content="https://clarityvalue.co/art/og-image.png?v=5" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="tokens/typography.css?v=2" />
 <link rel="stylesheet" href="product-screens.css?v={V}" />
@@ -104,8 +104,8 @@ def page(path, title, desc, body, canonical):
     (ROOT / path).write_text(out)
     print(path, len(out))
 
-def cta(h="Bring one workflow. We’ll have it working in three weeks.",
-        p="Start with one team and one workflow. We bring the platform and configure it with you. You bring the rules and the people who do the work.", topic=''):
+def cta(h="Show us a workflow you want to improve.",
+        p="We’ll tailor a walkthrough to it. You bring the rules and the people who do the work, and we configure Clarity with you.", topic=''):
     return f'''<section class="cta-band"><div class="wrap">
   <div><h2>{h}</h2><p>{p}</p></div>
   <div class="act"><a class="cbtn primary" href="/contacts{("?topic=" + topic) if topic else ""}">Request a walkthrough {ARROW}</a>
@@ -168,17 +168,17 @@ def home():
   <div class="hero-bg"><div class="hero-wash"></div>{SUN}</div>
   <div class="wrap">
     <div class="eyebrow">Software for city, county and state government · Built in Miami</div>
-    <h1>One system, from the permit counter to the general ledger</h1>
+    <h1 style="max-width:24ch">Start with one workflow.<br>Build one connected government.</h1>
     <p class="punch">One product, built in-house by the team that answers your email.</p>
-    <p class="lede">Residents and businesses apply, pay and renew in one place. Staff review applications, send bills and close the books in the same system, with one sign-in.</p>
+    <p class="lede">Clarity helps state and local agencies manage permits, licenses, records requests and the work behind them. Start with one team and add departments as they’re ready.</p>
     <div class="cta"><a class="cbtn primary" href="/contacts">Request a walkthrough {ARROW}</a><a class="cbtn ghost" href="#argument">Why one system</a></div>
   </div>
 </section>
 <section class="stage" id="story"><div class="wrap" data-tabs data-autoplay="7000">
-  <p class="stage-k">Follow one deck permit through a city’s departments</p>
+  <p class="stage-k">Six examples from one organization, starting with a deck permit</p>
   <div class="dtabs thread" role="tablist" aria-label="Departments">{tabs}</div>
   <div class="panels">{panels}</div>
-  <p class="sample">Sample records from a fictional city.</p>
+  <p class="sample">Sample records from a fictional city. Each tab is a separate example from the same organization, not a step the permit causes.</p>
 </div></section>
 
 <section class="sec tight" id="customers"><div class="wrap">
@@ -205,7 +205,7 @@ def home():
     </div>
     <div class="vs-b navy-band">
       <div class="vs-k">Clarity Value</div>
-      <h3>One product on one database.</h3>
+      <h3>Built as a single product.</h3>
       <div class="one" aria-hidden="true"><span><i></i>City of Example<em>Sign in once</em></span>
         <div><b>Permits</b><b>Licensing</b><b>Utility billing</b><b>Purchasing</b><b>Finance</b><b>HR</b><b>Records</b></div></div>
       <ul>
@@ -249,8 +249,8 @@ def home():
 
 <section class="sec" id="growth" style="background:#fff;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)"><div class="wrap">
   <div class="s-head rv"><div class="eyebrow">How agencies get started</div>
-    <h2>Start with one team and one workflow.</h2>
-    <p>Bring other departments onto Clarity when they’re ready. The records you already manage in Clarity stay put. In the example below, a city’s Building Division goes first, Planning joins next, and Utilities turns on billing for the same account.</p></div>
+    <h2>Add departments when they’re ready.</h2>
+    <p>Start with one team and one workflow. The records you already manage in Clarity stay put as other departments join. In the example below, a city’s Building Division goes first, Planning joins next, and Utilities turns on billing for the same account.</p></div>
   <div class="steps rv">
     <div class="ccard step"><div class="n">Step 1</div><h3>Start</h3><p>Building Division</p>
       <ul><li class="new">Workflow engine</li><li class="new">Forms and rules</li><li class="new">Applicant portal</li><li class="new">Plan review</li></ul></div>
@@ -267,8 +267,8 @@ def home():
 
 <section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
   <div class="rv"><div class="eyebrow" style="color:#8FB8E6">The first workflow</div>
-    <h2>A working first workflow, three weeks after kickoff.</h2>
-    <p class="cad-p">Procurement runs on your rules and your calendar. The three weeks start at kickoff.</p></div>
+    <h2>We plan the first workflow for three weeks from kickoff.</h2>
+    <p class="cad-p">Procurement runs on your rules and your calendar. The schedule for your workflow is set with you at kickoff.</p></div>
   <ol class="weeks rv">
     <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Kickoff and discovery</h3><p>We learn your statute, your forms and the tools you already use.</p></li>
     <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Configure on your workflow</h3><p>Working sessions turn your rules into a usable first configuration.</p></li>
@@ -300,8 +300,8 @@ def home():
   <p class="bench rv"><span>In development: parks and recreation, grants and payroll preparation.</span></p>
 </div></section>
 {cta()}'''
-    page('index.html', 'One system for city, county and state government | Clarity Value',
-         'Permitting, licensing, billing, procurement, finance, HR and records for state and local government, in one system built in-house by one team.',
+    page('index.html', 'Software for state and local government | Clarity Value',
+         'Clarity helps state and local agencies manage permits, licenses, records requests, billing and finance in one system. Start with one workflow and add departments as they’re ready.',
          body, '/')
 
 # ============================================================== FINANCE
@@ -337,21 +337,21 @@ def glyph(k):
     return f'<svg viewBox="0 0 48 48" aria-hidden="true">{G_[k]}</svg>'
 
 FLOWS = {
- 'finance': ('F', 'One entry, followed from the bill to the closed month.', [('sheet','Invoice sent','Billing sends the invoice.'),('ledger','Receivable recorded','The ledger records what is owed.'),('card','Payment applied','Staff apply the payment to the invoice.'),('bank','Bank matched','The statement is matched to the books.'),('cal','Period closed','Finance closes the month.')]),
- 'land-management': ('P', 'One permit, from the application to the certificate.', [('sheet','Filed','The resident applies in the portal.'),('look','Reviewed','Departments review the same record.'),('check','Inspected','The inspector records the result.'),('seal','Issued','The permit issues when the agency’s checks pass.')]),
- 'plan-review': ('R', 'One plan set, from upload to approval.', [('layers','Sheets uploaded','The plan set arrives on the permit.'),('look','Departments review','Each department records its decision.'),('mail','Comment letter','One letter goes to the applicant.'),('sheet','Resubmittal','The revised sheet returns to the same record.')]),
- 'licensing': ('L', 'One license, year after year.', [('sheet','Applied','The business files and pays.'),('seal','Issued','Staff issue the license from the record.'),('mail','Reminder sent','The renewal schedule sends the notice.'),('cal','Renewed','The new term joins the license’s history.')]),
- 'utility-billing': ('U', 'One meter read, all the way to the books.', [('dial','Meter read','Staff check unusual readings first.'),('bars','Rate applied','Tiered rates apply from their start date.'),('sheet','Bill sent','The billing run sends the invoice.'),('ledger','Receivable recorded','The ledger records what is owed.')]),
- 'billing': ('B', 'One account, from the charge to the payment.', [('sheet','Charge','A charge lands on the customer’s account.'),('mail','Invoice','The billing cycle sends the invoice.'),('card','Payment','Staff apply the payment.'),('log','Account history','Every invoice and payment stays on the account.')]),
- 'payments': ('C', 'One fee, from the schedule to the receipt.', [('bars','Fee assessed','The current fee schedule sets the amount.'),('look','Resident reviews','Maria sees each line before she pays.'),('card','Card checkout','The agency’s own provider handles the card.'),('check','Status recorded','Clarity records how the checkout ended.')]),
- 'procurement': ('S', 'One purchase, from the scoring sheet to the order.', [('bars','Weights set','Criteria are weighted before bids open.'),('look','Bids scored','Evaluators score against the same criteria.'),('seal','Award','Confirming the award creates the contract.'),('sheet','Purchase order','The order moves through its approvals.')]),
- 'human-resources': ('H', 'One employee record, with its deadlines in view.', [('idcard','Employee record','HR keeps the job and pay record.'),('log','Job history','HR can see how a job changed.'),('seal','Certification','Each certification is on the record.'),('clock','Deadline','HR sees the date before it passes.')]),
- 'records-management': ('K', 'One record, from the day it was filed to the day it can go.', [('sheet','Filed','The record arrives with its type.'),('clock','Retention counts','The rule for that type sets the period.'),('key','Hold or queue','A legal hold stops everything.'),('log','Destruction log','What was destroyed, when and by whom.')]),
- 'record-requests': ('Q', 'One request, from the portal to the response.', [('sheet','Request filed','The requester files in the portal.'),('clock','Clock starts','The request shows its due date.'),('look','Clerk reviews','The clerk approves each redaction.'),('mail','Response sent','The response leaves from the request.')]),
- '311': ('E', 'One complaint, followed until it is closed.', [('pin','Report','A resident reports it with a photo.'),('look','Investigation','Staff visit the site.'),('mail','Notice','The notice and its delivery are recorded.'),('check','Reinspection','The follow-up visit has a due date.'),('seal','Closed','The case closes on the record.')]),
- 'reports': ('D', 'One number, traced back to its records.', [('layers','Records','Staff work in the records every day.'),('bars','Chart','A chart counts those same records.'),('look','Drill down','A number opens the records behind it.'),('mail','Scheduled delivery','The report arrives on its schedule.')]),
- 'platform': ('X', 'One sign-in, and a record of what it opened.', [('key','Sign-in','Staff use the agency’s own sign-in.'),('idcard','Role','The role decides what a person can open.'),('sheet','Record','Sensitive records note who opened them.'),('log','Logged','Refused attempts are logged too.')]),
- 'ai': ('A', 'One draft, and the person who decides.', [('talk','Described','Staff describe the permit in plain words.'),('draft','Drafted','Clarity drafts and says what it could not tell.'),('look','Staff review','A person decides what to keep.')]),
+ 'finance': ('F', 'An entry followed from the bill to the closed month.', [('sheet','Invoice sent','Billing sends the invoice.'),('ledger','Receivable recorded','The ledger records what is owed.'),('card','Payment applied','Staff apply the payment to the invoice.'),('bank','Bank matched','The statement is matched to the books.'),('cal','Period closed','Finance closes the month.')]),
+ 'land-management': ('P', 'How a permit moves from application to certificate.', [('sheet','Filed','The resident applies in the portal.'),('look','Reviewed','Departments review the same record.'),('check','Inspected','The inspector records the result.'),('seal','Issued','The permit issues when the agency’s checks pass.')]),
+ 'plan-review': ('R', 'How a plan set moves from upload to approval.', [('layers','Sheets uploaded','The plan set arrives on the permit.'),('look','Departments review','Each department records its decision.'),('mail','Comment letter','One letter goes to the applicant.'),('sheet','Resubmittal','The revised sheet returns to the same record.')]),
+ 'licensing': ('L', 'A license from application through each renewal.', [('sheet','Applied','The business files and pays.'),('seal','Issued','Staff issue the license from the record.'),('mail','Reminder sent','The renewal schedule sends the notice.'),('cal','Renewed','The new term joins the license’s history.')]),
+ 'utility-billing': ('U', 'How a meter read becomes a bill and a ledger entry.', [('dial','Meter read','Staff check unusual readings first.'),('bars','Rate applied','Tiered rates apply from their start date.'),('sheet','Bill sent','The billing run sends the invoice.'),('ledger','Receivable recorded','The ledger records what is owed.')]),
+ 'billing': ('B', 'An account from the first charge to the payment.', [('sheet','Charge','A charge lands on the customer’s account.'),('mail','Invoice','The billing cycle sends the invoice.'),('card','Payment','Staff apply the payment.'),('log','Account history','Every invoice and payment stays on the account.')]),
+ 'payments': ('C', 'How a fee gets from the schedule to the receipt.', [('bars','Fee assessed','The current fee schedule sets the amount.'),('look','Resident reviews','Maria sees each line before she pays.'),('card','Card checkout','The agency’s own provider handles the card.'),('check','Status recorded','Clarity records how the checkout ended.')]),
+ 'procurement': ('S', 'A purchase from the scoring sheet to the order.', [('bars','Weights set','Criteria are weighted before bids open.'),('look','Bids scored','Evaluators score against the same criteria.'),('seal','Award','Confirming the award creates the contract.'),('sheet','Purchase order','The order moves through its approvals.')]),
+ 'human-resources': ('H', 'An employee record with its deadlines in view.', [('idcard','Employee record','HR keeps the job and pay record.'),('log','Job history','HR can see how a job changed.'),('seal','Certification','Each certification is on the record.'),('clock','Deadline','HR sees the date before it passes.')]),
+ 'records-management': ('K', 'A record from the day it is filed to the day it can go.', [('sheet','Filed','The record arrives with its type.'),('clock','Retention counts','The rule for that type sets the period.'),('key','Hold or queue','A legal hold stops everything.'),('log','Destruction log','What was destroyed, when and by whom.')]),
+ 'record-requests': ('Q', 'How a request moves from the portal to the response.', [('sheet','Request filed','The requester files in the portal.'),('clock','Clock starts','The request shows its due date.'),('look','Clerk reviews','The clerk approves each redaction.'),('mail','Response sent','The response leaves from the request.')]),
+ '311': ('E', 'A complaint followed until the case is closed.', [('pin','Report','A resident reports it with a photo.'),('look','Investigation','Staff visit the site.'),('mail','Notice','The notice and its delivery are recorded.'),('check','Reinspection','The follow-up visit has a due date.'),('seal','Closed','The case closes on the record.')]),
+ 'reports': ('D', 'A number traced back to its records.', [('layers','Records','Staff work in the records every day.'),('bars','Chart','A chart counts those same records.'),('look','Drill down','A number opens the records behind it.'),('mail','Scheduled delivery','The report arrives on its schedule.')]),
+ 'platform': ('X', 'A sign-in and the record of what it opened.', [('key','Sign-in','Staff use the agency’s own sign-in.'),('idcard','Role','The role decides what a person can open.'),('sheet','Record','Sensitive records note who opened them.'),('log','Logged','Refused attempts are logged too.')]),
+ 'ai': ('A', 'A draft and the person who decides.', [('talk','Described','Staff describe the permit in plain words.'),('draft','Drafted','Clarity drafts and says what it could not tell.'),('look','Staff review','A person decides what to keep.')]),
 }
 
 LAYOUT = {'finance': 'ledger', 'procurement': 'ledger',
@@ -407,15 +407,15 @@ def flow(slug, crumb):
 
 # --- exhibits: one drawn, product-specific composition per page -------------------------
 DOSSIER = {
- 'land-management': ('The record', 'The whole permit is in one folder, not in somebody’s inbox.', 'Open the deck permit and every application, review, fee and inspection is there, in order.', 'BLD-2027-0381 · 412 Oak St',
+ 'land-management': ('The record', 'Everything the agency did on a permit is on the permit.', 'Open the deck permit and every application, review, fee and inspection is there, in order.', 'BLD-2027-0381 · 412 Oak St',
    [('Application', 'Filed Mon 9:02 AM'), ('Plans', '4 sheets, revision 1'), ('Reviews', 'Zoning, building, fire'), ('Fees', 'Assessed and paid'), ('Inspections', 'Footing, framing, final'), ('Permit', 'Issued from this record')]),
- 'plan-review': ('The plan set', 'The plans, the markups and the letter share one folder.', 'Reviewers work on the sheets inside the permit, so the comment letter is written from what they marked.', 'BLD-2027-0381 · Plan review',
+ 'plan-review': ('The plan set', 'Reviewers mark up the sheets inside the permit.', 'Reviewers work on the sheets inside the permit, so the comment letter is written from what they marked.', 'BLD-2027-0381 · Plan review',
    [('Sheets', 'S-1, S-2, A-1'), ('Markups', 'On the sheet, by reviewer'), ('Comments', 'One list, every department'), ('Letter', 'Sent from the permit'), ('Resubmittal', 'Revision 1 beside revision 0')]),
  'licensing': ('The license', 'A license is a record with a history, not a certificate in a drawer.', 'Every term, fee and notice stays on the same license, in order.', 'Business license · Sample record',
    [('Application', 'Filed by the business'), ('License', 'Issued from the record'), ('Fees', 'Assessed and paid'), ('Notices', 'Renewal reminders sent'), ('Renewals', 'Each term, in order')]),
- 'record-requests': ('The request', 'The request, the documents and the response stay in one file.', 'The clerk works the request where it was filed, and the response leaves from the same place.', 'Records request · Sample record',
+ 'record-requests': ('The request', 'The clerk works the request where it was filed.', 'The documents, the approved redactions and the response letter stay on the request.', 'Records request · Sample record',
    [('Request', 'Filed in the portal'), ('Due date', 'Counted from receipt'), ('Documents', 'Gathered on the request'), ('Redactions', 'Each approved by the clerk'), ('Response', 'Sent from the request')]),
- '311': ('The case', 'One case, from the first photo to the closing visit.', 'Whoever picks up the case next sees what was reported, what staff found and what the owner was told.', 'Code case · Sample record',
+ '311': ('The case', 'The case keeps every step from the first photo to the closing visit.', 'Whoever picks up the case next sees what was reported, what staff found and what the owner was told.', 'Code case · Sample record',
    [('Complaint', 'Photo and location'), ('Site visit', 'Findings and photos'), ('Notice', 'Sent and delivered'), ('Reinspection', 'Due date set'), ('Closure', 'Result on the case')]),
 }
 TRAIL = {
@@ -574,7 +574,7 @@ MINE = {
       ("Financial statements", "Government financial statements prepared from the ledger and the budget.")])],
    connects=[('Billing and receivables', 'Invoices and payments post to the ledger', '/billing'), ('Utility billing', 'Sent invoices record to the ledger', '/utility-billing'),
              ('Procurement', 'Purchase orders reserve budget', '/procurement')],
-   cta_h='Bring last month’s close. We’ll show it in Clarity.',
+   cta_h='Show us last month’s close and we’ll walk it through Clarity.',
    cta_p='Bring a fund, a billing cycle or a vendor payment run. We will show how it posts, how the bank statement matches and what your finance team sets up first.'),
 
  'land-management': dict(status='live', title='Permitting and inspections | Clarity Value',
@@ -602,7 +602,7 @@ MINE = {
       ("Activity", "The record shows who did what, and when.")])],
    connects=[('Plan review', 'Markup and sign-off inside the permit', '/plan-review'), ('Licensing', 'Same applicant, same account', '/licensing'),
              ('Card payments', 'Permit fees paid in the portal', '/payments'), ('Records management', 'Retention rules follow the permit', '/records-management')],
-   cta_h='Bring one permit type. We’ll build it with you.', cta_p='Bring the application form, the fee schedule and the departments that review it. We will show the permit running from filing to issuance.'),
+   cta_h='Show us one permit type and we’ll build it with you.', cta_p='Bring the application form, the fee schedule and the departments that review it. We will show the permit running from filing to issuance.'),
 
  'plan-review': dict(status='live', title='Plan review | Clarity Value',
    desc='Electronic plan review inside the permit: sheet markup, parallel department decisions, the comment letter and resubmittals on one record.',
@@ -629,7 +629,7 @@ MINE = {
       ("Issuance check", "The permit can require every plan review approved before it issues.")])],
    connects=[('Permitting and inspections', 'The permit the plans belong to', '/land-management'), ('Card payments', 'Review fees paid in the portal', '/payments'),
              ('Platform and security', 'Who opened which sheet, and when', '/platform')],
-   cta_h='Bring a plan set. We’ll review it together.', cta_p='Bring a real submittal and the departments that sign off on it. We will mark it up and issue the letter in front of you.'),
+   cta_h='Show us a plan set and we’ll review it together.', cta_p='Bring a real submittal and the departments that sign off on it. We will mark it up and issue the letter in front of you.'),
 
  'licensing': dict(title='Licensing | Clarity Value',
    desc='Applications, issuance, renewals and notices for business and professional licenses, each with its full history on one record.',
@@ -648,7 +648,7 @@ MINE = {
       ("Expired licenses", "Licenses past their date are marked expired automatically.")])],
    connects=[('Billing and receivables', 'License fees on the customer’s account', '/billing'), ('Card payments', 'Paid in the portal by card', '/payments'),
              ('Permitting and inspections', 'Same applicant, same sign-in', '/land-management')],
-   cta_h='Bring one license type. We’ll issue it together.', cta_p='Bring the application, the fee and the renewal calendar. We will show the license from filing to next year’s reminder.'),
+   cta_h='Show us one license type and we’ll issue it together.', cta_p='Bring the application, the fee and the renewal calendar. We will show the license from filing to next year’s reminder.'),
 
  'utility-billing': dict(title='Utility billing | Clarity Value',
    desc='Meters, reads, tiered rates, billing runs and notices in the same system as customer accounts and receivables.',
@@ -674,11 +674,11 @@ MINE = {
       ("Ledger", "Sending an invoice records the receivable in the general ledger."),
       ("Payments", "Checks, cash and bank payments are recorded and applied by staff. Cards are paid in the portal.")])],
    connects=[('Billing and receivables', 'One account, every invoice', '/billing'), ('Card payments', 'Residents pay the bill by card', '/payments'), ('Finance', 'Invoices post to the ledger', '/finance')],
-   cta_h='Bring one billing cycle. We’ll run it in Clarity.', cta_p='Bring a rate schedule and a month of reads. We will show the run, the exceptions and the invoices that come out.'),
+   cta_h='Show us one billing cycle and we’ll run it in Clarity.', cta_p='Bring a rate schedule and a month of reads. We will show the run, the exceptions and the invoices that come out.'),
 
  'records-management': dict(title='Records management | Clarity Value',
    desc='Retention schedules, legal holds, a destruction queue and a custody trail for the records already kept in Clarity.',
-   crumb='Records management', eyebrow='Retention · Legal holds · Destruction', h1='Keep what the law requires. Destroy what it allows.',
+   crumb='Records management', eyebrow='Retention · Legal holds · Destruction', h1='Apply retention rules and protect records on hold',
    punch='A legal hold always wins.',
    lede='Every record type carries its retention rule. The clerk sees what is due, what is on hold and what was destroyed, with the reason on file.',
    connect_h='The retention rule follows the record from the day it was filed.',
@@ -693,14 +693,14 @@ MINE = {
       ("Custody trail", "Every action on a file is recorded with the person who took it.")])],
    connects=[('Permitting and inspections', 'Permit records carry their retention rule', '/land-management'), ('Platform and security', 'The audit trail behind every record', '/platform'),
              ('Licensing', 'License history kept for its full term', '/licensing')],
-   cta_h='Bring your retention schedule. We’ll load it.', cta_p='Bring the schedule your clerk works from today. We will show the queue, a legal hold and the destruction log.'),
+   cta_h='Show us your retention schedule and we’ll load it.', cta_p='Bring the schedule your clerk works from today. We will show the queue, a legal hold and the destruction log.'),
 }
 
 MINE.update({
  'reports': dict(title='Reporting | Clarity Value',
    desc='Charts, dashboards, exports and scheduled reports that read the same records staff work in, and lead back to them.',
-   crumb='Reporting', eyebrow='Charts · Dashboards · Scheduled delivery', h1='Every number leads back to a record',
-   punch='The council report and the permit counter read the same data. Click the number and see the permits.',
+   crumb='Reporting', eyebrow='Charts · Dashboards · Scheduled delivery', h1='Open the records behind a report',
+   punch='A council or board report reads the same records staff work in. Select a number to see what it counts.',
    lede='Staff build charts and dashboards on the records they already work in. Reports go out on a schedule, and each one respects who is allowed to see what.',
    connect_h='Other departments report from their own work.',
    sections=[
@@ -714,11 +714,11 @@ MINE.update({
       ("Access", "A report shows each person only the records they are allowed to open.")])],
    connects=[('Permitting and inspections', 'Permit volume and time to issue', '/land-management'), ('Finance', 'Statements from the ledger', '/finance'),
              ('Platform and security', 'Access rules apply to every report', '/platform')],
-   cta_h='Bring the report your council asks for.', cta_p='Bring the monthly report you build by hand today. We will rebuild it on sample records and schedule it.'),
+   cta_h='Show us the report your council or board asks for.', cta_p='Bring the monthly report you build by hand today. We will rebuild it on sample records and schedule it.'),
 
  'record-requests': dict(title='Records requests | Clarity Value',
    desc='Intake, document review, clerk-approved redaction and response for public records requests, with the statutory clock on every request.',
-   crumb='Records requests', eyebrow='Intake · Review · Redaction · Response', h1='Answer the records request before the deadline does',
+   crumb='Records requests', eyebrow='Intake · Review · Redaction · Response', h1='Track records requests from intake to response',
    punch='Each request carries its statutory deadline from the day it arrives.',
    lede='A request comes in through the portal and starts its clock. The clerk gathers the documents, approves the redactions and sends the response from one record.',
    connect_h='The documents are already here. So is the retention rule.',
@@ -733,7 +733,7 @@ MINE.update({
       ("Custody trail", "Every action on a file is recorded with the person who took it.")])],
    connects=[('Records management', 'Retention rules and legal holds', '/records-management'), ('Permitting and inspections', 'Permit files are already on the record', '/land-management'),
              ('Platform and security', 'Who opened which document', '/platform')],
-   cta_h='Bring one request. We’ll answer it together.', cta_p='Bring a recent request and your statutory deadline. We will show the clock, the review queue and the response.'),
+   cta_h='Show us one request and we’ll answer it together.', cta_p='Bring a recent request and your statutory deadline. We will show the clock, the review queue and the response.'),
 
  '311': dict(title='Service requests and code enforcement | Clarity Value',
    desc='A resident’s report becomes a case with steps, notices, inspections and a due date, from complaint to closure.',
@@ -752,12 +752,12 @@ MINE.update({
       ("Linked records", "The case links to the permits and the parcel it concerns.")])],
    connects=[('Permitting and inspections', 'Same inspectors, same record', '/land-management'), ('Records management', 'Case files keep their retention rule', '/records-management'),
              ('Reporting', 'Open cases by area and age', '/reports')],
-   cta_h='Bring one complaint type. We’ll close a case.', cta_p='Bring the ordinance, the notice you send today and the people who inspect. We will run one case from report to closure.'),
+   cta_h='Show us one complaint type and we’ll close a case.', cta_p='Bring the ordinance, the notice you send today and the people who inspect. We will run one case from report to closure.'),
 
  'ai': dict(title='AI in Clarity | Clarity Value',
    desc='AI in Clarity drafts workflows, forms and redactions for staff to review. Nothing is published or released until a person approves it.',
-   crumb='AI', eyebrow='Workflow drafts · Form drafts · Suggestions', h1='AI drafts. Staff decide.',
-   punch='Describe the permit. Get the workflow drafted.',
+   crumb='AI', eyebrow='Workflow drafts · Form drafts · Suggestions', h1='Draft workflows and forms for staff to review',
+   punch='Staff describe a permit in plain words and get a draft workflow to check.',
    lede='Clarity uses AI where it saves a clerk an afternoon: drafting a workflow, turning a PDF into a form, suggesting a redaction. Staff check the result and decide.',
    connect_h='Every suggestion lands in work staff already review.',
    sections=[
@@ -770,7 +770,7 @@ MINE.update({
       ("Redaction", "Suggested redactions wait for the clerk’s approval.")])],
    connects=[('Permitting and inspections', 'Drafts for the record types staff build', '/land-management'), ('Plan review', 'Suggestions sit beside the reviewer’s own notes', '/plan-review'),
              ('Records requests', 'The clerk approves every redaction', '/record-requests')],
-   cta_h='Bring one PDF form. We’ll draft it live.', cta_p='Bring a paper application and the rules that go with it. We will draft the workflow in front of you and show what staff review.'),
+   cta_h='Show us one PDF form and we’ll draft it live.', cta_p='Bring a paper application and the rules that go with it. We will draft the workflow in front of you and show what staff review.'),
 })
 
 def start():
@@ -804,8 +804,8 @@ def start():
 </div></section>
 <section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
   <div class="rv"><div class="eyebrow" style="color:#8FB8E6">The first workflow</div>
-    <h2>A working first workflow, three weeks after kickoff.</h2>
-    <p class="cad-p">Procurement runs on your rules and your calendar. The three weeks start at kickoff.</p></div>
+    <h2>We plan the first workflow for three weeks from kickoff.</h2>
+    <p class="cad-p">Procurement runs on your rules and your calendar. The schedule for your workflow is set with you at kickoff.</p></div>
   <ol class="weeks rv">
     <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Kickoff and discovery</h3><p>We learn your statute, your forms and the tools you already use.</p></li>
     <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Configure on your workflow</h3><p>Working sessions turn your rules into a usable first configuration.</p></li>
@@ -822,7 +822,7 @@ def start():
 </div></section>
 {cta(topic='start')}'''
     page('how-cities-start.html', 'How agencies get started | Clarity Value',
-         'Agencies start on Clarity with one team and one workflow, then bring other departments onto the same system. A working first workflow three weeks after kickoff.',
+         'Agencies start on Clarity with one team and one workflow, then bring other departments onto the same system. We plan the first workflow for three weeks from kickoff.',
          body, '/how-cities-start')
 
 def pages():
@@ -836,13 +836,12 @@ def pages():
 def notfound():
     body = f'''
 <section class="nf"><div class="wrap"><div class="ccard nf-card">
-  <svg class="nf-seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor"/><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width=".5"/><text x="60" y="56" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="11" letter-spacing="2" fill="currentColor">NOT ON</text><text x="60" y="72" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="11" letter-spacing="2" fill="currentColor">FILE</text></svg>
-  <div class="eyebrow">Record 404 · Not on file</div>
-  <h1>We looked. This page isn’t in the record.</h1>
+  <div class="eyebrow">Error 404</div>
+  <h1>Page not found</h1>
   <p>It may have moved when we rebuilt the site. Every solution is linked from the homepage.</p>
   <div class="cta"><a class="cbtn primary" href="/">Back to the homepage {ARROW}</a><a class="cbtn ghost dark" href="/contacts">Request a walkthrough</a></div>
 </div></div></section>'''
-    page('404.html', 'Not on file | Clarity Value', 'This page is not on file.', body, '/404')
+    page('404.html', 'Page not found | Clarity Value', 'This page could not be found.', body, '/404')
 
 if __name__ == '__main__':
     home(); pages(); start(); notfound()

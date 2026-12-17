@@ -80,7 +80,7 @@
     "D. Ruiz applies $98.57 to water and sewer and $85.63 to stormwater from a single check."
    ],
    [
-    "What the city is owed, by age",
+    "What is owed, by age",
     "$515,585 is outstanding. $89,395 of it is more than 30 days old."
    ],
    [
@@ -170,7 +170,7 @@
     "Finance staff can reverse a posted journal but cannot edit it. The ledger keeps the original."
    ],
    [
-    "City bills and payments update the books",
+    "Bills and payments update the books",
     "Clarity records what the city is owed when it sends a billing invoice. When D. Ruiz applies Maria’s check, Clarity records the cash and reduces what she owes."
    ],
    [
@@ -210,7 +210,7 @@
     "Each month Clarity records the scheduled decline in the book value of the city’s assets."
    ],
    [
-    "Payroll comes from the city’s provider",
+    "Payroll comes from the payroll provider",
     "Staff import the provider’s payroll file, and Clarity records the results in the city’s books."
    ]
   ]
@@ -264,7 +264,7 @@
     "Staff compare every changed line before approval. The approved version records who approved it."
    ],
    [
-    "The city’s provider handles cards",
+    "The agency’s provider handles cards",
     "Checkout runs on the city’s own card provider, which holds the card data. Clarity records how the checkout ended."
    ]
   ]
@@ -300,7 +300,7 @@
     "I. Tanaka can see that S. Kim opened Maria’s permit and that J. Okafor in Utilities was refused a finance entry."
    ],
    [
-    "Staff use the city’s sign-in",
+    "Staff use their existing sign-in",
     "Staff sign in with their city account and a second verification step. ArcGIS supplies parcel maps, and other systems connect through an API with limited access."
    ]
   ]

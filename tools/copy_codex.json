@@ -138,7 +138,7 @@
   "desc": "Let residents pay fees by card through the agency’s own payment provider and see permit and utility balances in one place.",
   "crumb": "Payments",
   "eyebrow": "Card payments · Resident balances",
-  "h1": "Residents pay by card through the agency’s own provider",
+  "h1": "Take card payments through your payment provider",
   "punch": "A resident sees every line before checkout. The agency’s payment provider handles the card.",
   "lede": "Clarity calculates the approved fee and sends the resident to hosted card checkout with the agency’s provider. The resident can also see utility and permit balances together before paying.",
   "sections": [
@@ -179,7 +179,7 @@
     "anchor": "resident-balance",
     "eyebrow": "Resident balance",
     "pid": "ppay2",
-    "voice": "One balance, from two departments.",
+    "voice": "Utility charges and permit fees on the same balance.",
     "lede": "Maria sees what she owes for utilities and a permit without searching two systems. Each charge still keeps its source and record.",
     "feats": [
      [
@@ -239,7 +239,7 @@
   "desc": "Run weighted bid scoring, awards, vendor contracts and purchase orders with approvals, receipts and a complete change log.",
   "crumb": "Procurement",
   "eyebrow": "Solicitations · Vendor contracts · Purchase orders",
-  "h1": "Purchasing follows the bid through the final order",
+  "h1": "Score bids and track approvals through the purchase order",
   "punch": "The score explains the award. The order shows exactly who still needs to approve.",
   "lede": "Clarity keeps solicitation criteria, bid scores, awards, contracts and purchase orders connected. Purchasing can follow the commitment from evaluation through receipt and close.",
   "sections": [
@@ -335,7 +335,7 @@
   "desc": "Track employee positions, pay grades, personnel actions, compliance deadlines and EEO-4 workforce reporting.",
   "crumb": "Human resources",
   "eyebrow": "Employees · Positions · Compliance",
-  "h1": "HR keeps every employee deadline in view",
+  "h1": "Track certification renewals and employee deadlines",
   "punch": "A deadline should not disappear into a personnel file. HR sees it before it becomes a problem.",
   "lede": "Clarity keeps each employee’s position, pay grade and personnel history together. HR tracks certification, training and testing dates and prepares EEO-4 workforce reporting.",
   "sections": [
@@ -398,8 +398,8 @@
   "desc": "Give staff secure sign-in, access logs, scoped system connections and reports that drill back to the underlying work.",
   "crumb": "Platform",
   "eyebrow": "Access control · Audit trail · Reporting",
-  "h1": "IT sees who opened which record",
-  "punch": "Who opened it, who was refused, and an integrity check IT can rerun.",
+  "h1": "See who can access records and who did",
+  "punch": "The access log records each time a sensitive record is opened and each refused attempt.",
   "lede": "Clarity gives each department its own workspace, teams and access rules. IT can review access events while staff report on the records they are allowed to see.",
   "sections": [
    {

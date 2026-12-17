@@ -23,7 +23,7 @@ def shell(t):
     t = t.replace('<div data-cm-slot="nav"></div>', '<div data-slot="nav"></div>').replace('<div data-cm-slot="footer"></div>', '<div data-slot="footer"></div>')
     t = t.replace('<meta name="theme-color" content="#0F1430" />', '<meta name="theme-color" content="#001A3A" />')
     t = re.sub(r'<title>(.*?)</title>', lambda m: '<title>' + m.group(1).split(' — ')[0].strip() + ' | Clarity Value</title>', t, count=1)
-    t = t.replace('og-image.png?v=2', 'og-image.png?v=4')
+    t = t.replace('og-image.png?v=2', 'og-image.png?v=5')
     t = re.sub(r'<div data-slot="nav">.*?</div>(?=\s*<main|\s*\n)', lambda m: '<div data-slot="nav">' + NAV + '</div>', t, count=1, flags=re.S) if '<div data-slot="nav"></div>' not in t else t.replace('<div data-slot="nav"></div>', '<div data-slot="nav">' + NAV + '</div>')
     t = t.replace('<div data-slot="footer"></div>', '<div data-slot="footer">' + FOOT + '</div>')
     # plain typos on the terms page; no term is changed
@@ -47,9 +47,9 @@ def contacts():
     t = src('contacts.html')
     form_before = re.search(r'<form\b.*?</form>', t, flags=re.S).group(0)
     t = shell(t)
-    t = t.replace('Bring one workflow. <em class="cm-script">We&rsquo;ll be live in three weeks.</em>', 'Bring one workflow. We&rsquo;ll have it working in three weeks.')
+    t = t.replace('Bring one workflow. <em class="cm-script">We&rsquo;ll be live in three weeks.</em>', 'Show us a workflow you want to improve.')
     t = t.replace('Pilots start with one team and one workflow &mdash; three to six weeks to live records. Tell us what you&rsquo;re trying to modernize.',
-                  'Start with one team and one workflow. Tell us what you&rsquo;re trying to modernize, and we will show it running on your forms.')
+                  'Tell us what you&rsquo;re trying to modernize and we&rsquo;ll tailor a walkthrough to it.')
     t = t.replace('<div class="cm-form-eyebrow">Request a pilot</div>', '<div class="cm-form-eyebrow">Request a walkthrough</div>')
     t = t.replace('            Request a pilot\n', '            Request a walkthrough\n')
     t = t.replace('<a href="mailto:info@clarityvalue.co" class="cm-side-mono">info@clarityvalue.co</a>', '<a href="mailto:crobiou@clarityvalue.co" class="cm-side-mono">crobiou@clarityvalue.co</a>')
