@@ -31,6 +31,13 @@ def shell(t):
                  ('sell, reseller', 'sell, resell'), ('interfere with how the proper functioning', 'interfere with the proper functioning'), ('under no circumstance ', 'under no circumstances ')):
         t = t.replace(x, y)
     t = t.replace('Talk to us — Clarity Value', 'Talk to us | Clarity Value')
+    for x, y in (('non-assignable, and not transferable license', 'non-assignable and non-transferable license'),
+                 ('Our failure to enforce the provisions of this Agreement do not constitute', 'Our failure to enforce the provisions of this Agreement does not constitute'),
+                 ('If any term or provision of this Agreement will be held to be', 'If any term or provision of this Agreement is held to be'),
+                 ('you may not be able to use our services or functionality of our services may be limited', 'you may not be able to use our services, or some functions of our services may be limited'),
+                 (' This Website does acknowledge &ldquo;do not track&rdquo; signals.', ''),
+                 ('</a>. We never share your info.</p>', '</a>.</p>')):
+        t = t.replace(x, y)
     if 'cm-legal' in t:
         t = t.replace(' &mdash; ', '. ').replace(' — that is governed', '. That is governed').replace(' — ', ': ')
     assert 'data-slot="nav"' in t and 'site.js' in t and 'site.css' in t
@@ -55,6 +62,7 @@ def contacts():
                   'placeholder="We&rsquo;re looking at modernizing our open-records process. Right now we&rsquo;re fielding everything by email."')
     t = t.replace('<input type="hidden" name="form-name" value="demo-request" />', '<input type="hidden" name="form-name" value="demo-request" />\n        <input type="hidden" name="topic" value="" />')
     form_after = re.search(r'<form\b.*?</form>', t, flags=re.S).group(0)
+    form_before = form_before.replace('</a>. We never share your info.</p>', '</a>.</p>')
     strip = lambda f: re.sub(r' placeholder="[^"]*"', '', f.replace('Request a pilot', '').replace('Request a walkthrough', '').replace('\n        <input type="hidden" name="topic" value="" />', ''))
     assert strip(form_before) == strip(form_after), 'form markup changed'
     (ROOT / 'contacts.html').write_text(t)
