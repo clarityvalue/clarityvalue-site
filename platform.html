@@ -30,7 +30,7 @@
 
 <section class="phero"><div class="wrap">
   <div class="crumb"><a href="/">Clarity Value</a> / Platform</div>
-  <h1 style="margin-top:22px">See who can access records and who did</h1>
+  <h1 style="margin-top:22px">See who opened sensitive records</h1>
   <p class="punch">The access log records each time a sensitive record is opened and each refused attempt.</p>
   <p class="lede">Clarity gives each department its own workspace, teams and access rules. IT can review access events while staff report on the records they are allowed to see.</p>
   <div class="cta"><a class="cbtn primary" href="/contacts?topic=platform">Request a walkthrough <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="cbtn ghost" href="#access">See the screens</a></div>
@@ -61,7 +61,7 @@ Integrations</span></div><div class="money"><div class="ln" style="font-weight:4
   </div>
   <div class="ccard feat rv"><dl><div><dt>Single sign-on</dt><dd>Staff can sign in through Microsoft Entra or the agency’s SAML provider.</dd></div><div><dt>Second factor</dt><dd>Time-based verification and recovery codes add a second sign-in step.</dd></div><div><dt>Team access</dt><dd>Workspaces, teams and record rules control which records each person can reach.</dd></div><div><dt>Access log</dt><dd>IT reviews sensitive reads and refused attempts in one workspace log.</dd></div><div><dt>Chain check</dt><dd>IT can verify the access log’s hash chain and find a broken link.</dd></div><div><dt>Scoped API</dt><dd>Machine credentials limit API access by workspace, record type and allowed action.</dd></div></dl></div>
 </div></section><section class="exhibit x-platform"><div class="wrap"><div class="ex-g">
-  <div class="rv ex-t"><div class="eyebrow">The access log</div><h2>Each entry is chained to the one before it. A broken link shows.</h2><p>IT reads who opened what and who was refused, then reruns the integrity check.</p></div>
+  <div class="rv ex-t"><div class="eyebrow">The access log</div><h2>A workspace admin can re-check the access log.</h2><p>The log records sensitive-record opens and refused attempts. Closed entries are linked in sequence, and re-running the check finds a broken link.</p></div>
   <div class="rv ex-d"><div class="trail"><ol><li class="x-ok"><em>09:30</em><span><b>D. Ruiz</b><i>Opened a locked record</i></span><u>JE-2027-004417</u></li><li class="x-no"><em>10:12</em><span><b>J. Okafor</b><i>Refused. Finance journal entry.</i></span><u>Utilities role</u></li><li class="x-ok"><em>10:41</em><span><b>S. Kim</b><i>Opened a locked record</i></span><u>BLD-2027-0381</u></li><li class="x-chk"><em>10:43</em><span><b>Integrity check</b><i>Every entry still links to the one before it</i></span><u>1,284 entries</u></li></ol><p class="x-cap">Sample records.</p></div></div>
 </div></div></section><section class="mod mrow-s" id="reporting"><div class="wrap">
   <div class="mrow flip">

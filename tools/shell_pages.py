@@ -56,6 +56,11 @@ def contacts():
     t = t.replace('Pilots usually start with a 30-minute walkthrough &mdash; we bring the platform, you bring the statute and the people who do the work.',
                   'It usually starts with a 30-minute walkthrough. We bring the platform. You bring the statute and the people who do the work.')
     t = t.replace('Request a pilot or demo.', 'Request a walkthrough.')
+    # unverified contact routes come off the page; the footer address stays the one route
+    sup = re.search(r'\s*<div class="cm-side-block">\s*<div class="cm-side-eyebrow">Support</div>\s*<p class="cm-side-body">.*?</p>\s*</div>', t, flags=re.S)
+    off = re.search(r'\s*<div class="cm-side-block">\s*<div class="cm-side-eyebrow">Office</div>\s*<p class="cm-side-body">.*?</p>\s*</div>', t, flags=re.S)
+    assert sup and off
+    t = t.replace(sup.group(0), '').replace(off.group(0), '')
     # visible placeholder punctuation and one hidden field that records which page sent the visitor
     t = t.replace('placeholder="e.g. City of Atlanta — HR"', 'placeholder="e.g. County Clerk&rsquo;s Office"')
     t = t.replace('placeholder="We&rsquo;re looking at modernizing our open-records process &mdash; right now we&rsquo;re fielding everything by email&hellip;"',

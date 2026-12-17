@@ -220,8 +220,8 @@ def home():
 
 <section class="sec wide" id="platform"><div class="wrap">
   <div class="s-head rv"><div class="eyebrow">The platform</div>
-    <h2>Every department works in the same system.</h2>
-    <p>Agencies run permitting and plan review on Clarity today. Billing, finance, procurement, HR and records management are built into the same system and work on the same records.</p></div>
+    <h2>Add departments without replacing what works</h2>
+    <p>Permitting and plan review are in use with customers. Add billing, finance, procurement, HR or records management in the same platform as your needs change.</p></div>
   <div class="pindex">
     <div class="rv">
       <div class="pi-h"><h3>Permitting, plan review and licensing</h3></div>
@@ -267,8 +267,8 @@ def home():
 
 <section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
   <div class="rv"><div class="eyebrow" style="color:#8FB8E6">The first workflow</div>
-    <h2>We plan the first workflow for three weeks from kickoff.</h2>
-    <p class="cad-p">Procurement runs on your rules and your calendar. The schedule for your workflow is set with you at kickoff.</p></div>
+    <h2>Agree on the first workflow and kickoff date</h2>
+    <p class="cad-p">Procurement runs on your rules and your calendar. For a single workflow, our target is three weeks from kickoff to a configuration your staff can review.</p></div>
   <ol class="weeks rv">
     <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Kickoff and discovery</h3><p>We learn your statute, your forms and the tools you already use.</p></li>
     <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Configure on your workflow</h3><p>Working sessions turn your rules into a usable first configuration.</p></li>
@@ -419,7 +419,7 @@ DOSSIER = {
    [('Complaint', 'Photo and location'), ('Site visit', 'Findings and photos'), ('Notice', 'Sent and delivered'), ('Reinspection', 'Due date set'), ('Closure', 'Result on the case')]),
 }
 TRAIL = {
- 'platform': ('The access log', 'Each entry is chained to the one before it. A broken link shows.', 'IT reads who opened what and who was refused, then reruns the integrity check.',
+ 'platform': ('The access log', 'A workspace admin can re-check the access log.', 'The log records sensitive-record opens and refused attempts. Closed entries are linked in sequence, and re-running the check finds a broken link.',
    [('09:30', 'D. Ruiz', 'Opened a locked record', 'JE-2027-004417', 'ok'), ('10:12', 'J. Okafor', 'Refused. Finance journal entry.', 'Utilities role', 'no'),
     ('10:41', 'S. Kim', 'Opened a locked record', 'BLD-2027-0381', 'ok'), ('10:43', 'Integrity check', 'Every entry still links to the one before it', '1,284 entries', 'chk')]),
  'records-management': ('The life of a record', 'Kept for as long as the law requires.', 'The retention rule starts the clock, a legal hold stops it, and the destruction log says what happened in the end.',
@@ -804,8 +804,8 @@ def start():
 </div></section>
 <section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
   <div class="rv"><div class="eyebrow" style="color:#8FB8E6">The first workflow</div>
-    <h2>We plan the first workflow for three weeks from kickoff.</h2>
-    <p class="cad-p">Procurement runs on your rules and your calendar. The schedule for your workflow is set with you at kickoff.</p></div>
+    <h2>Agree on the first workflow and kickoff date</h2>
+    <p class="cad-p">Procurement runs on your rules and your calendar. For a single workflow, our target is three weeks from kickoff to a configuration your staff can review.</p></div>
   <ol class="weeks rv">
     <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Kickoff and discovery</h3><p>We learn your statute, your forms and the tools you already use.</p></li>
     <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Configure on your workflow</h3><p>Working sessions turn your rules into a usable first configuration.</p></li>
@@ -822,7 +822,7 @@ def start():
 </div></section>
 {cta(topic='start')}'''
     page('how-cities-start.html', 'How agencies get started | Clarity Value',
-         'Agencies start on Clarity with one team and one workflow, then bring other departments onto the same system. We plan the first workflow for three weeks from kickoff.',
+         'Agencies start on Clarity with one team and one workflow, then bring other departments onto the same platform when they are ready.',
          body, '/how-cities-start')
 
 def pages():
@@ -838,7 +838,7 @@ def notfound():
 <section class="nf"><div class="wrap"><div class="ccard nf-card">
   <div class="eyebrow">Error 404</div>
   <h1>Page not found</h1>
-  <p>It may have moved when we rebuilt the site. Every solution is linked from the homepage.</p>
+  <p>Use the homepage to find what you were looking for.</p>
   <div class="cta"><a class="cbtn primary" href="/">Back to the homepage {ARROW}</a><a class="cbtn ghost dark" href="/contacts">Request a walkthrough</a></div>
 </div></div></section>'''
     page('404.html', 'Page not found | Clarity Value', 'This page could not be found.', body, '/404')

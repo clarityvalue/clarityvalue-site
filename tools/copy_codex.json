@@ -398,7 +398,7 @@
   "desc": "Give staff secure sign-in, access logs, scoped system connections and reports that drill back to the underlying work.",
   "crumb": "Platform",
   "eyebrow": "Access control · Audit trail · Reporting",
-  "h1": "See who can access records and who did",
+  "h1": "See who opened sensitive records",
   "punch": "The access log records each time a sensitive record is opened and each refused attempt.",
   "lede": "Clarity gives each department its own workspace, teams and access rules. IT can review access events while staff report on the records they are allowed to see.",
   "sections": [
