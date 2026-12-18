@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '17'
+V = '18'
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from shell_markup import shell as _shell
@@ -268,11 +268,11 @@ def home():
 <section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
   <div class="rv"><div class="eyebrow" style="color:#8FB8E6">The first workflow</div>
     <h2>Agree on the first workflow and kickoff date</h2>
-    <p class="cad-p">Procurement runs on your rules and your calendar. For a single workflow, our target is three weeks from kickoff to a configuration your staff can review.</p></div>
+    <p class="cad-p">Procurement runs on your rules and your calendar. For a single workflow, we set the schedule with you at kickoff and work to a configuration your staff can review.</p></div>
   <ol class="weeks rv">
-    <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Kickoff and discovery</h3><p>We learn your statute, your forms and the tools you already use.</p></li>
-    <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Configure on your workflow</h3><p>Working sessions turn your rules into a usable first configuration.</p></li>
-    <li><em aria-hidden="true">3</em><span>Week 3</span><h3>Working first workflow</h3><p>Review the configured workflow with the people who will use it.</p></li>
+    <li><em aria-hidden="true">1</em><h3>Kickoff and discovery</h3><p>We learn your statute, your forms and the tools you already use.</p></li>
+    <li><em aria-hidden="true">2</em><h3>Configure on your workflow</h3><p>Working sessions turn your rules into a usable first configuration.</p></li>
+    <li><em aria-hidden="true">3</em><h3>Working first workflow</h3><p>Review the configured workflow with the people who will use it.</p></li>
   </ol>
 </div></section>
 
@@ -665,7 +665,7 @@ MINE = {
       ("Services", "Water, sewer and sanitation billed to one account."),
       ("Notices", "Utility notices sent from the account and kept with it."),
       ("Shutoff eligibility", "Clarity flags accounts that meet the utility’s shutoff rule.")]),
-    dict(anchor='runs', eyebrow='Billing runs', pid='pbill', voice='4,218 accounts billed. The exceptions stay out of the mail.',
+    dict(anchor='runs', eyebrow='Billing runs', pid='pbill', voice='4,206 bills sent. Staff review the 12 held back.',
      lede='Billing runs on the schedule the utility sets. Accounts that need a second look are held back for staff before anything is sent.',
      feats=[("Billing cycles", "Recurring cycles that run on their scheduled date."),
       ("Exceptions", "Accounts with a problem are held for review, not mailed."),
@@ -805,11 +805,11 @@ def start():
 <section class="cadence navy-band" id="cadence"><div class="cad-wash"></div><div class="wrap">
   <div class="rv"><div class="eyebrow" style="color:#8FB8E6">The first workflow</div>
     <h2>Agree on the first workflow and kickoff date</h2>
-    <p class="cad-p">Procurement runs on your rules and your calendar. For a single workflow, our target is three weeks from kickoff to a configuration your staff can review.</p></div>
+    <p class="cad-p">Procurement runs on your rules and your calendar. For a single workflow, we set the schedule with you at kickoff and work to a configuration your staff can review.</p></div>
   <ol class="weeks rv">
-    <li><em aria-hidden="true">1</em><span>Week 1</span><h3>Kickoff and discovery</h3><p>We learn your statute, your forms and the tools you already use.</p></li>
-    <li><em aria-hidden="true">2</em><span>Week 2</span><h3>Configure on your workflow</h3><p>Working sessions turn your rules into a usable first configuration.</p></li>
-    <li><em aria-hidden="true">3</em><span>Week 3</span><h3>Working first workflow</h3><p>Review the configured workflow with the people who will use it.</p></li>
+    <li><em aria-hidden="true">1</em><h3>Kickoff and discovery</h3><p>We learn your statute, your forms and the tools you already use.</p></li>
+    <li><em aria-hidden="true">2</em><h3>Configure on your workflow</h3><p>Working sessions turn your rules into a usable first configuration.</p></li>
+    <li><em aria-hidden="true">3</em><h3>Working first workflow</h3><p>Review the configured workflow with the people who will use it.</p></li>
   </ol>
 </div></section>
 <section class="mission" id="bring"><div class="mis-wash"></div><div class="wrap">
