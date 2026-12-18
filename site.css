@@ -1010,3 +1010,29 @@ html:not(.js) .stage .panel + .panel{margin-top:72px}
   .nav .wrap > .cbtn{padding-left:14px;padding-right:14px;font-size:14px}.nav .wrap > .cbtn svg{display:none}
 }
 .nav .wrap svg{flex:none}
+
+/* design edit: section labels without the sheet index, teasers without a second outline */
+.s-head > .eyebrow::after,.breath .eyebrow::after,.mission .eyebrow::after,.cadence .eyebrow::after,.mrow-t > .eyebrow::after{content:none}
+.tease::before{content:none}
+/* footer groups read like the menu groups */
+.foot h4{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;color:#A9C7EC;margin-bottom:8px}
+@media (max-width:820px){
+  .foot .wrap{row-gap:28px}.foot .wrap > div:first-child{grid-column:1/-1}
+  .foot .seal{display:none}
+  .foot a{padding:7px 0}
+}
+/* tablet upright: the hero screen stays visible above its card, and product crops are not over-zoomed */
+@media (min-width:600px) and (max-width:820px){
+  .stage .tease{height:470px}.stage .tease .cvs{width:104%;left:5%;top:30px}
+  .stage .float{margin:-150px 28px 0;max-width:460px}
+  .tease .cvs,.tease.tall .cvs,.mrow .tease .cvs,.path-a .tease .cvs{width:140%}
+  .mrow.flip .tease .cvs{right:auto;left:7%}
+}
+/* phone: the three-step flow reads as a list, not three large empty frames */
+@media (max-width:820px){
+  .trip{gap:22px;margin-top:32px}
+  .trip li{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:16px;align-items:start}
+  .trip .tp-g{grid-row:1/4;width:72px;aspect-ratio:1}.trip .tp-g svg{width:46%}
+  .trip .fl-n,.trip b,.trip .fl-c{grid-column:2}.trip b{margin-top:0}
+}
+.fl-g.sq::before,.fl-g.sq::after{content:none}

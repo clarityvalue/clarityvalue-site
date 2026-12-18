@@ -50,7 +50,7 @@
       '<p style="margin-top:14px;max-width:30ch">Software for state and local government.</p>' +
       '<a href="/contacts" style="margin-top:14px">Request a walkthrough</a><a href="mailto:crobiou@clarityvalue.co">crobiou@clarityvalue.co</a></div>' + cols +
       '<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealp" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="60" cy="60" r="53.5" fill="none" stroke="currentColor" stroke-width=".5"/><circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width=".5"/><text font-family="Roboto Mono,monospace" font-size="8.2" letter-spacing="2.6" fill="currentColor"><textPath href="#sealp">CLARITY VALUE · MIAMI · ONE SYSTEM · </textPath></text><g transform="translate(60 60)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle r="8" fill="currentColor" stroke="none"/>' + [0,45,90,135,180,225,270,315].map(function(d){return '<line x1="0" y1="-13" x2="0" y2="-21" transform="rotate('+d+')"/>';}).join('') + '</g></svg>' +
-      '<div class="legal"><span>© ' + new Date().getFullYear() + ' Clarity Value <i class="colo">Set in Public Sans and Roboto Mono</i></span><span><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a></span></div></div></footer>';
+      '<div class="legal"><span>© ' + new Date().getFullYear() + ' Clarity Value</span><span><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a></span></div></div></footer>';
   }
   /* the build bakes the shell into each page; without it, draw it here */
   document.documentElement.classList.add('js');

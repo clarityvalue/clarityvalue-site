@@ -7,7 +7,7 @@ Netlify attributes and field names are never touched.
 """
 import pathlib, re, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '16'
+V = '17'
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from shell_markup import shell as _shell
@@ -43,6 +43,18 @@ def shell(t):
     assert 'data-slot="nav"' in t and 'site.js' in t and 'site.css' in t
     return t
 
+CONTACT_CSS = '''
+/* phone: the form starts sooner and its fields use the card's width */
+@media (max-width:560px){
+  .cm-contact-hero{padding:32px 0 26px}
+  .cm-contact-crumb{margin-bottom:12px}
+  .cm-contact-h1{font-size:32px;margin-bottom:12px}
+  .cm-contact-lede{font-size:16px}
+  .cm-contact-body{padding:22px 0 64px}
+  .cm-form-card{padding:22px 18px 24px}
+}
+'''
+
 def contacts():
     t = src('contacts.html')
     form_before = re.search(r'<form\b.*?</form>', t, flags=re.S).group(0)
@@ -66,8 +78,15 @@ def contacts():
     t = t.replace('placeholder="We&rsquo;re looking at modernizing our open-records process &mdash; right now we&rsquo;re fielding everything by email&hellip;"',
                   'placeholder="We&rsquo;re looking at modernizing our open-records process. Right now we&rsquo;re fielding everything by email."')
     t = t.replace('<input type="hidden" name="form-name" value="demo-request" />', '<input type="hidden" name="form-name" value="demo-request" />\n        <input type="hidden" name="topic" value="" />')
+    # the spam-trap field stays in the form for Netlify but leaves the tab order and the accessibility tree
+    HP_OLD = '<p class="cm-form-honey"><label>Don&rsquo;t fill this out: <input name="bot-field" /></label></p>'
+    HP_NEW = '<p class="cm-form-honey" aria-hidden="true"><label>Don&rsquo;t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>'
+    assert HP_OLD in t
+    t = t.replace(HP_OLD, HP_NEW)
+    t = t.replace('</style>', CONTACT_CSS + '</style>', 1)
     form_after = re.search(r'<form\b.*?</form>', t, flags=re.S).group(0)
     form_before = form_before.replace('</a>. We never share your info.</p>', '</a>.</p>')
+    form_before = form_before.replace(HP_OLD, HP_NEW)
     strip = lambda f: re.sub(r' placeholder="[^"]*"', '', f.replace('Request a pilot', '').replace('Request a walkthrough', '').replace('\n        <input type="hidden" name="topic" value="" />', ''))
     assert strip(form_before) == strip(form_after), 'form markup changed'
     (ROOT / 'contacts.html').write_text(t)

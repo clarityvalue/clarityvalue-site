@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '16'
+V = '17'
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from shell_markup import shell as _shell
@@ -386,13 +386,13 @@ def flow(slug, crumb):
     kind = LAYOUT.get(slug, 'rail')
     n = len(nodes)
     head = f'<div><div class="eyebrow">How it flows</div><h2>{h}</h2></div>'
-    tb = f'<div class="tblock" aria-hidden="true"><span>Clarity Value</span><span>{crumb}</span><span>Sheet {code}-01</span><span>Not to scale</span></div>'
+    tb = ''
     if kind == 'ledger':
         rows = ''.join(f'<li><span class="fl-n">{i+1:02d}</span><span class="lg-g">{glyph(g)}</span><span class="lg-t"><b>{t}</b><span class="fl-c">{c}</span></span><span class="lg-k">{TICK}</span></li>' for i, (g, t, c) in enumerate(nodes))
         body = f'''<div class="ledg-w"><div class="ledg-a rv">{head}{tb}</div>
-  <div class="ledg rv"><div class="ledg-hd"><span>No.</span><span>Entry</span><span>On the books</span></div><ol>{rows}</ol><div class="ledg-ft"><span>End of sheet {code}-01</span></div></div></div>'''
+  <div class="ledg rv"><div class="ledg-hd"><span>No.</span><span>Entry</span><span>On the books</span></div><ol>{rows}</ol></div></div>'''
     elif kind == 'route':
-        lis = ''.join(f'<li><span class="fl-g sq">{glyph(g)}</span><span class="fl-n">Station {i+1:02d}</span><b>{t}</b><span class="fl-c">{c}</span></li>' for i, (g, t, c) in enumerate(nodes))
+        lis = ''.join(f'<li><span class="fl-g sq">{glyph(g)}</span><span class="fl-n">{i+1:02d}</span><b>{t}</b><span class="fl-c">{c}</span></li>' for i, (g, t, c) in enumerate(nodes))
         body = f'<div class="flow-h rv">{head}{tb}</div><div class="route rv" style="--n:{n}">{_route_svg(n)}<ol>{lis}</ol></div>'
     elif kind == 'rings':
         lis = ''.join(f'<li><span class="fl-n">{i+1:02d}</span><span class="lg-g">{glyph(g)}</span><span class="lg-t"><b>{t}</b><span class="fl-c">{c}</span></span></li>' for i, (g, t, c) in enumerate(nodes))
