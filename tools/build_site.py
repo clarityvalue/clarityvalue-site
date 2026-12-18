@@ -5,7 +5,7 @@ runs no build.   usage: python3 tools/build_site.py"""
 import json, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = json.loads((ROOT / 'screens' / 'meta.json').read_text())
-V = '18'
+V = '19'
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
 from shell_markup import shell as _shell
@@ -178,7 +178,7 @@ def home():
   <p class="stage-k">Six examples from one organization, starting with a deck permit</p>
   <div class="dtabs thread" role="tablist" aria-label="Departments">{tabs}</div>
   <div class="panels">{panels}</div>
-  <p class="sample">Sample records from a fictional city. Each tab is a separate example from the same organization, not a step the permit causes.</p>
+  <p class="sample">Fictional records from one example city.</p>
 </div></section>
 
 <section class="sec tight" id="customers"><div class="wrap">
@@ -261,7 +261,7 @@ def home():
     <div class="ccard step"><div class="n">Step 4</div><h3>Add finance and administration</h3><p>Finance, Purchasing, HR, Clerk</p>
       <ul><li class="new">General ledger</li><li class="new">Payables and cash</li><li class="new">Budget</li><li class="new">Procurement and contracts</li><li class="new">HR</li><li class="new">Records management</li></ul></div>
   </div>
-  <p class="sample">An example path for a city. Each step uses the sign-in and the records from the one before.</p>
+  <p class="sample">An example path for a city. Teams keep the same sign-in as they add workflows.</p>
   <p style="margin-top:22px"><a class="tlink" href="/how-cities-start">See how agencies get started {ARROW}</a></p>
 </div></section>
 
